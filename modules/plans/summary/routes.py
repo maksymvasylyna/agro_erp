@@ -16,7 +16,7 @@ from . import summary_bp
 
 from modules.plans.models import Plan, Treatment
 from modules.plans.season import context, current
-from modules.reference.fields.field_models import Field
+from modules.reference.fields.season_models import FieldSeason, FieldPlanting
 from modules.reference.companies.models import Company
 from modules.reference.cultures.models import Culture
 from modules.reference.products.models import Product
@@ -38,6 +38,17 @@ def register_pdf_fonts():
         pdfmetrics.registerFont(TTFont('DejaVuSans-Bold', regular_font_path))
 
 def build_summary_query(selected_company=None, selected_culture=None, selected_product=None):
+    # One planting per plan: ensure malformed multi-crop seasons cannot
+    # duplicate the treatment quantity in the aggregate report.
+    season_crop = (
+        db.session.query(
+            FieldPlanting.field_season_id.label("field_season_id"),
+            func.min(FieldPlanting.culture_id).label("culture_id"),
+        )
+        .group_by(FieldPlanting.field_season_id)
+        .having(func.count(FieldPlanting.id) == 1)
+        .subquery()
+    )
     query = (
         db.session.query(
             Company.name.label('company_name'),
@@ -47,9 +58,11 @@ def build_summary_query(selected_company=None, selected_culture=None, selected_p
             Unit.name.label('unit_name')
         )
         .join(Plan, Treatment.plan_id == Plan.id)
-        .join(Field, Plan.field_id == Field.id)
-        .join(Company, Field.company_id == Company.id)
-        .outerjoin(Culture, Field.culture_id == Culture.id)
+        .join(FieldSeason, (FieldSeason.field_id == Plan.field_id)
+                           & (FieldSeason.season_id == Plan.season_id))
+        .join(season_crop, season_crop.c.field_season_id == FieldSeason.id)
+        .join(Company, FieldSeason.company_id == Company.id)
+        .join(Culture, season_crop.c.culture_id == Culture.id)
         .join(Product, Treatment.product_id == Product.id)
         .join(Unit, Product.unit_id == Unit.id)
         .filter(Plan.is_approved == True, Plan.season_id == current().id)

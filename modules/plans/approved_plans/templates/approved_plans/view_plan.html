@@ -15,8 +15,8 @@
 <!-- Інфо про поле -->
 <div class="mb-3 d-flex gap-4">
   <div><strong>Поле:</strong> {{ field.name }}</div>
-  <div><strong>Площа:</strong> {{ field.area }} га</div>
-  <div><strong>Культура:</strong> {{ field.culture.name if field.culture else '—' }}</div>
+  <div><strong>Площа:</strong> {{ season_field['area'] }} га</div>
+  <div><strong>Культура:</strong> {{ season_field['culture'] }}</div>
 </div>
 
 <!-- Таблиця обробітків -->

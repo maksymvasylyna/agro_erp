@@ -4,6 +4,7 @@ from extensions import db
 
 from modules.plans.forms import PlanForm
 from modules.plans.models import Plan, Treatment
+from modules.plans.season_fields import filter_plans_by_season_field, season_labels_for_plans
 from modules.plans.security import verify_plan_action, prepare_treatments
 from modules.reference.fields.season_models import FieldSeason
 from modules.plans.season import context, current, plan_or_404, validate_posted_season, writable
@@ -28,11 +29,9 @@ def index():
     # Показуємо лише "готові" і НЕ затверджені
     plans_query = Plan.query.filter_by(status='готовий', is_approved=False, season_id=current().id)
 
-    if company_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.company_id == company_id)
-
-    if culture_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.culture_id == culture_id)
+    plans_query = filter_plans_by_season_field(
+        plans_query, company_id=company_id, culture_id=culture_id
+    )
 
     plans = plans_query.order_by(Plan.created_at.desc()).all()
 
@@ -42,6 +41,7 @@ def index():
     return render_template(
         'ready_plans/index.html',
         plans=plans,
+        season_labels=season_labels_for_plans(plans),
         companies=companies,
         cultures=cultures, **context()
     )
@@ -49,7 +49,8 @@ def index():
 @ready_plans_bp.route('/<int:plan_id>')
 def view_plan(plan_id):
     plan = plan_or_404(plan_id)
-    return render_template('ready_plans/view.html', plan=plan)
+    return render_template('ready_plans/view.html', plan=plan,
+                           season_field=season_labels_for_plans([plan])[plan.id])
 
 @ready_plans_bp.route('/delete/<int:plan_id>', methods=['POST'])
 def delete_plan(plan_id):
@@ -217,22 +218,21 @@ def export_pdf():
 
     plans_query = Plan.query.filter_by(status='готовий', is_approved=False, season_id=current().id)
 
-    if company_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.company_id == company_id)
-
-    if culture_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.culture_id == culture_id)
+    plans_query = filter_plans_by_season_field(
+        plans_query, company_id=company_id, culture_id=culture_id
+    )
 
     plans = plans_query.order_by(Plan.created_at.desc()).all()
+    season_labels = season_labels_for_plans(plans)
 
     data = [["ID", "Поле", "Площа", "Культура", "Підприємство", "Дата створення"]]
     for plan in plans:
         data.append([
             str(plan.id),
             plan.field.name,
-            f"{plan.field.area} га",
-            plan.field.culture.name if plan.field.culture else "—",
-            plan.field.company.name if plan.field.company else "—",
+            f"{season_labels[plan.id]['area']} га",
+            season_labels[plan.id]["culture"],
+            season_labels[plan.id]["company"],
             plan.created_at.strftime('%d.%m.%Y'),
         ])
 
@@ -262,6 +262,7 @@ def export_single_plan_pdf(plan_id):
     from reportlab.pdfbase.ttfonts import TTFont
 
     plan = plan_or_404(plan_id)
+    season_field = season_labels_for_plans([plan])[plan.id]
 
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4)
@@ -277,9 +278,9 @@ def export_single_plan_pdf(plan_id):
     elements.append(Spacer(1, 12))
 
     field_info = f"""
-    Площа: {plan.field.area} га<br/>
-    Культура: {plan.field.culture.name if plan.field.culture else '—'}<br/>
-    Підприємство: {plan.field.company.name if plan.field.company else '—'}<br/>
+    Площа: {season_field['area']} га<br/>
+    Культура: {season_field['culture']}<br/>
+    Підприємство: {season_field['company']}<br/>
     Дата створення: {plan.created_at.strftime('%d.%m.%Y')}
     """
     elements.append(Paragraph(field_info, styles['Normal']))

@@ -180,6 +180,84 @@ class PlanningSeasonsTests(unittest.TestCase):
         self.assertEqual(self.client.get("/approved_plans/export_pdf").status_code, 200)
         self.assertEqual(self.client.get("/plans/summary/pdf").status_code, 200)
 
+    def test_2027_sunflower_plan_never_displays_legacy_2026_wheat(self):
+        # Reproduction of real bug: Field is wheat/999 ha, while the 2027
+        # FieldSeason contains sunflower/80 ha. Only seasonal data is valid.
+        self.assertEqual(self.post_plan(2027).status_code, 302)
+        plan = Plan.query.filter_by(season_id=self.ids["season_2027"]).one()
+        sunflower_id = Culture.query.filter_by(name="Соняшник").one().id
+        wheat_id = Culture.query.filter_by(name="Пшениця озима").one().id
+
+        ready = self.client.get("/plans/ready/").get_data(as_text=True)
+        self.assertIn("<td>Соняшник</td>", ready)
+        self.assertNotIn("<td>Пшениця озима</td>", ready)
+        self.assertIn("<td>80.00 га</td>", ready)
+        self.assertNotIn("<td>999.0 га</td>", ready)
+        detail = self.client.get(f"/plans/ready/{plan.id}").get_data(as_text=True)
+        self.assertIn("Культура:</strong> Соняшник", detail)
+        self.assertIn("Площа:</strong> 80.00 га", detail)
+
+        ready_sun = self.client.get(
+            "/plans/ready/", query_string={"culture_id": sunflower_id}
+        ).get_data(as_text=True)
+        ready_wheat = self.client.get(
+            "/plans/ready/", query_string={"culture_id": wheat_id}
+        ).get_data(as_text=True)
+        self.assertIn(f"<td>{plan.id}</td>", ready_sun)
+        self.assertNotIn(f"<td>{plan.id}</td>", ready_wheat)
+        self.assertEqual(self.client.get(
+            "/plans/ready/export_pdf", query_string={"culture_id": sunflower_id}
+        ).status_code, 200)
+        self.assertEqual(self.client.get(
+            f"/plans/ready/{plan.id}/export_pdf"
+        ).status_code, 200)
+
+        plan.is_approved = True
+        db.session.commit()
+        approved = self.client.get("/approved_plans/").get_data(as_text=True)
+        self.assertIn("<td>Соняшник</td>", approved)
+        self.assertNotIn("<td>Пшениця озима</td>", approved)
+        self.assertIn("<td>80.00</td>", approved)
+        self.assertNotIn("<td>999.0</td>", approved)
+        details = self.client.get(
+            f"/approved_plans/{plan.id}"
+        ).get_data(as_text=True)
+        self.assertIn("Культура:</strong> Соняшник", details)
+        self.assertIn("Площа:</strong> 80.00 га", details)
+        approved_sun = self.client.get(
+            "/approved_plans/", query_string={"culture_id": sunflower_id}
+        ).get_data(as_text=True)
+        approved_wheat = self.client.get(
+            "/approved_plans/", query_string={"culture_id": wheat_id}
+        ).get_data(as_text=True)
+        self.assertIn(f"№{plan.id}", self.client.get(
+            f"/approved_plans/{plan.id}"
+        ).get_data(as_text=True))
+        self.assertIn("<td>Соняшник</td>", approved_sun)
+        self.assertNotIn("<td>Соняшник</td>", approved_wheat)
+
+        summary = self.client.get("/plans/summary/").get_data(as_text=True)
+        self.assertIn("<td>Соняшник</td>", summary)
+        self.assertNotIn("<td>Пшениця озима</td>", summary)
+        self.assertIn("200.00", summary)
+        sun_summary = self.client.get(
+            "/plans/summary/", query_string={"culture_id": sunflower_id}
+        ).get_data(as_text=True)
+        wheat_summary = self.client.get(
+            "/plans/summary/", query_string={"culture_id": wheat_id}
+        ).get_data(as_text=True)
+        self.assertIn("<td>Соняшник</td>", sun_summary)
+        self.assertIn("Немає даних для відображення", wheat_summary)
+        self.assertEqual(self.client.get(
+            "/approved_plans/export_pdf", query_string={"culture_id": sunflower_id}
+        ).status_code, 200)
+        self.assertEqual(self.client.get(
+            f"/approved_plans/{plan.id}/export_pdf"
+        ).status_code, 200)
+        self.assertEqual(self.client.get(
+            "/plans/summary/pdf", query_string={"culture_id": sunflower_id}
+        ).status_code, 200)
+
     def test_season_must_match_form_and_field(self):
         self.year(2026)
         form = self.client.get(

@@ -15,9 +15,9 @@
 
 <div class="mb-4">
   <p><strong>Поле:</strong> {{ plan.field.name }}</p>
-  <p><strong>Площа:</strong> {{ plan.field.area }} га</p>
-  <p><strong>Культура:</strong> {{ plan.field.culture.name if plan.field.culture else '—' }}</p>
-  <p><strong>Підприємство:</strong> {{ plan.field.company.name if plan.field.company else '—' }}</p>
+  <p><strong>Площа:</strong> {{ season_field['area'] }} га</p>
+  <p><strong>Культура:</strong> {{ season_field['culture'] }}</p>
+  <p><strong>Підприємство:</strong> {{ season_field['company'] }}</p>
   <p><strong>Дата створення:</strong> {{ plan.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
 </div>
 
