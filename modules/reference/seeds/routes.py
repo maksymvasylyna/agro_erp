@@ -1,11 +1,12 @@
 """Dedicated, source-aware and dynamically filterable seed directory."""
 from flask import Blueprint, flash, redirect, render_template, request, url_for
-from sqlalchemy import func, or_
+from sqlalchemy import String, cast, func, or_
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import joinedload
 
 from extensions import db
 from modules.reference.cultures.models import Culture
+from modules.reference.manufacturers.models import Manufacturer
 from .forms import SeedActionForm, SeedForm
 from .models import Seed
 
@@ -14,27 +15,29 @@ seeds_bp = Blueprint("seeds", __name__, template_folder="templates")
 
 
 def _set_values(seed, form):
+    """Update only the six planning fields; preserve imported source and traits."""
     crop = (form.crop.data or "").strip()
+    if seed.manufacturer_id is None:
+        # Manufacturer is internal metadata, not one of the six planning fields.
+        # Limagrain is the pilot seed company; never overwrite an existing brand.
+        manufacturer = Manufacturer.query.filter(
+            func.lower(Manufacturer.name) == "limagrain"
+        ).first()
+        if manufacturer is None:
+            manufacturer = Manufacturer(name="Limagrain")
+            db.session.add(manufacturer)
+            db.session.flush()
+        seed.manufacturer_id = manufacturer.id
     seed.name = (form.name.data or "").strip()
-    seed.manufacturer_id = form.manufacturer.data.id
     seed.crop = crop
-    # Only link an EXACT existing crop name; never assume that 'Пшениця'
-    # means winter wheat or 'Горох' means winter pea.
+    # Do not infer season (e.g. "Пшениця" does not mean winter wheat).
     culture = Culture.query.filter(func.lower(Culture.name) == crop.lower()).first()
     seed.culture_id = culture.id if culture else None
     seed.kind = form.kind.data
     seed.fao = form.fao.data
-    seed.technology = form.technology.data or None
     seed.maturity = form.maturity.data or None
-    seed.crop_use = form.crop_use.data or None
-    seed.oil_type = form.oil_type.data or None
-    seed.grain_type = form.grain_type.data or None
-    seed.quality_group = form.quality_group.data or None
-    seed.sowing_rate = form.sowing_rate.data or None
     seed.packaging = form.packaging.data or None
-    seed.seed_unit = form.seed_unit.data or None
-    seed.description = form.description.data or None
-    seed.source_url = form.source_url.data or None
+    # The rest of the original catalog stays in the DB, unmodified.
 
 
 def _fao_valid(form):
@@ -61,21 +64,21 @@ def index():
         if search:
             query = query.filter(or_(
                 Seed.name.ilike(f"%{search}%"),
-                Seed.description.ilike(f"%{search}%"),
-                Seed.sowing_rate.ilike(f"%{search}%"),
+                Seed.crop.ilike(f"%{search}%"),
+                Seed.kind.ilike(f"%{search}%"),
+                cast(Seed.fao, String).ilike(f"%{search}%"),
+                Seed.maturity.ilike(f"%{search}%"),
+                Seed.packaging.ilike(f"%{search}%"),
             ))
         crop = (request.args.get("crop") or "").strip()
         kind = (request.args.get("kind") or "").strip()
-        technology = (request.args.get("technology") or "").strip()
-        manufacturer_id = request.args.get("manufacturer", type=int)
+        maturity = (request.args.get("maturity") or "").strip()
         if crop:
             query = query.filter(Seed.crop == crop)
         if kind:
             query = query.filter(Seed.kind == kind)
-        if technology:
-            query = query.filter(Seed.technology == technology)
-        if manufacturer_id:
-            query = query.filter(Seed.manufacturer_id == manufacturer_id)
+        if maturity:
+            query = query.filter(Seed.maturity == maturity)
 
     items = query.order_by(Seed.crop, Seed.name, Seed.id).all()
     return render_template(
@@ -86,13 +89,11 @@ def index():
         archive_count=Seed.query.filter(Seed.is_archived.is_(True)).count(),
         crops=sorted({p.crop for p in items}),
         kinds=sorted({p.kind for p in items}),
-        technologies=sorted({p.technology for p in items if p.technology}),
-        manufacturers={p.manufacturer.id: p.manufacturer.name for p in items if p.manufacturer},
+        maturities=sorted({p.maturity for p in items if p.maturity}),
         q=request.args.get("q") or "",
         selected_crop=request.args.get("crop") or "",
         selected_kind=request.args.get("kind") or "",
-        selected_technology=request.args.get("technology") or "",
-        selected_manufacturer=request.args.get("manufacturer") or "",
+        selected_maturity=request.args.get("maturity") or "",
         action_form=SeedActionForm(),
         create_url=url_for("seeds.create"),
     )
