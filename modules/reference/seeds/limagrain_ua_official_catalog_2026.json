@@ -890,13 +890,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "відмінна комбінація високого рівня врожайності, високої толерантності до хвороб та високих якісних показників; стабільний в умовах дефіциту вологи",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-keramik/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "А (цінна)",
+      "detail_verified": true
     },
     {
       "name": "ЛГ КРУЗАК",
@@ -906,13 +909,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньостиглий інтенсивний високопродуктивний сорт для умов Центрально-Західного регіону України",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/kruzak/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "В",
+      "detail_verified": true
     },
     {
       "name": "ЛГ ОПТІМІСТ",
@@ -922,16 +928,20 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Високоврожайний сорт з високими показниками якості.; Висока толерантність до фузаріозу колоса.; Пластичний до термінів посіву.",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-optimist/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються. Дубльовані написання 'ОПТІМІСТ/ОПТИМІСТ' зведені до одного сорту за спільною назвою LG Optimist у картках виробника.",
       "alias_urls": [
         "https://lgseeds.com.ua/product/pshenyczya/lg-optymist/"
-      ]
+      ],
+      "grain_type": null,
+      "quality_group": "А (цінна)",
+      "sowing_rate": "3 - 4.5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ РОЗАРКА",
@@ -941,13 +951,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній-середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Широкоадаптивний сорт в умовах України; Відмінна комбінація рівня врожайності, здоров’я та якісних показників; Висока зимостійкість та посухостійкість",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-rozarka/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "А (цінна)",
+      "sowing_rate": "3.5 - 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ СТРІМАК",
@@ -957,13 +971,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньопізній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньопізній безостий сорт озимої пшениці з максимальними показниками якості (А клас).; Дуже високий потенціал врожайності.; Розкривається в інтенсивних умовах центрально-західної частини України.",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-strimak/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "А (цінна)",
+      "sowing_rate": "3 - 4.5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ПЛЕЯДА",
@@ -973,13 +991,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньостиглий інтенсивний високопродуктивний сорт для західних та центрально-північних умов України; високі показники зимостікості та толерантністі до основних хвороб",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/pleyada/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B, хлібопекарська",
+      "sowing_rate": "3.5 - 4.5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ФРІСКІ",
@@ -989,13 +1011,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "високоурожайний інтенсивний сорт хлібопекарської пшениці; високі показники витривалості та стабільності в різних умовах вирощування та високою толерантністю до основних хвороб; дуже висока зимостійкість",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/friski/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B",
+      "sowing_rate": "3.5 - 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "АБСОЛЮТ",
@@ -1005,13 +1031,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "середньостиглий гібрид нового покоління з вражаючими показниками адаптивності та врожайності; максимально розкриває свій потенціал в інтенсивних технологіях вирощування; стійкість до TuYV (вірус жовтухи турнепсу)",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/absolyut/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "АКАПУЛЬКО",
@@ -1021,13 +1051,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібриду властиві швидкі темпи розвитку восени, при цьому не схильний до витягування кореневої шийки; придатний для широкорядних посівів; витримує зріджені посіви",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/akapulko/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "АЛЕКСАНДЕР",
@@ -1037,13 +1070,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид відмінно адаптований для ранніх та оптимальних термінів висіву; відзначається високими показниками зимостійкості та стійкості до весняних приморозків; реалізує високий потенціал урожайності в різних технологія вирощування",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/aleksander/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "АМБАССАДОР",
@@ -2263,5 +2299,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 40
+  "detail_processed_count": 50
 }
