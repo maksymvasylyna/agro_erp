@@ -7,6 +7,7 @@ from sqlalchemy.orm import joinedload
 from extensions import db
 from modules.reference.cultures.models import Culture
 from modules.reference.manufacturers.models import Manufacturer
+from modules.reference.units.models import Unit
 from .forms import SeedActionForm, SeedForm
 from .models import Seed
 
@@ -36,7 +37,9 @@ def _set_values(seed, form):
     seed.kind = form.kind.data
     seed.fao = form.fao.data
     seed.maturity = form.maturity.data or None
-    seed.packaging = form.packaging.data or None
+    # Store the unit FK, not arbitrary text. Other seed attributes remain intact.
+    seed.packaging_unit = form.packaging_unit.data
+    seed.packaging = None  # retire the free-text value when this field is edited
     # The rest of the original catalog stays in the DB, unmodified.
 
 
@@ -50,7 +53,10 @@ def _fao_valid(form):
 @seeds_bp.route("/seeds")
 def index():
     archived = (request.args.get("archived") or "active").strip()
-    query = Seed.query.options(joinedload(Seed.manufacturer), joinedload(Seed.culture))
+    query = Seed.query.options(
+        joinedload(Seed.manufacturer), joinedload(Seed.culture),
+        joinedload(Seed.packaging_unit),
+    )
     if archived == "archived":
         query = query.filter(Seed.is_archived.is_(True))
     elif archived != "all":
@@ -68,6 +74,7 @@ def index():
                 Seed.kind.ilike(f"%{search}%"),
                 cast(Seed.fao, String).ilike(f"%{search}%"),
                 Seed.maturity.ilike(f"%{search}%"),
+                Seed.packaging_unit.has(Unit.name.ilike(f"%{search}%")),
                 Seed.packaging.ilike(f"%{search}%"),
             ))
         crop = (request.args.get("crop") or "").strip()

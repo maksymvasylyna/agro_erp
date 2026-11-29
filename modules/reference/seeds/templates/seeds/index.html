@@ -71,7 +71,7 @@
 {% block table_rows %}
   {% for item in items %}
     <tr data-seed-row class="{{ 'text-muted' if item.is_archived else '' }}"
-        data-search="{{ item.name }} {{ item.crop }} {{ item.kind }} {{ item.fao or '' }} {{ item.maturity or '' }} {{ item.packaging or '' }}"
+        data-search="{{ item.name }} {{ item.crop }} {{ item.kind }} {{ item.fao or '' }} {{ item.maturity or '' }} {{ item.packaging_unit.name if item.packaging_unit else (item.packaging or '') }}"
         data-crop="{{ item.crop }}" data-kind="{{ item.kind }}"
         data-maturity="{{ item.maturity or '' }}">
       <td class="text-start fw-semibold">
@@ -81,7 +81,7 @@
       <td>{{ item.kind }}</td>
       <td>{{ item.fao if item.fao is not none else '—' }}</td>
       <td>{{ item.maturity or '—' }}</td>
-      <td>{{ item.packaging or '—' }}</td>
+      <td>{{ item.packaging_unit.name if item.packaging_unit else (item.packaging or '—') }}</td>
       <td>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <a class="btn btn-sm btn-primary" href="{{ url_for('seeds.edit', id=item.id) }}">Редагувати</a>
