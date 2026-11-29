@@ -9,7 +9,11 @@
   <div class="col-md-4">{{ render_field(form.kind) }}</div>
   <div class="col-md-4">{{ render_field(form.fao) }}</div>
   <div class="col-md-4">{{ render_field(form.maturity) }}</div>
-  <div class="col-12">{{ render_field(form.packaging) }}
-    <div class="form-text">Заповнюйте фасування тільки за підтвердженими даними.</div>
+  <div class="col-12">{{ render_field(form.packaging_unit) }}
+    <div class="form-text">
+      Варіанти беруться з довідника
+      <a href="{{ url_for('units.index') }}" target="_blank" rel="noopener noreferrer">«Одиниці виміру»</a>.
+      Якщо потрібної одиниці немає, додайте її там та оновіть цю форму.
+    </div>
   </div>
 {% endblock %}
