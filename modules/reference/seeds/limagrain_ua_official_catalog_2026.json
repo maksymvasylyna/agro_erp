@@ -329,7 +329,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31263",
+      "name": "LG31263",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -345,7 +345,9 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": "кременисто-зубоподібний",
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31263",
+      "name_latin_evidence": "official_product_url_slug"
     },
     {
       "name": "LG31.272",
@@ -524,7 +526,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31415 ІНВАДОР",
+      "name": "LG31415 Invador",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -541,10 +543,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 55-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31415 ІНВАДОР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "МІДНАЙТ",
+      "name": "MIDNIGHT",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -560,10 +564,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": "зубоподібний",
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "МІДНАЙТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "УЕСЛІ",
+      "name": "UESLI",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -580,10 +586,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "УЕСЛІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ДЖОДІ",
+      "name": "JODIE",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -600,10 +608,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 80-85 тис./га; зона недостатнього зволоження: 60-65 тис./га; засушлива зона 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ДЖОДІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ІНВІТЕЙШН",
+      "name": "INVITATION",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -620,10 +630,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; засушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ІНВІТЕЙШН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ30308",
+      "name": "LG 30308",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -640,10 +652,12 @@
       "grain_type": "проміжний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 85-95 тис./га; зона недостатнього зволоження: 70-75 тис./га; засушлива зона 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30308",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31271",
+      "name": "LG 31271",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -660,10 +674,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "при достатньому зволоженні на силос – 80-95 тис/га; в посушливих умовах знижувати густоту до 65 тис/га і нижче",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31271",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31383",
+      "name": "LG31383",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -680,10 +696,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31383",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31479",
+      "name": "LG 31479",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -700,10 +718,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31479",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ХОНОРІН",
+      "name": "HONOREEN",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -720,7 +740,9 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60 тис./га; засушлива зона: 55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ХОНОРІН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "АВЕНЮ",
