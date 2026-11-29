@@ -5,21 +5,11 @@
 
 {% block form_fields %}
   <div class="col-md-6">{{ render_field(form.name) }}</div>
-  <div class="col-md-6">{{ render_field(form.manufacturer) }}</div>
   <div class="col-md-6">{{ render_field(form.crop) }}</div>
-  <div class="col-md-6">{{ render_field(form.kind) }}</div>
+  <div class="col-md-4">{{ render_field(form.kind) }}</div>
   <div class="col-md-4">{{ render_field(form.fao) }}</div>
-  <div class="col-md-4">{{ render_field(form.technology) }}</div>
   <div class="col-md-4">{{ render_field(form.maturity) }}</div>
-  <div class="col-md-4">{{ render_field(form.crop_use) }}</div>
-  <div class="col-md-4">{{ render_field(form.oil_type) }}</div>
-  <div class="col-md-4">{{ render_field(form.grain_type) }}</div>
-  <div class="col-md-6">{{ render_field(form.quality_group) }}</div>
-  <div class="col-md-6">{{ render_field(form.seed_unit) }}</div>
-  <div class="col-md-6">{{ render_field(form.packaging) }}
-    <div class="form-text">Не вигадуйте фасування чи посівні одиниці. Заповнюйте лише за підтвердженим джерелом.</div>
+  <div class="col-12">{{ render_field(form.packaging) }}
+    <div class="form-text">Заповнюйте фасування тільки за підтвердженими даними.</div>
   </div>
-  <div class="col-md-6">{{ render_field(form.source_url) }}</div>
-  <div class="col-12">{{ render_field(form.sowing_rate) }}</div>
-  <div class="col-12">{{ render_field(form.description) }}</div>
 {% endblock %}

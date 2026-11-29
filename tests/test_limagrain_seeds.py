@@ -1,6 +1,7 @@
 """Isolated SQLite tests for the sourced LG Seeds catalog and AgroERP seed module."""
 import copy
 import json
+import re
 import unittest
 
 from app import create_app
@@ -57,7 +58,7 @@ class LimagrainSeedCatalogTests(unittest.TestCase):
 class LimagrainSeedDirectoryTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app()
-        self.app.config.update(TESTING=True)
+        self.app.config.update(TESTING=True, WTF_CSRF_ENABLED=False)
         self.ctx = self.app.app_context()
         self.ctx.push()
         manufacturer = Manufacturer.query.filter_by(name="TEST-LG-SEEDS").first()
@@ -70,6 +71,8 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             name="LG-TEST-500", crop="Кукурудза на зерно", kind="Гібрид",
             fao=290, maturity="середньоранній", manufacturer_id=manufacturer.id,
             technology="Тестова технологія", packaging=None,
+            description="Джерельна характеристика для збереження",
+            sowing_rate="60-70 тис./га",
             source_url="https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31305/",
         )
         self.variety = Seed(
@@ -102,8 +105,17 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             self.assertIn('data-seed-row', page)
             self.assertIn('js/seeds_filters.js', page)
             self.assertIn('id="seeds-reset-filters"', page)
-            self.assertIn("https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31305/", page)
-            self.assertIn("LG Seeds", page)
+            # Exactly six planning columns plus a separate actions column.
+            header = re.search(r'<thead class="text-center">(.*?)</thead>', page, re.S).group(1)
+            self.assertEqual(7, header.count("<th"))
+            for label in ("Сорт / гібрид", "Культура", "Тип", "ФАО", "Стиглість", "Фасування", "Дії"):
+                self.assertIn(label, header)
+            for label in ("Виробник", "Технологія", "Особливості", "Джерело"):
+                self.assertNotIn(f"<th>{label}</th>", header)
+            self.assertNotIn("LG Seeds</a>", page)
+            self.assertIn('name="maturity"', page)
+            self.assertNotIn('name="manufacturer"', page)
+            self.assertNotIn('name="technology"', page)
             self.assertNotIn("Фільтрувати</button>", page.split("<noscript>")[0])
 
             filtered = client.get("/seeds?q=LG-TEST-WHEAT&server_filter=1")
@@ -128,6 +140,65 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             edit = client.get(f"/seeds/{self.hybrid.id}/edit")
             self.assertEqual(200, edit.status_code)
             self.assertIn("LG-TEST-500", edit.get_data(as_text=True))
+
+            content = edit.get_data(as_text=True)
+            for field in ("name", "crop", "kind", "fao", "maturity", "packaging"):
+                self.assertIn(f'name="{field}"', content)
+            for field in ("manufacturer", "technology", "crop_use", "oil_type",
+                          "grain_type", "quality_group", "sowing_rate", "description",
+                          "seed_unit", "source_url"):
+                self.assertNotIn(f'name="{field}"', content)
+
+    def test_saving_six_fields_preserves_source_and_other_traits(self):
+        with self.app.test_client() as client:
+            old_manufacturer = self.hybrid.manufacturer_id
+            old_source = self.hybrid.source_url
+            response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
+                "name": "LG-TEST-500",
+                "crop": "Кукурудза на зерно",
+                "kind": "Гібрид",
+                "fao": "290",
+                "maturity": "середньостиглий",
+                "packaging": "150 тис. насінин",
+            })
+            self.assertEqual(response.status_code, 302)
+            db.session.refresh(self.hybrid)
+            self.assertEqual(self.hybrid.maturity, "середньостиглий")
+            self.assertEqual(self.hybrid.packaging, "150 тис. насінин")
+            self.assertEqual(self.hybrid.manufacturer_id, old_manufacturer)
+            self.assertEqual(self.hybrid.source_url, old_source)
+            self.assertEqual(self.hybrid.technology, "Тестова технологія")
+            self.assertEqual(self.hybrid.description, "Джерельна характеристика для збереження")
+            self.assertEqual(self.hybrid.sowing_rate, "60-70 тис./га")
+
+    def test_create_defaults_to_limagrain_without_visible_manufacturer(self):
+        with self.app.test_client() as client:
+            response = client.post("/seeds/create", data={
+                "name": "LG-TEST-NEW",
+                "crop": "Ріпак озимий",
+                "kind": "Гібрид",
+                "fao": "",
+                "maturity": "середньоранній",
+                "packaging": "",
+            })
+            self.assertEqual(response.status_code, 302)
+            created = Seed.query.filter_by(name="LG-TEST-NEW").one()
+            self.assertEqual(created.manufacturer.name, "Limagrain")
+            self.assertIsNone(created.packaging)
+            db.session.delete(created)
+            db.session.commit()
+
+    def test_server_fallback_filters_visible_fields_only(self):
+        with self.app.test_client() as client:
+            response = client.get("/seeds?q=290&server_filter=1")
+            page = response.get_data(as_text=True)
+            self.assertIn("LG-TEST-500", page)
+            self.assertNotIn("LG-TEST-WHEAT", page)
+
+            response = client.get("/seeds?maturity=ранній&server_filter=1")
+            page = response.get_data(as_text=True)
+            self.assertIn("LG-TEST-WHEAT", page)
+            self.assertNotIn("LG-TEST-500", page)
 
     def test_seeds_do_not_enter_chemical_products(self):
         self.assertEqual(
