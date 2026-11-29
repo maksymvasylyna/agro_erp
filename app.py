@@ -61,6 +61,10 @@ def create_app():
         ensure_plans_schema()
         ensure_products_schema()
         db.create_all()
+        # Existing PostgreSQL seed tables need an additive unit-FK migration;
+        # db.create_all does not modify existing table columns.
+        from modules.reference.seeds.schema import ensure_schema as ensure_seeds_schema
+        ensure_seeds_schema()
         import_report = import_syngenta_if_requested()
         if import_report.get("status") not in ("not_requested", "already_imported"):
             app.logger.warning("Syngenta products catalog: %s", import_report)
