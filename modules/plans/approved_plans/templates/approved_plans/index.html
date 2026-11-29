@@ -58,8 +58,8 @@
     {% for plan in plans %}
     <tr>
       <td>{{ plan.field.name }}</td>
-      <td>{{ plan.field.area }}</td>
-      <td>{{ plan.field.culture.name if plan.field.culture else '—' }}</td>
+      <td>{{ season_labels[plan.id]['area'] }}</td>
+      <td>{{ season_labels[plan.id]['culture'] }}</td>
       <td>{{ plan.created_at.strftime('%Y-%m-%d') if plan.created_at else '' }}</td>
       <td>
         <a href="{{ url_for('approved_plans.view_plan', plan_id=plan.id) }}"
