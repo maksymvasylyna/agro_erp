@@ -6,7 +6,7 @@
   if (!form || !table) return;
 
   const search = form.elements.namedItem("q");
-  const keys = ["crop", "kind", "technology", "manufacturer"];
+  const keys = ["crop", "kind", "maturity"];
   const selects = Object.fromEntries(keys.map((key) => [key, form.elements.namedItem(key)]));
   if (!search || keys.some((key) => !selects[key])) return;
 
@@ -16,8 +16,7 @@
     search: normalize(element.dataset.search),
     crop: element.dataset.crop,
     kind: element.dataset.kind,
-    technology: element.dataset.technology,
-    manufacturer: element.dataset.manufacturer,
+    maturity: element.dataset.maturity,
   }));
   const originals = Object.fromEntries(
     keys.map((key) => [key, [...selects[key].options].map((option) => option.cloneNode(true))]),
