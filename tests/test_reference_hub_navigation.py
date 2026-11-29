@@ -30,8 +30,8 @@ class ReferenceHubNavigationTests(unittest.TestCase):
             self.assertNotIn('🏠 На головну', html)
             self.assertNotIn('border-success', html)
             self.assertEqual(html.count('class="container mt-4"'), 1)
-            self.assertEqual(html.count('class="card h-100 border-0 tile-card position-relative"'), 13)
-            self.assertEqual(html.count('class="stretched-link"'), 13)
+            self.assertEqual(html.count('class="card h-100 border-0 tile-card position-relative"'), 14)
+            self.assertEqual(html.count('class="stretched-link"'), 14)
 
     def test_all_existing_reference_links_are_kept(self):
         with self.app.test_request_context():
@@ -40,7 +40,7 @@ class ReferenceHubNavigationTests(unittest.TestCase):
             from flask import url_for
             endpoints = [
                 "units.index", "categories.index", "currencies.index",
-                "products.index", "manufacturers.index", "payers.index",
+                "products.index", "seeds.index", "manufacturers.index", "payers.index",
                 "cultures.index", "groups.index", "clusters.index",
                 "companies.index", "warehouses.index", "fields.index",
                 "treatment_types.index",
@@ -51,7 +51,7 @@ class ReferenceHubNavigationTests(unittest.TestCase):
             html = client.get("/reference").get_data(as_text=True)
             for link in links:
                 self.assertIn(f'href="{link}"', html)
-            self.assertEqual(html.count('aria-label="Відкрити довідник'), 13)
+            self.assertEqual(html.count('aria-label="Відкрити довідник'), 14)
 
 
 if __name__ == "__main__":
