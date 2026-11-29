@@ -2715,7 +2715,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ЗЕБРА",
+      "name": "LG Zebra",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2731,10 +2731,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ЗЕБРА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ Каліфорнія",
+      "name": "LG Californiya",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2750,10 +2752,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ Каліфорнія",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КАСТІНГ",
+      "name": "LG Kasting",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2769,10 +2773,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КАСТІНГ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ТОССА",
+      "name": "LG Tossa",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2788,10 +2794,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ТОССА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ТРІУМФ",
+      "name": "LG Triumph",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2807,10 +2815,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ТРІУМФ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ФЛАМЕНКО",
+      "name": "LG FLAMENKO",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2826,7 +2836,9 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ФЛАМЕНКО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     }
   ],
   "detail_updated_at": "2026-11-29",
