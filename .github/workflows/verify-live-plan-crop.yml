@@ -1,0 +1,48 @@
+name: Verify production 2027 sunflower plan display
+
+on:
+  push:
+    branches: [test/season-crop-live-check-2026-11-29]
+    paths: [".github/workflows/verify-live-plan-crop.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-read-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read-only verification of season crop, area and filters
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://agro-erp.onrender.com"
+          for path in "/plans/ready/" "/plans/ready/?culture_id=3" "/plans/ready/?culture_id=4" "/plans/ready/16"; do
+            name="$(echo "$path" | tr '/?=' '___')"
+            curl --fail --silent --show-error --location --retry 10 --retry-all-errors \
+              --retry-delay 5 --connect-timeout 20 --max-time 70 \
+              -o "/tmp/${name}.html" "${base}${path}"
+            echo "GET ${path}: HTTP 200"
+          done
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          def read(path):
+              name = path.translate(str.maketrans("/?=", "___"))
+              return Path("/tmp/" + name + ".html").read_text()
+
+          ready = read("/plans/ready/")
+          filtered_sun = read("/plans/ready/?culture_id=3")
+          filtered_wheat = read("/plans/ready/?culture_id=4")
+          details = read("/plans/ready/16")
+          expected = r"<td>\s*АКПД 001\s*</td>\s*<td>\s*34\.70 га\s*</td>\s*<td>\s*Соняшник\s*</td>"
+          assert re.search(expected, ready), "2027 plan row must show sunflower/34.70 ha"
+          assert re.search(expected, filtered_sun), "Sunflower filter must retain the 2027 plan"
+          assert "АКПД 001" not in filtered_wheat, "Wheat filter must exclude 2027 sunflower plan"
+          assert re.search(r"Культура:</strong>\s*Соняшник", details), "Plan details must show sunflower"
+          assert re.search(r"Площа:</strong>\s*34\.70 га", details), "Plan details must show seasonal area"
+          print("PASS: live 2027 plan 16, sunflower, 34.70 ha, both culture filters.")
+          PY
