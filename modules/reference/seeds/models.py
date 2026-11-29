@@ -23,6 +23,11 @@ class Seed(db.Model):
     quality_group = db.Column(db.String(100), nullable=True)
     sowing_rate = db.Column(db.Text, nullable=True)
     description = db.Column(db.Text, nullable=True)
+    # Canonical packaging unit comes from the Units master dictionary.
+    # Retain the previous free-text column only for backwards compatibility.
+    packaging_unit_id = db.Column(
+        db.Integer, db.ForeignKey("units.id", ondelete="RESTRICT"), nullable=True, index=True,
+    )
     packaging = db.Column(db.String(120), nullable=True)
     seed_unit = db.Column(db.String(80), nullable=True)
     source_url = db.Column(db.Text, nullable=True)
@@ -33,6 +38,7 @@ class Seed(db.Model):
 
     manufacturer = db.relationship("Manufacturer", backref="seed_varieties")
     culture = db.relationship("Culture", backref="seed_varieties")
+    packaging_unit = db.relationship("Unit", backref="seed_packaging_entries")
 
     def __repr__(self):
         return f"<Seed {self.name} ({self.crop})>"
