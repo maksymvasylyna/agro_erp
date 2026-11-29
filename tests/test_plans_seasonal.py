@@ -201,6 +201,61 @@ class PlanningSeasonsTests(unittest.TestCase):
         self.assertIn("80.00 га", selected)
         self.assertIn("Соняшник", selected)
 
+    def test_field_picker_has_season_scoped_culture_filter_and_list(self):
+        # The already-planned sunflower field must not populate the filter.
+        self.assertEqual(self.post_plan(2027).status_code, 302)
+        cluster = db.session.get(Cluster, self.ids["cluster"])
+        company = db.session.get(Company, self.ids["company"])
+        wheat = Culture.query.filter_by(name="Пшениця озима").one()
+        sunflower = Culture.query.filter_by(name="Соняшник").one()
+
+        new_field = Field(name="ТЕСТ 002", cluster=cluster, company=company,
+                          culture=wheat, area=65.0, is_active=True)
+        foreign_company = Company(name="Інше підприємство", cluster=cluster)
+        foreign_field = Field(name="ТЕСТ 003", cluster=cluster,
+                              company=foreign_company, culture=sunflower,
+                              area=45.0, is_active=True)
+        db.session.add_all([new_field, foreign_company, foreign_field])
+        db.session.flush()
+        for field, linked_company, crop, area in [
+            (new_field, company, wheat, Decimal("65.00")),
+            (foreign_field, foreign_company, sunflower, Decimal("45.00")),
+        ]:
+            record = FieldSeason(field_id=field.id,
+                                 season_id=self.ids["season_2027"],
+                                 cluster_id=cluster.id, company_id=linked_company.id,
+                                 area=area)
+            db.session.add(record)
+            db.session.flush()
+            db.session.add(FieldPlanting(field_season_id=record.id,
+                                         culture_id=crop.id, area=area))
+        db.session.commit()
+
+        url = f"/new_plans/select_field/{cluster.id}/{company.id}"
+        page = self.client.get(url)
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn('id="available-fields-table"', html)
+        self.assertIn('id="field-culture-filter"', html)
+        self.assertNotIn('class="card h-100"', html)
+        self.assertIn('Показано 1 із 1 полів', html)
+        self.assertIn('<option value="%s">Пшениця озима</option>' % wheat.id, html)
+        self.assertNotIn('<option value="%s">Соняшник</option>' % sunflower.id, html)
+        self.assertIn('data-culture-id="%s"' % wheat.id, html)
+        self.assertIn("filter.addEventListener('change', applyCultureFilter)", html)
+        self.assertIn("ТЕСТ 002", html)
+        self.assertNotIn("ТЕСТ 001", html)  # already has a 2027 plan
+        self.assertNotIn("ТЕСТ 003", html)  # belongs to another enterprise
+        self.assertIn("65.00 га", html)
+        self.assertIn(f"/new_plans/create/{new_field.id}", html)
+
+        self.year(2026)
+        old_season = self.client.get(url).get_data(as_text=True)
+        self.assertIn("ТЕСТ 001", old_season)
+        self.assertNotIn("ТЕСТ 002", old_season)
+        self.assertIn('<option value="%s">Пшениця озима</option>' % wheat.id,
+                      old_season)
+
     def test_bulk_selection_does_not_leak_other_seasons(self):
         self.year(2024)
         page = self.client.get(
