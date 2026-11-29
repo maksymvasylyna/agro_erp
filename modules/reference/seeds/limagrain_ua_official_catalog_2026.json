@@ -964,7 +964,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КЕРАМІК",
+      "name": "LG Keramik",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -980,10 +980,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": "А (цінна)",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КЕРАМІК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КРУЗАК",
+      "name": "LG Cruzak",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -999,10 +1001,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": "В",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КРУЗАК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ОПТІМІСТ",
+      "name": "LG OPTIMIST",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1022,10 +1026,12 @@
       "grain_type": null,
       "quality_group": "А (цінна)",
       "sowing_rate": "3 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ОПТІМІСТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ РОЗАРКА",
+      "name": "LG Rozarka",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1042,10 +1048,12 @@
       "grain_type": null,
       "quality_group": "А (цінна)",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ РОЗАРКА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ СТРІМАК",
+      "name": "LG STRIMAK",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1062,10 +1070,12 @@
       "grain_type": null,
       "quality_group": "А (цінна)",
       "sowing_rate": "3 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ СТРІМАК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ПЛЕЯДА",
+      "name": "Plejada",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1082,10 +1092,12 @@
       "grain_type": null,
       "quality_group": "B, хлібопекарська",
       "sowing_rate": "3.5 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ПЛЕЯДА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ФРІСКІ",
+      "name": "Friski",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1102,10 +1114,12 @@
       "grain_type": null,
       "quality_group": "B",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ФРІСКІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АБСОЛЮТ",
+      "name": "ABSOLUT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1122,10 +1136,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АБСОЛЮТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АКАПУЛЬКО",
+      "name": "ACAPULCO",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1141,10 +1157,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АКАПУЛЬКО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АЛЕКСАНДЕР",
+      "name": "ALEXANDER",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1160,7 +1178,9 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АЛЕКСАНДЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "АМБАССАДОР",
