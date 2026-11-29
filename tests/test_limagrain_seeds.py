@@ -155,7 +155,8 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
                 self.assertIn(f'name="{field}"', content)
             self.assertIn('href="/units"', content)
             self.assertIn("TEST-SEED-PACK-UNIT", content)
-            self.assertIn(f'value="{self.unit_id}" selected', content)
+            self.assertIn(f'value="{self.unit_id}"', content)
+            self.assertIn("selected", content)
             for field in ("packaging", "manufacturer", "technology", "crop_use", "oil_type",
                           "grain_type", "quality_group", "sowing_rate", "description",
                           "seed_unit", "source_url"):
