@@ -110,9 +110,16 @@ def select_field(cluster_id, company_id):
                 FieldSeason.company_id == company_id)
         .order_by(Field.name).all()
     )
+    # Build the filter exclusively from eligible fields of this enterprise
+    # in the selected season. No global crops or crops from planned fields.
+    culture_options = sorted(
+        {(planting.culture_id, planting.culture.name)
+         for row in rows for planting in row.plantings},
+        key=lambda entry: entry[1].casefold(),
+    )
     return render_template(
         "new_plans/select_field.html", company=company, cluster_id=cluster_id,
-        fields=[r.field for r in rows], season_labels=_season_labels(rows),
+        available_fields=rows, culture_options=culture_options,
         **context(),
     )
 
