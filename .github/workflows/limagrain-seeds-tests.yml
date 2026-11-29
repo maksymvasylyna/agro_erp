@@ -1,0 +1,44 @@
+name: AgroERP Limagrain seeds catalog and directory tests
+
+on:
+  pull_request:
+    paths:
+      - "modules/reference/seeds/**"
+      - "modules/reference/templates/reference/index.html"
+      - "register_blueprints.py"
+      - "app.py"
+      - "wsgi.py"
+      - "static/js/seeds_filters.js"
+      - "tests/test_limagrain_seeds.py"
+      - ".github/workflows/limagrain-seeds-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/reference/seeds/**"
+      - "modules/reference/templates/reference/index.html"
+      - "register_blueprints.py"
+      - "app.py"
+      - "wsgi.py"
+      - "static/js/seeds_filters.js"
+      - "tests/test_limagrain_seeds.py"
+      - ".github/workflows/limagrain-seeds-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-limagrain-seeds:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Validate 126 Limagrain sources and directory with temporary SQLite
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "limagrain-seeds-ci-only"
+        run: python -m unittest discover -s tests -p "test_limagrain_seeds.py" -v

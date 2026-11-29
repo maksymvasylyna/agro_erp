@@ -12,6 +12,7 @@ def register_blueprints(app):
     from modules.reference.groups.routes import bp as groups_bp
     from modules.reference.companies.routes import companies_bp
     from modules.reference.products.routes import products_bp
+    from modules.reference.seeds.routes import seeds_bp
     from modules.reference.fields.routes import fields_bp
     from modules.structure.routes import structure_bp
     from modules.structure.fields_structure.routes import fields_structure_bp
@@ -49,6 +50,7 @@ def register_blueprints(app):
     app.register_blueprint(groups_bp)
     app.register_blueprint(companies_bp)
     app.register_blueprint(products_bp)
+    app.register_blueprint(seeds_bp)
     app.register_blueprint(fields_bp)
     app.register_blueprint(structure_bp)
     app.register_blueprint(fields_structure_bp)
