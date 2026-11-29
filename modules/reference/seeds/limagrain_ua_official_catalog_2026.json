@@ -1183,7 +1183,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АМБАССАДОР",
+      "name": "AMBASSADOR",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1200,10 +1200,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АМБАССАДОР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АННІСТОН",
+      "name": "ANNISTON",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1220,10 +1222,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350–450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АННІСТОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АРТЕМІС",
+      "name": "ARTEMIS",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1240,10 +1244,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АРТЕМІС",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АРХІТЕКТ",
+      "name": "ARCHITECT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1260,10 +1266,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "400-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АРХІТЕКТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АСТРОНОМ",
+      "name": "ASTRONOM",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1279,10 +1287,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АСТРОНОМ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АУРЕЛІЯ",
+      "name": "AURELIA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1299,7 +1309,9 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АУРЕЛІЯ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "КАРЛТОН КЛ",
@@ -1322,7 +1334,7 @@
       "detail_verified": true
     },
     {
-      "name": "ЛГ АВЕНГЕР",
+      "name": "LG Avenger",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1338,10 +1350,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АВЕНГЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АВІРОН",
+      "name": "LG AVIRON",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1358,10 +1372,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АВІРОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДАМАНТ",
+      "name": "LG ADAMANT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1378,7 +1394,9 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДАМАНТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ АДАПТ",
