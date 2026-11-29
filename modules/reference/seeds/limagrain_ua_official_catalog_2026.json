@@ -293,13 +293,17 @@
       "fao": 250,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "висока толерантність до посухи; висока пластичність до умов вирощування; хороша вологовіддача",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31261/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "кременисто-зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31263",
@@ -309,13 +313,16 @@
       "fao": 270,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньорання",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Висока енергія початкового росту; Висока толерантність до основних захворювань; Висока холодостійкість",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31263/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "кременисто-зубоподібний",
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ31272",
@@ -325,13 +332,17 @@
       "fao": 270,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "шалена популярність в Європі; стабільний в різних грунтово-кліматичних умовах; пластичний до технологій вирощування",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg-31272/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "кременисто-зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 85-95 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31305",
@@ -341,13 +352,17 @@
       "fao": 290,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "високий потенціал урожайності; швидка вологовіддача; висока толерантність до посухи",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31305/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 65-80 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31330",
@@ -357,13 +372,17 @@
       "fao": 320,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "високий потенціал урожайності; висока адаптивність в різних умовах; висока толерантність до посухи",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg-31330/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31332",
@@ -373,13 +392,17 @@
       "fao": 310,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "висока енергія росту; високий потенціал урожайності; толерантий до ураження стебловим метеликом",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31332/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31350",
@@ -389,13 +412,17 @@
       "fao": 330,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид з програми Данубія; Зареєстровано в 2024 (IT/SK); Середня висота рослини",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31350/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 57-65 тис./га; засушлива зона: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31365",
@@ -405,13 +432,17 @@
       "fao": 350,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид з програми Данубія; Реєстрація: зима 2025; Середня висота рослини",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31365/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 57-65 тис./га; засушлива зона: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31377",
@@ -421,13 +452,17 @@
       "fao": 350,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "високий потенціал урожайності в комбінації з високою толерантністю до посухи; здоровий вигляд рослини із гарною стійкістю до хвороб; ефект «стей грін» протягом усього періоду вегетації",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg-31377/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 70–85 тис./га; зона недостатнього зволоження: 60–70 тис./га; посушлива зона: 50–55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31380",
@@ -437,13 +472,17 @@
       "fao": 380,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "средньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Швидка вологовіддача; Толерантний до посушливих умов; Висока стабільність",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31380/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 55-65 тис./га; засушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31415 ІНВАДОР",
@@ -2146,5 +2185,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 10
+  "detail_processed_count": 20
 }
