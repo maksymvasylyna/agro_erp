@@ -84,11 +84,12 @@
     "Технологія з явного позначення суфікса потребує подальшої перевірки для кожного гібрида.",
     "Дубль LG Optimist усунуто.",
     "Не присвоювати випадкові посівні одиниці, посівні норми або сертифікацію.",
-    "Мовні дрібні відмінності у стиглості нормалізовано для однакових фільтрів; агрономічні класифікації не виводяться з непрямих ознак."
+    "Мовні дрібні відмінності у стиглості нормалізовано для однакових фільтрів; агрономічні класифікації не виводяться з непрямих ознак.",
+    "Усі 126 назв сортів і гібридів приведені до латиниці; 119 із оригінальних латинських заголовків, 7 зі звірених URL/джерел або з виправленням кириличних гомогліфів у назвах виробника. Кириличні попередні назви збережено в name_original_uk."
   ],
   "products": [
     {
-      "name": "БОКСЕР",
+      "name": "BOKSER",
       "crop": "Горох",
       "crop_use": null,
       "kind": "Сорт",
@@ -105,10 +106,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "0.9-1.2 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "БОКСЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КІНГФІШЕР",
+      "name": "LG KINGFISHER",
       "crop": "Горох",
       "crop_use": null,
       "kind": "Сорт",
@@ -125,10 +128,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "1-1.2 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КІНГФІШЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АДЕВЕЙ",
+      "name": "ADEVEY",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -145,10 +150,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; засушлива зона: 50-60 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АДЕВЕЙ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "Вуелта",
+      "name": "VUELTA",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -165,10 +172,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; засушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "Вуелта",
+      "name_latin_evidence": "source_slug_and_variety_register"
     },
     {
-      "name": "Гермін",
+      "name": "HERMEEN",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -184,10 +193,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": "кременисто-зубоподібний",
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "Гермін",
+      "name_latin_evidence": "source_slug_and_variety_register"
     },
     {
-      "name": "ЛГ30215",
+      "name": "LG 30.215",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -204,10 +215,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30215",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ30273",
+      "name": "LG30273",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -224,10 +237,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30273",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ30315",
+      "name": "LG30.315",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -244,10 +259,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30315",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31240",
+      "name": "LG 31.240",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -264,10 +281,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31240",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31252",
+      "name": "LG31252",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -284,10 +303,12 @@
       "grain_type": "кременисто-зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31252",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31261",
+      "name": "LG31261",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -304,10 +325,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31261",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31263",
+      "name": "LG31263",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -323,10 +346,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": "кременисто-зубоподібний",
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31263",
+      "name_latin_evidence": "official_product_url_slug"
     },
     {
-      "name": "ЛГ31272",
+      "name": "LG31.272",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -343,10 +368,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 85-95 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31272",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31305",
+      "name": "LG31305",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -363,10 +390,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-80 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31305",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31330",
+      "name": "LG31330",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -383,10 +412,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31330",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31332",
+      "name": "LG31332",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -403,10 +434,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31332",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31350",
+      "name": "LG 31.350",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -423,10 +456,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 57-65 тис./га; засушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31350",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31365",
+      "name": "LG 31.365",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -443,10 +478,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 57-65 тис./га; засушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31365",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31377",
+      "name": "LG31377",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -463,10 +500,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70–85 тис./га; зона недостатнього зволоження: 60–70 тис./га; посушлива зона: 50–55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31377",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31380",
+      "name": "LG31380",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -483,10 +522,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 55-65 тис./га; засушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31380",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31415 ІНВАДОР",
+      "name": "LG31415 Invador",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -503,10 +544,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 55-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31415 ІНВАДОР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "МІДНАЙТ",
+      "name": "MIDNIGHT",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -522,10 +565,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": "зубоподібний",
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "МІДНАЙТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "УЕСЛІ",
+      "name": "UESLI",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -542,10 +587,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "УЕСЛІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ДЖОДІ",
+      "name": "JODIE",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -562,10 +609,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 80-85 тис./га; зона недостатнього зволоження: 60-65 тис./га; засушлива зона 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ДЖОДІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ІНВІТЕЙШН",
+      "name": "INVITATION",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -582,10 +631,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; засушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ІНВІТЕЙШН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ30308",
+      "name": "LG 30308",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -602,10 +653,12 @@
       "grain_type": "проміжний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 85-95 тис./га; зона недостатнього зволоження: 70-75 тис./га; засушлива зона 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30308",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31271",
+      "name": "LG 31271",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -622,10 +675,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "при достатньому зволоженні на силос – 80-95 тис/га; в посушливих умовах знижувати густоту до 65 тис/га і нижче",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31271",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31383",
+      "name": "LG31383",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -642,10 +697,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31383",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31479",
+      "name": "LG 31479",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -662,10 +719,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31479",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ХОНОРІН",
+      "name": "HONOREEN",
       "crop": "Кукурудза на силос",
       "crop_use": "Силос",
       "kind": "Гібрид",
@@ -682,10 +741,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60 тис./га; засушлива зона: 55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ХОНОРІН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АВЕНЮ",
+      "name": "Avenue",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -702,10 +763,12 @@
       "grain_type": null,
       "quality_group": "B (хлібопекарський)",
       "sowing_rate": "4 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АВЕНЮ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АЛТІГО",
+      "name": "Altigo",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -722,10 +785,12 @@
       "grain_type": null,
       "quality_group": "B",
       "sowing_rate": "4- 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АЛТІГО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "КОЛОНІА",
+      "name": "COLONIA",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -742,10 +807,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "КОЛОНІА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АБРАЦО",
+      "name": "LG Abrazo",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -762,10 +829,12 @@
       "grain_type": null,
       "quality_group": "А (цінна) - B (хлібопекарська)",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АБРАЦО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АБСАЛОН",
+      "name": "LG Absalon",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -782,10 +851,12 @@
       "grain_type": null,
       "quality_group": "A",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АБСАЛОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АНЕРІ",
+      "name": "LG Aneri",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -802,10 +873,12 @@
       "grain_type": null,
       "quality_group": "A",
       "sowing_rate": "4-5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АНЕРІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРАГОНІТ",
+      "name": "LG Aragonit",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -822,10 +895,12 @@
       "grain_type": null,
       "quality_group": "A",
       "sowing_rate": "3.5 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРАГОНІТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРНОВА",
+      "name": "LG Arnova",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -841,10 +916,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": "B",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРНОВА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ЕГМОНТ",
+      "name": "LG Egmont",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -861,10 +938,12 @@
       "grain_type": null,
       "quality_group": "B (хлібопекарська)",
       "sowing_rate": "3.5 - 4.7 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ЕГМОНТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КВІТУМ",
+      "name": "LG Kvitum",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -881,10 +960,12 @@
       "grain_type": null,
       "quality_group": "B (хлібопекарська)",
       "sowing_rate": "3,5-5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КВІТУМ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КЕРАМІК",
+      "name": "LG Keramik",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -900,10 +981,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": "А (цінна)",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КЕРАМІК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КРУЗАК",
+      "name": "LG Cruzak",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -919,10 +1002,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": "В",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КРУЗАК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ОПТІМІСТ",
+      "name": "LG OPTIMIST",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -942,10 +1027,12 @@
       "grain_type": null,
       "quality_group": "А (цінна)",
       "sowing_rate": "3 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ОПТІМІСТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ РОЗАРКА",
+      "name": "LG Rozarka",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -962,10 +1049,12 @@
       "grain_type": null,
       "quality_group": "А (цінна)",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ РОЗАРКА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ СТРІМАК",
+      "name": "LG STRIMAK",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -982,10 +1071,12 @@
       "grain_type": null,
       "quality_group": "А (цінна)",
       "sowing_rate": "3 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ СТРІМАК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ПЛЕЯДА",
+      "name": "Plejada",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1002,10 +1093,12 @@
       "grain_type": null,
       "quality_group": "B, хлібопекарська",
       "sowing_rate": "3.5 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ПЛЕЯДА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ФРІСКІ",
+      "name": "Friski",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -1022,10 +1115,12 @@
       "grain_type": null,
       "quality_group": "B",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ФРІСКІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АБСОЛЮТ",
+      "name": "ABSOLUT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1042,10 +1137,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АБСОЛЮТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АКАПУЛЬКО",
+      "name": "ACAPULCO",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1061,10 +1158,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АКАПУЛЬКО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АЛЕКСАНДЕР",
+      "name": "ALEXANDER",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1080,10 +1179,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АЛЕКСАНДЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АМБАССАДОР",
+      "name": "AMBASSADOR",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1100,10 +1201,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АМБАССАДОР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АННІСТОН",
+      "name": "ANNISTON",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1120,10 +1223,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350–450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АННІСТОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АРТЕМІС",
+      "name": "ARTEMIS",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1140,10 +1245,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АРТЕМІС",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АРХІТЕКТ",
+      "name": "ARCHITECT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1160,10 +1267,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "400-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АРХІТЕКТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АСТРОНОМ",
+      "name": "ASTRONOM",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1179,10 +1288,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АСТРОНОМ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АУРЕЛІЯ",
+      "name": "AURELIA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1199,10 +1310,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АУРЕЛІЯ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "КАРЛТОН КЛ",
+      "name": "CARLTON CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1219,10 +1332,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "КАРЛТОН КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading_confusable_corrected"
     },
     {
-      "name": "ЛГ АВЕНГЕР",
+      "name": "LG Avenger",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1238,10 +1353,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АВЕНГЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АВІРОН",
+      "name": "LG AVIRON",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1258,10 +1375,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АВІРОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДАМАНТ",
+      "name": "LG ADAMANT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1278,10 +1397,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДАМАНТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДАПТ",
+      "name": "LG ADAPT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1298,10 +1419,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДАПТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДВЕНТУС",
+      "name": "LG ADVENTUS",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1318,10 +1441,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДВЕНТУС",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДЕЛІН",
+      "name": "LG ADELINE",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1338,10 +1463,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДЕЛІН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АКАДЕМІК",
+      "name": "LG AKADEMIC",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1358,10 +1485,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АКАДЕМІК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АКЕРМАН",
+      "name": "LG AKERMAN",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1378,10 +1507,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АКЕРМАН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АЛЬПІНА",
+      "name": "LG ALPINA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1398,10 +1529,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АЛЬПІНА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АНТІГУА",
+      "name": "LG ANTIGUA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1418,10 +1551,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АНТІГУА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРМАДА",
+      "name": "LG ARMADA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1438,10 +1573,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРМАДА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРНОЛЬД",
+      "name": "LG ARNOLD",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1458,10 +1595,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРНОЛЬД",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРРАКІС",
+      "name": "LG ARRAKIS",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1478,10 +1617,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРРАКІС",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АТАКАМА",
+      "name": "LG ATACAMA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1497,10 +1638,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АТАКАМА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АУСТІН",
+      "name": "LG AUSTIN",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1517,10 +1660,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АУСТІН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АФРОДІТА",
+      "name": "LG APHRODITE",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1537,10 +1682,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АФРОДІТА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КЕЛЬВІН КЛ",
+      "name": "LG Calvin CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1556,10 +1703,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КЕЛЬВІН КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КОНСАЛТ КЛ",
+      "name": "LG KONSALT KL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1576,10 +1725,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КОНСАЛТ КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КОНСТРУКТОР КЛ",
+      "name": "LG KONSTRUCTOR KL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1596,10 +1747,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "400-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КОНСТРУКТОР КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КОРСІКА КЛ",
+      "name": "LG CORSICA CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1615,10 +1768,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КОРСІКА КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КРИПТО КЛ",
+      "name": "LG KRIPTO CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1635,10 +1790,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КРИПТО КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ОКЛЕНД",
+      "name": "LG AUCKLAND",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1655,10 +1812,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ОКЛЕНД",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ СЕСИЛІЯ КЛ",
+      "name": "LG CECILIA CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1674,10 +1833,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ СЕСИЛІЯ КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ СКОРПІОН",
+      "name": "LG SCORPION",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1694,10 +1855,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ СКОРПІОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50430",
+      "name": "LG50430",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1714,10 +1877,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50430",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50449 СХ",
+      "name": "LG50449 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1734,10 +1899,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50449 СХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50450",
+      "name": "LG50450",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1754,10 +1921,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50450",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50455 КЛП",
+      "name": "LG50455 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1774,10 +1943,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50455 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50459 СХ",
+      "name": "LG50459 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1794,10 +1965,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50459 СХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50469 СX",
+      "name": "LG50469 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1814,10 +1987,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50469 СX",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50475",
+      "name": "LG50475",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1834,10 +2009,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50475",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50479 СX",
+      "name": "LG50479 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1854,10 +2031,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50479 СX",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50480",
+      "name": "LG 50480",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1874,10 +2053,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50480",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50486",
+      "name": "LG50486",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1894,10 +2075,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50486",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50487 ХО КЛП",
+      "name": "LG50487 HO CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1914,10 +2097,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50487 ХО КЛП",
+      "name_latin_evidence": "official_heading_corrected_to_latin_suffix"
     },
     {
-      "name": "ЛГ50489 СХ",
+      "name": "LG50489 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1934,10 +2119,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50489 СХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50500",
+      "name": "LG50500",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1954,10 +2141,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50500",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50501 КЛП",
+      "name": "LG50501 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1974,10 +2163,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50501 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50510",
+      "name": "LG50510",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1994,10 +2185,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50510",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50529 СX",
+      "name": "LG50529 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2014,10 +2207,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50529 СX",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50530 КЛП",
+      "name": "LG50530 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2034,10 +2229,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50530 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50540 ХО КЛП",
+      "name": "LG50540 HO CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2054,10 +2251,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50540 ХО КЛП",
+      "name_latin_evidence": "official_heading_corrected_to_latin_suffix"
     },
     {
-      "name": "ЛГ50541 КЛП",
+      "name": "LG50541 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2074,10 +2273,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 54 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50541 КЛП",
+      "name_latin_evidence": "official_heading_corrected_to_latin_suffix"
     },
     {
-      "name": "ЛГ50549 CХ",
+      "name": "LG50549 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2094,10 +2295,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 54 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50549 CХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50550 КЛП",
+      "name": "LG50550 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2114,10 +2317,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50550 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50610",
+      "name": "LG50610",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2134,10 +2339,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50610",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50616",
+      "name": "LG50616",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2154,10 +2361,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50616",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50621",
+      "name": "LG50621",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2174,10 +2383,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50621",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50635 КЛП",
+      "name": "LG 50635 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2194,10 +2405,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55-60 тис./га; зона недостатнього зволоження: до 50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50635 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50639 СХ",
+      "name": "LG50639 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2214,10 +2427,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50639 СХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50645 КЛП",
+      "name": "LG50645 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2234,10 +2449,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50645 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50689 СХ",
+      "name": "LG50689 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2254,10 +2471,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50689 СХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50797 КЛП",
+      "name": "LG50797 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2274,10 +2493,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50797 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ5478",
+      "name": "LG 54.78",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2294,10 +2515,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ5478",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ5542 КЛ",
+      "name": "LG55.42 CL",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2314,10 +2537,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ5542 КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ5555 КЛП",
+      "name": "LG5555 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2334,10 +2559,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ5555 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ57400 АР",
+      "name": "LG57400AR",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2354,10 +2581,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ57400 АР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ58390 КЛ",
+      "name": "LG58390 CL",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2374,10 +2603,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ58390 КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ58630 КЛ",
+      "name": "LG58630 CL",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2394,10 +2625,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ58630 КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ59580",
+      "name": "LG59580",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2414,10 +2647,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ59580",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ТУНКА",
+      "name": "TUNCA",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2434,10 +2669,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ТУНКА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "КАЗАНОВА",
+      "name": "CASANOVA",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2453,10 +2690,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "КАЗАНОВА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ БЕЛЬКАНТО",
+      "name": "LG BELKANTO",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2472,10 +2711,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ БЕЛЬКАНТО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ЗЕБРА",
+      "name": "LG Zebra",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2491,10 +2732,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ЗЕБРА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ Каліфорнія",
+      "name": "LG Californiya",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2510,10 +2753,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ Каліфорнія",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КАСТІНГ",
+      "name": "LG Kasting",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2529,10 +2774,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КАСТІНГ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ТОССА",
+      "name": "LG Tossa",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2548,10 +2795,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ТОССА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ТРІУМФ",
+      "name": "LG Triumph",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2567,10 +2816,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ТРІУМФ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ФЛАМЕНКО",
+      "name": "LG FLAMENKO",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2586,9 +2837,14 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ФЛАМЕНКО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 126
+  "detail_processed_count": 126,
+  "naming_convention": "Original Latin spelling from LG Seeds cultivar product pages, retaining official digit codes and suffixes; Ukrainian historical name preserved in name_original_uk.",
+  "latin_names_verified": 126,
+  "latin_names_verified_date": "2026-11-29"
 }
