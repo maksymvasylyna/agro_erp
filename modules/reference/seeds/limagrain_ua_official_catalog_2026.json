@@ -745,7 +745,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АВЕНЮ",
+      "name": "Avenue",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -762,10 +762,12 @@
       "grain_type": null,
       "quality_group": "B (хлібопекарський)",
       "sowing_rate": "4 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АВЕНЮ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АЛТІГО",
+      "name": "Altigo",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -782,10 +784,12 @@
       "grain_type": null,
       "quality_group": "B",
       "sowing_rate": "4- 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АЛТІГО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "КОЛОНІА",
+      "name": "COLONIA",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -802,10 +806,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "КОЛОНІА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АБРАЦО",
+      "name": "LG Abrazo",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -822,10 +828,12 @@
       "grain_type": null,
       "quality_group": "А (цінна) - B (хлібопекарська)",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АБРАЦО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АБСАЛОН",
+      "name": "LG Absalon",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -842,10 +850,12 @@
       "grain_type": null,
       "quality_group": "A",
       "sowing_rate": "3.5 - 5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АБСАЛОН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АНЕРІ",
+      "name": "LG Aneri",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -862,10 +872,12 @@
       "grain_type": null,
       "quality_group": "A",
       "sowing_rate": "4-5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АНЕРІ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРАГОНІТ",
+      "name": "LG Aragonit",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -882,10 +894,12 @@
       "grain_type": null,
       "quality_group": "A",
       "sowing_rate": "3.5 - 4.5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРАГОНІТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРНОВА",
+      "name": "LG Arnova",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -901,10 +915,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": "B",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРНОВА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ЕГМОНТ",
+      "name": "LG Egmont",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -921,10 +937,12 @@
       "grain_type": null,
       "quality_group": "B (хлібопекарська)",
       "sowing_rate": "3.5 - 4.7 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ЕГМОНТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КВІТУМ",
+      "name": "LG Kvitum",
       "crop": "Пшениця",
       "crop_use": null,
       "kind": "Сорт",
@@ -941,7 +959,9 @@
       "grain_type": null,
       "quality_group": "B (хлібопекарська)",
       "sowing_rate": "3,5-5 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КВІТУМ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ КЕРАМІК",
