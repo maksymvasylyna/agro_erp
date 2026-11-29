@@ -1565,13 +1565,17 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "новинка в сезоні 2025 для виробничої системи Clearfield®; гібрид поєднує в собі віддмінний потенціал врожайності, потужний імунітет, включаючи високу толернатність до вертицильозу, стійкість до вірусу TuYV, ген стійкості до фомозу RLM7 та високий вихід олії",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-konsalt-kl/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ КОНСТРУКТОР КЛ",
@@ -1581,13 +1585,17 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "відмінне рішення для виробничої системи Clearfield®; унікальний та інноваційний гібрид який на всіх етапах росту і розвитку демонструє високу адаптивність та стійкість по відношенню до основних шкодочинних та лімітуючих чинників, що підтверджується високим рівнем врожайності та стабільності; генетична стікість до TuYV",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-konstruktor-kl/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "400-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ КОРСІКА КЛ",
@@ -1597,13 +1605,16 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньостиглий гібрид нового покоління.; Поєднання унікальних переваг дозволяють досягти нового рівня врожайності у виробничій системі Clearfield®.",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-corsica-cl/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ КРИПТО КЛ",
@@ -1613,13 +1624,17 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "новий високоврожайний продукт під виробничу систему Clearfield®; середньоранній N-Flex гібрид; швидкий осінній та весняний розвиток",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-krypto-kl/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ ОКЛЕНД",
@@ -1629,13 +1644,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид з сильним імунитетом та високими показниками врожайності; Відмінно підійде в регіони та умови з ризиком поширення основних хвороб; Потужний осінній розвиток та висока зимостійкість",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-auckland/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ СЕСИЛІЯ КЛ",
@@ -1645,13 +1664,16 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид нової генерації для виробничої системи Clearfield®.; Поєднує стійкість до TuYV (Вірус жовтухи турнепсу) + стійкість до фомозу RLM7.",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-cecilia-cl/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ СКОРПІОН",
@@ -1661,13 +1683,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид з генетичною стійкістю до кили капусти; Високий рівень врожайності як в умовах поширення кили капусти, так і в звичайних умовах вирощування; Характеризується швидким осіннім та весняним розвитком, високою толерантністю до вертицильозу та фомозу",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-skorpion/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50430",
@@ -1677,13 +1703,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній-cередньоранній, лінолевий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид проекту OR-X з найвищою генетичною стійкістю до нових рас вовчку > G; Гибрид під класичну технологію​; Спеціалізований гібрид для вирішення проблем з поширенням вірулентних рас вовчку ​",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50430/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50449 СХ",
@@ -1693,13 +1723,17 @@
       "fao": null,
       "technology": "ExpressSun",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній-cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид стійкий до вовчка рас А-G; стійкій до несправжньої борошнистої роси \\- MGP; гібрид під технологію Экспресс Сан, стійкий до гербіциду Express ™ та Express GOLD ™ компанії FMC",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50449-sh/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50450",
@@ -1709,13 +1743,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній-ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "нова генетика для отримання високих ранніх врожаїв, за різних умов вирощування; гібрид стійкий до вовчка рас А-G; висока енергія початкового росту",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50450/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50455 КЛП",
@@ -1725,13 +1763,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "ранній широко районований гібрид КЛП; ідеально підходить для зон, де є необхідність в гібридах з коротким вегетаційним періодом; гібрид стійкий до вовчка рас А-G, технологія SUNEO",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-50455-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50459 СХ",
@@ -1741,13 +1783,17 @@
       "fao": null,
       "technology": "ExpressSun",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній-ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "ТОП експрес ВО гібрид; Максимальний потенціал в інтенсивних зонах; Висока толлерантність до основних інфекційних хвороб та несправжньої борошнистої роси.",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50459-sx/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50469 СX",
@@ -2391,5 +2437,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 74
+  "detail_processed_count": 86
 }
