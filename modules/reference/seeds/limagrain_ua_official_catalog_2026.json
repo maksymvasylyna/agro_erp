@@ -2519,13 +2519,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Озимий 2-рядний ячмінь фуражного типу використання з високими показниками урожайності та здоров’я; Невибагливий до грунтів та попередників",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-kasting/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ ТОССА",
@@ -2535,13 +2538,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Дуже висока врожайність у поєднанні з відмінними якісними показниками для пивоварної галузі",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-tossa/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ ТРІУМФ",
@@ -2551,13 +2557,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Озимий 6-рядний ячмінь з високими показниками урожайності та здоров’я; Найпопулярніший озимий сорт на Чеському ринку",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-triumf/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ ФЛАМЕНКО",
@@ -2567,15 +2576,18 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньопізній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Відмінні пивоварні якості та комбінація агрономіних переваг для успішного отримання високих сталих врожаїв",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-flamenko/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 122
+  "detail_processed_count": 126
 }
