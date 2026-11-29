@@ -691,13 +691,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ультраранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "ультраранній, напівкарликовий, продовольчий сорт озимої пшениці В-типу; оптимальний попередник для оз. ріпаку та проміжних культур",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/avenyu/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B (хлібопекарський)",
+      "sowing_rate": "4 - 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "АЛТІГО",
@@ -707,13 +711,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "короткостебельний, остистий, високоврожайний в ранній групі хлібопекарський сорт; високі показники посухостійкості; добре витримує загущення",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/altigo/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B",
+      "sowing_rate": "4- 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "КОЛОНІА",
@@ -723,13 +731,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "популярний сорт на українському ринку; розкриває свій потенціал в інтенсивних технологіях вирощування; формував урожайність 13 т/га у товарних посівах Житомирської обл.",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/kolonia/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "3.5 - 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АБРАЦО",
@@ -739,13 +751,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Сорт з відмінними показниками адаптивності для умов центрально південної частини України; Напівкарликовий сорт ранньої групи стиглості з остистим типом колосу",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-abraczo/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "А (цінна) - B (хлібопекарська)",
+      "sowing_rate": "3.5 - 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АБСАЛОН",
@@ -755,13 +771,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Ранній інтенсивний високопродуктивний сорт для Центрально-Південних умов України; Високі та стабільні показники врожайності, якості та посухостійкості; Має високі показники здоров'я",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-absalon/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "A",
+      "sowing_rate": "3.5 - 5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АНЕРІ",
@@ -771,13 +791,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "середньоранній сорт з високими якісними показниками та високим рівнем урожайності; невибагливий до умов вирощування",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-aneri/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "A",
+      "sowing_rate": "4-5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АРАГОНІТ",
@@ -787,13 +811,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "сорт середньоїї групи стиглості з високими показниками якості; високі показники здоров'я та врожайності у зоні лісостепу та полісся",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-aragonit/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "A",
+      "sowing_rate": "3.5 - 4.5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АРНОВА",
@@ -803,13 +831,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "ранній сорт з високими показниками урожайності та адаптації для умов України; стабільний в усіх умовах вирощування",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-arnova/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B",
+      "detail_verified": true
     },
     {
       "name": "ЛГ ЕГМОНТ",
@@ -819,13 +850,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "середньостиглий сорт з передовими показниками толерантності до основних хвороб; стабільність в різних умовах виро̺щування",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-egmont/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B (хлібопекарська)",
+      "sowing_rate": "3.5 - 4.7 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ КВІТУМ",
@@ -835,13 +870,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньоранній безостий сорт німецького походження; Характеризується високими показниками врожайності, зимостійкості та високими адаптивними показниками",
       "source_url": "https://lgseeds.com.ua/product/pshenyczya/lg-kvitum/",
       "source_listing": "https://lgseeds.com.ua/product/pshenyczya/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": "B (хлібопекарська)",
+      "sowing_rate": "3,5-5 млн/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ КЕРАМІК",
@@ -2224,5 +2263,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 30
+  "detail_processed_count": 40
 }
