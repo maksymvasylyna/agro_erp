@@ -60,3 +60,13 @@ if os.environ.get("AGROERP_IMPORT_LIMAGRAIN_SEEDS_2026_ONCE") == (
     from modules.reference.seeds.catalog_import import run_once as import_limagrain_seeds_once
     with app.app_context():
         app.logger.warning("AgroERP Limagrain seed directory: %s", import_limagrain_seeds_once())
+
+
+# Audited in-place Latin naming correction for all 126 imported Limagrain seeds.
+# Operator enables for ONE production deploy only; automatically idempotent.
+if os.environ.get("AGROERP_NORMALIZE_LIMAGRAIN_NAMES_LATIN_ONCE") == (
+    "APPLY_126_VERIFIED_LATIN_NAMES_2026_11_29"
+):
+    from modules.reference.seeds.latin_name_migration import run_once as fix_lg_latin_names
+    with app.app_context():
+        app.logger.warning("AgroERP Limagrain Latin names: %s", fix_lg_latin_names())
