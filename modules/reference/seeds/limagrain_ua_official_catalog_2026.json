@@ -1314,7 +1314,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "КАРЛТОН КЛ",
+      "name": "CARLTON CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1331,7 +1331,9 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "КАРЛТОН КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading_confusable_corrected"
     },
     {
       "name": "LG Avenger",
@@ -1399,7 +1401,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДАПТ",
+      "name": "LG ADAPT",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1416,10 +1418,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДАПТ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДВЕНТУС",
+      "name": "LG ADVENTUS",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1436,10 +1440,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДВЕНТУС",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АДЕЛІН",
+      "name": "LG ADELINE",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1456,10 +1462,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АДЕЛІН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АКАДЕМІК",
+      "name": "LG AKADEMIC",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1476,10 +1484,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АКАДЕМІК",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АКЕРМАН",
+      "name": "LG AKERMAN",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1496,10 +1506,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АКЕРМАН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АЛЬПІНА",
+      "name": "LG ALPINA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1516,10 +1528,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АЛЬПІНА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АНТІГУА",
+      "name": "LG ANTIGUA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1536,10 +1550,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АНТІГУА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРМАДА",
+      "name": "LG ARMADA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1556,10 +1572,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРМАДА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРНОЛЬД",
+      "name": "LG ARNOLD",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1576,10 +1594,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРНОЛЬД",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АРРАКІС",
+      "name": "LG ARRAKIS",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1596,7 +1616,9 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АРРАКІС",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ АТАКАМА",
