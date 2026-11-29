@@ -50,3 +50,13 @@ if os.environ.get("AGROERP_CAP_SYNGENTA_PACKAGING_20_ONCE") == (
     from scripts.cap_syngenta_packaging_20_2026 import run_once as cap_packaging_once
     with app.app_context():
         app.logger.warning("AgroERP Syngenta maximum 20 L/kg packaging: %s", cap_packaging_once())
+
+
+# Official Limagrain seed index: one-time audited 126-row import.
+# Safe by default; enabled only for one controlled production deployment.
+if os.environ.get("AGROERP_IMPORT_LIMAGRAIN_SEEDS_2026_ONCE") == (
+    "IMPORT_126_OFFICIAL_LIMAGRAIN_SEEDS_20261129"
+):
+    from modules.reference.seeds.catalog_import import run_once as import_limagrain_seeds_once
+    with app.app_context():
+        app.logger.warning("AgroERP Limagrain seed directory: %s", import_limagrain_seeds_once())
