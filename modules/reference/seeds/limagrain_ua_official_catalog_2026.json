@@ -1621,7 +1621,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АТАКАМА",
+      "name": "LG ATACAMA",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1637,10 +1637,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АТАКАМА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АУСТІН",
+      "name": "LG AUSTIN",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1657,10 +1659,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АУСТІН",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ АФРОДІТА",
+      "name": "LG APHRODITE",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1677,10 +1681,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ АФРОДІТА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КЕЛЬВІН КЛ",
+      "name": "LG Calvin CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1696,10 +1702,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КЕЛЬВІН КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КОНСАЛТ КЛ",
+      "name": "LG KONSALT KL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1716,10 +1724,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КОНСАЛТ КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КОНСТРУКТОР КЛ",
+      "name": "LG KONSTRUCTOR KL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1736,10 +1746,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "400-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КОНСТРУКТОР КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КОРСІКА КЛ",
+      "name": "LG CORSICA CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1755,10 +1767,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КОРСІКА КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КРИПТО КЛ",
+      "name": "LG KRIPTO CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1775,10 +1789,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-450 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КРИПТО КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ ОКЛЕНД",
+      "name": "LG AUCKLAND",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1795,10 +1811,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "350-500 тис/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ ОКЛЕНД",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ СЕСИЛІЯ КЛ",
+      "name": "LG CECILIA CL",
       "crop": "Ріпак озимий",
       "crop_use": null,
       "kind": "Гібрид",
@@ -1814,7 +1832,9 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ СЕСИЛІЯ КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ СКОРПІОН",
