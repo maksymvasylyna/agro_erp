@@ -2497,7 +2497,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ5478",
+      "name": "LG 54.78",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2514,10 +2514,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ5478",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ5542 КЛ",
+      "name": "LG55.42 CL",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2534,10 +2536,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ5542 КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ5555 КЛП",
+      "name": "LG5555 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2554,10 +2558,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ5555 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ57400 АР",
+      "name": "LG57400AR",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2574,10 +2580,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ57400 АР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ58390 КЛ",
+      "name": "LG58390 CL",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2594,10 +2602,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ58390 КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ58630 КЛ",
+      "name": "LG58630 CL",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2614,10 +2624,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ58630 КЛ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ59580",
+      "name": "LG59580",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2634,10 +2646,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ59580",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ТУНКА",
+      "name": "TUNCA",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2654,10 +2668,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ТУНКА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "КАЗАНОВА",
+      "name": "CASANOVA",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2673,10 +2689,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "КАЗАНОВА",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ БЕЛЬКАНТО",
+      "name": "LG BELKANTO",
       "crop": "Ячмінь",
       "crop_use": null,
       "kind": "Сорт",
@@ -2692,7 +2710,9 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": null,
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ БЕЛЬКАНТО",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ ЗЕБРА",
