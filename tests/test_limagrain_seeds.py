@@ -10,6 +10,8 @@ from modules.reference.seeds.catalog_import import EXPECTED, SOURCE, validate_ca
 from modules.reference.seeds.models import Seed
 from modules.reference.manufacturers.models import Manufacturer
 from modules.reference.products.models import Product
+from modules.reference.units.models import Unit
+from sqlalchemy import inspect
 
 
 class LimagrainSeedCatalogTests(unittest.TestCase):
@@ -67,10 +69,15 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             db.session.add(manufacturer)
             db.session.flush()
         self.manufacturer_id = manufacturer.id
+        self.unit = Unit(name="TEST-SEED-PACK-UNIT")
+        db.session.add(self.unit)
+        db.session.flush()
+        self.unit_id = self.unit.id
         self.hybrid = Seed(
             name="LG-TEST-500", crop="Кукурудза на зерно", kind="Гібрид",
             fao=290, maturity="середньоранній", manufacturer_id=manufacturer.id,
             technology="Тестова технологія", packaging=None,
+            packaging_unit_id=self.unit_id,
             description="Джерельна характеристика для збереження",
             sowing_rate="60-70 тис./га",
             source_url="https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31305/",
@@ -89,6 +96,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
 
     def tearDown(self):
         Seed.query.filter(Seed.manufacturer_id == self.manufacturer_id).delete(synchronize_session=False)
+        Unit.query.filter(Unit.id == self.unit_id).delete(synchronize_session=False)
         Manufacturer.query.filter_by(id=self.manufacturer_id).delete(synchronize_session=False)
         db.session.commit()
         self.ctx.pop()
@@ -105,6 +113,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             self.assertIn('data-seed-row', page)
             self.assertIn('js/seeds_filters.js', page)
             self.assertIn('id="seeds-reset-filters"', page)
+            self.assertIn("TEST-SEED-PACK-UNIT", page)
             # Exactly six planning columns plus a separate actions column.
             header = re.search(r'<thead class="text-center">(.*?)</thead>', page, re.S).group(1)
             self.assertEqual(7, header.count("<th"))
@@ -142,9 +151,12 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             self.assertIn("LG-TEST-500", edit.get_data(as_text=True))
 
             content = edit.get_data(as_text=True)
-            for field in ("name", "crop", "kind", "fao", "maturity", "packaging"):
+            for field in ("name", "crop", "kind", "fao", "maturity", "packaging_unit"):
                 self.assertIn(f'name="{field}"', content)
-            for field in ("manufacturer", "technology", "crop_use", "oil_type",
+            self.assertIn('href="/units"', content)
+            self.assertIn("TEST-SEED-PACK-UNIT", content)
+            self.assertIn(f'value="{self.unit_id}" selected', content)
+            for field in ("packaging", "manufacturer", "technology", "crop_use", "oil_type",
                           "grain_type", "quality_group", "sowing_rate", "description",
                           "seed_unit", "source_url"):
                 self.assertNotIn(f'name="{field}"', content)
@@ -159,12 +171,14 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
                 "kind": "Гібрид",
                 "fao": "290",
                 "maturity": "середньостиглий",
-                "packaging": "150 тис. насінин",
+                "packaging_unit": str(self.unit_id),
             })
             self.assertEqual(response.status_code, 302)
             db.session.refresh(self.hybrid)
             self.assertEqual(self.hybrid.maturity, "середньостиглий")
-            self.assertEqual(self.hybrid.packaging, "150 тис. насінин")
+            self.assertEqual(self.hybrid.packaging_unit_id, self.unit_id)
+            self.assertEqual(self.hybrid.packaging_unit.name, "TEST-SEED-PACK-UNIT")
+            self.assertIsNone(self.hybrid.packaging)
             self.assertEqual(self.hybrid.manufacturer_id, old_manufacturer)
             self.assertEqual(self.hybrid.source_url, old_source)
             self.assertEqual(self.hybrid.technology, "Тестова технологія")
@@ -179,11 +193,12 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
                 "kind": "Гібрид",
                 "fao": "",
                 "maturity": "середньоранній",
-                "packaging": "",
+                "packaging_unit": "",
             })
             self.assertEqual(response.status_code, 302)
             created = Seed.query.filter_by(name="LG-TEST-NEW").one()
             self.assertEqual(created.manufacturer.name, "Limagrain")
+            self.assertIsNone(created.packaging_unit_id)
             self.assertIsNone(created.packaging)
             db.session.delete(created)
             db.session.commit()
@@ -199,6 +214,51 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             page = response.get_data(as_text=True)
             self.assertIn("LG-TEST-WHEAT", page)
             self.assertNotIn("LG-TEST-500", page)
+
+    def test_unit_dictionary_changes_are_immediately_reflected(self):
+        with self.app.test_client() as client:
+            self.unit.name = "TEST-SEED-PACK-RENAMED"
+            db.session.commit()
+            list_page = client.get("/seeds").get_data(as_text=True)
+            self.assertIn("TEST-SEED-PACK-RENAMED", list_page)
+            editor = client.get(f"/seeds/{self.hybrid.id}/edit").get_data(as_text=True)
+            self.assertIn("TEST-SEED-PACK-RENAMED", editor)
+            self.assertIn('href="/units"', editor)
+            self.assertEqual(self.hybrid.packaging_unit_id, self.unit_id)
+
+    def test_unit_fk_and_dependency_prevent_deleting_in_use_unit(self):
+        constraints = inspect(db.engine).get_foreign_keys("seeds")
+        self.assertTrue(any(
+            c.get("referred_table") == "units" and
+            "packaging_unit_id" in c.get("constrained_columns", [])
+            for c in constraints
+        ))
+        with self.app.test_client() as client:
+            response = client.post(f"/units/delete/{self.unit_id}")
+            self.assertEqual(response.status_code, 302)
+            self.assertIsNotNone(db.session.get(Unit, self.unit_id))
+
+    def test_invalid_unit_cannot_be_saved(self):
+        with self.app.test_client() as client:
+            response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
+                "name": "LG-TEST-500",
+                "crop": "Кукурудза на зерно",
+                "kind": "Гібрид",
+                "fao": "290",
+                "maturity": "середньоранній",
+                "packaging_unit": "999999999",
+            })
+            self.assertEqual(response.status_code, 200)
+            db.session.refresh(self.hybrid)
+            self.assertEqual(self.hybrid.packaging_unit_id, self.unit_id)
+
+    def test_server_side_search_matches_current_unit_name(self):
+        with self.app.test_client() as client:
+            response = client.get("/seeds?q=TEST-SEED-PACK-UNIT&server_filter=1")
+            self.assertEqual(response.status_code, 200)
+            page = response.get_data(as_text=True)
+            self.assertIn("LG-TEST-500", page)
+            self.assertNotIn("LG-TEST-WHEAT", page)
 
     def test_seeds_do_not_enter_chemical_products(self):
         self.assertEqual(
