@@ -1327,13 +1327,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньоранній гібрид; Пластичний до термінів посіву; Має високі показники толернатності до основних захворювань (вертицильоз, циліндроспоріоз, фомоз)",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-adeline/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АКАДЕМІК",
@@ -1343,13 +1347,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньоранній широкоадаптований гібрид; ЛГ Академік характеризується широким профілем толерантності до основних захворювань; Гібрид ефективно використовую азотне живлення в різних умовах забезпеченості",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-akademic/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АКЕРМАН",
@@ -1359,13 +1367,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньопізній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид вирізняється стабільною врожайністю та напівпізнім циклом дозрівання, що пропонує винятковий потенціал.; пластичний до термінів посіву, висока зимостійкість, а також стійкість та толерантність до основних хвороб.; середньопізнє весняне відростання та цвітіння дозволяють уникнути негативного впливу весняних приморозків.",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/akerman/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АЛЬПІНА",
@@ -1375,13 +1387,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид, що поєднує стабільність і високу продуктивність з гектара.; характеризується швидким осіннім розвитком, в той самий час гарно реагує на рістрегуляцію.; генетичні особливості гібриду дають можливість ефективно протидіяти таким хворобам як фомоз, вертицильоз, циліндроспоріоз, а також вірусу TuYV.",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-alpina/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АНТІГУА",
@@ -1391,13 +1407,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "середньостиглий N-Flex гібрид; відмінне поєднанням найбільш важливих характеристик для отримання максимальних врожаїв; висока придатність до пізніх термінів висіву, висока посухостійкість та зимостійкість",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-antigua/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АРМАДА",
@@ -1407,13 +1427,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид пластичний до термінів посіву, з високою зимостійкістю та стійкістю до весняних приморозків; Зірка на європейському ринку; Гібрид, який поєднує максимальну кількість селекійних досягнень та максимально доповнює та страхує технологію в господарстві",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-armada/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АРНОЛЬД",
@@ -1423,13 +1447,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "відмінне рішення для раннього висіву; не схильний до витягування точки росту; низька потреба у використанні рістрегуляторів",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-arnold/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-500 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АРРАКІС",
@@ -1439,13 +1467,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид з високим виходом олії, як бонус до високих показників урожайності.; підходить для всіх ґрунтово-кліматичних та технологічних умов України.; пластичний до термінів посіву та має відмінні показники імунітету для протидії основним хворобам.",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-arrakis/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АТАКАМА",
@@ -1455,13 +1487,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньопізній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид з високими та стабільними показниками врожайності; Особливо демонструє свою перевагу над іншими гібридами в умовах з поширенням основних захворювань, таких як: вертицильоз, склеротиніоз, фомоз, циліндроспоріоз; Гібрид з подовженим періодом вегетації і, відповідно високим потенціалом урожайності",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-atacama/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ АУСТІН",
@@ -1471,13 +1506,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "середньоранній N-Flex гібрид; високі показники толерантності до основних хвороб; витривалість в різних умовах вирощування для отримання максимальних врожаїв",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-austin/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ АФРОДІТА",
@@ -1487,13 +1526,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Високоадаптивний для умов України; Відмінні показники врожайності та стабільності в умовах дефіциту вологи як в осінній так і у весняно-літній період; Швидкий осінній розвиток",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-aphrodite/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "350-450 тис/га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ КЕЛЬВІН КЛ",
@@ -1503,13 +1546,16 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Новинка для сегменту виробничої системи Clearfield; Гібрид відмінно себе зарекомендував у випробуваннях в континентальних умовах Європи та України; Унікальна комбінація переваг, що робить даний гібрид відмінно адаптованим до будь-яких умов вирощування",
       "source_url": "https://lgseeds.com.ua/product/ripak-ozymyj/lg-kelvin-kl/",
       "source_listing": "https://lgseeds.com.ua/product/ripak-ozymyj/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ КОНСАЛТ КЛ",
@@ -2345,5 +2391,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 62
+  "detail_processed_count": 74
 }
