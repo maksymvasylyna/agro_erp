@@ -2283,13 +2283,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній-ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "високопродуктивний Інтенсивний гібрид; гарне поєднання стабільності і агрономічних якостей; стабільно високий результат урожайності в високоурожайних умовах",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-5478/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ5542 КЛ",
@@ -2299,13 +2303,17 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид зі стійкістю до гербіциду Євро-Лайтнінг® виробничої системи Clearfield®; Гібрид технології SUNEO®; краще комплексне рішення в важких грунтово кліматичних умовах і зонах поширення вовчка",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-5542-kl/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ5555 КЛП",
@@ -2315,13 +2323,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній-ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид зі стійкістю до гербіциду Євро-Лайтнінг® Плюс виробничої системи Clearfield® Plus; гібрид для технології SUNEO® для півдня України, економно використовує запас накопиченої грунтової вологи; екологічно-пластичний до умов вирощування",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-5555-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ57400 АР",
@@ -2331,13 +2343,17 @@
       "fao": null,
       "technology": "A.I.R.",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "Середньоранній-ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Гібрид стійкий до вовчка рас А-G\\*; Найурожайніший серед АІР гібридів, стабільна олійність; Гібрид лінологового напрямку",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg57400-ar/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ58390 КЛ",
@@ -2347,13 +2363,17 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "ранній посухостійкий гібрид з високим потенціалом та вмістом олії; гібрид стійкий до вовчка рас А-G, технологія SUNEO; стабільний врожай в екстремальних умовах Півдня",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg58390-kl/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ58630 КЛ",
@@ -2363,13 +2383,17 @@
       "fao": null,
       "technology": "Clearfield",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "новинка в КЛ сегменті; високопотенційний посухостійкий гібрид, інтенсивного типу; максимально розкриває потенціал поля при інтенсивній технології вирощування",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg58630-kl/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 53 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ59580",
@@ -2379,13 +2403,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "cтійкий до гербіциду Express™ FMC; стійкий до вовчку рас А-G; високотолерантний до посухи",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-59580/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ТУНКА",
@@ -2395,13 +2423,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "лідер по жаростійкості та стабільності; середньоранній високопродуктивний гібрид; перший та найкращий гібрид зі стійкістю до вовчка рас А-G",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/tunka/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "КАЗАНОВА",
@@ -2411,13 +2443,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Універсальний озимий сорт кормового та пивоварного призначення; Сорт адаптивного типу з високою витривалістю у критичних умовах вирощування",
       "source_url": "https://lgseeds.com.ua/product/yachmin/kazanova/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ БЕЛЬКАНТО",
@@ -2427,13 +2462,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "новинка сезону 2022; сорт демонструє дуже високу врожайнсіть та адаптивність в умовах України; найврожайніший сорт в офіційних випробуваннях у Чехії за 3 роки (2018-2020)",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-belkanto/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ ЗЕБРА",
@@ -2443,13 +2481,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "ранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Озимий 6-рядний ячмінь з високими показниками урожайності та здоров’я; Ранній з високою посухостійкістю; Маловибагливий до грунтів та попередників",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-zebra/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ Каліфорнія",
@@ -2459,13 +2500,16 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Озимий 2-рядний ячмінь інтенсивного типу; За роки випробувань сорт продемонстрував високі показники врожайності; Має високу стійкість до перезимівлі, хорошу посухостійкість",
       "source_url": "https://lgseeds.com.ua/product/yachmin/lg-kaliforniya/",
       "source_listing": "https://lgseeds.com.ua/product/yachmin/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "ЛГ КАСТІНГ",
@@ -2533,5 +2577,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 110
+  "detail_processed_count": 122
 }
