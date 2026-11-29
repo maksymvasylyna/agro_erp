@@ -4,6 +4,7 @@ from flask import abort, request, render_template, redirect, url_for, flash
 from . import bp
 from modules.plans.models import Plan, Treatment
 from modules.plans.security import verify_plan_action
+from modules.plans.season_fields import filter_plans_by_season_field, season_labels_for_plans
 from modules.plans.season import context, current, plan_or_404
 from modules.reference.fields.field_models import Field
 from modules.reference.companies.models import Company
@@ -26,12 +27,9 @@ def index():
     )
 
     # 🔍 Фільтрація за компанією (через поле)
-    if company_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.company_id == company_id)
-
-    # 🔍 Фільтрація за культурою
-    if culture_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.culture_id == culture_id)
+    plans_query = filter_plans_by_season_field(
+        plans_query, company_id=company_id, culture_id=culture_id
+    )
 
 
     plans = plans_query.order_by(Plan.created_at.desc()).all()
@@ -43,6 +41,7 @@ def index():
     return render_template(
         'approved_plans/index.html',
         plans=plans,
+        season_labels=season_labels_for_plans(plans),
         companies=companies,
         cultures=cultures,
         selected_company=company_id,
@@ -67,11 +66,13 @@ def view_plan(plan_id):
     plan = plan_or_404(plan_id)
     field = plan.field
     treatments = plan.treatments
+    season_field = season_labels_for_plans([plan])[plan.id]
 
     return render_template(
         'approved_plans/view_plan.html',
         plan=plan,
         field=field,
+        season_field=season_field,
         treatments=treatments
     )
 
@@ -107,13 +108,12 @@ def export_pdf():
     # 🟩 Фільтрація затверджених планів
     plans_query = Plan.query.filter_by(status='готовий', is_approved=True, season_id=current().id)
 
-    if company_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.company_id == company_id)
-
-    if culture_id:
-        plans_query = plans_query.join(Plan.field).filter(Field.culture_id == culture_id)
+    plans_query = filter_plans_by_season_field(
+        plans_query, company_id=company_id, culture_id=culture_id
+    )
 
     plans = plans_query.all()
+    season_labels = season_labels_for_plans(plans)
 
     # 🧾 Створення PDF
     buffer = BytesIO()
@@ -136,9 +136,9 @@ def export_pdf():
         data.append([
             str(plan.id),
             plan.field.name,
-            f"{plan.field.area} га",
-            plan.field.culture.name if plan.field.culture else "—",
-            plan.field.company.name if plan.field.company else "—",
+            f"{season_labels[plan.id]['area']} га",
+            season_labels[plan.id]["culture"],
+            season_labels[plan.id]["company"],
             plan.created_at.strftime('%d.%m.%Y'),
         ])
 
@@ -175,6 +175,7 @@ def export_plan_pdf(plan_id):
     from modules.plans.models import Plan, Treatment
 
     plan = plan_or_404(plan_id)
+    season_field = season_labels_for_plans([plan])[plan.id]
 
     buffer = BytesIO()
     doc = SimpleDocTemplate(buffer, pagesize=A4)
@@ -189,9 +190,9 @@ def export_plan_pdf(plan_id):
 
     elements.append(Paragraph(f"План №{plan.id} — {plan.field.name}", styles["Title"]))
     elements.append(Spacer(1, 12))
-    elements.append(Paragraph(f"Площа: {plan.field.area} га", styles["Normal"]))
-    elements.append(Paragraph(f"Культура: {plan.field.culture.name if plan.field.culture else '—'}", styles["Normal"]))
-    elements.append(Paragraph(f"Підприємство: {plan.field.company.name if plan.field.company else '—'}", styles["Normal"]))
+    elements.append(Paragraph(f"Площа: {season_field['area']} га", styles["Normal"]))
+    elements.append(Paragraph(f"Культура: {season_field['culture']}", styles["Normal"]))
+    elements.append(Paragraph(f"Підприємство: {season_field['company']}", styles["Normal"]))
     elements.append(Spacer(1, 12))
 
     # Таблиця обробітків
