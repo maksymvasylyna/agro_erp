@@ -4,6 +4,13 @@ from wtforms import StringField, IntegerField, SelectField, SubmitField
 from wtforms.validators import DataRequired, Length, Optional, NumberRange
 
 from modules.reference.shared_crud import normalize_reference_name
+from modules.reference.units.models import Unit
+from wtforms_sqlalchemy.fields import QuerySelectField
+
+
+def _units():
+    """Always load unit options from the canonical Units dictionary."""
+    return Unit.query.order_by(Unit.name).all()
 
 
 class SeedForm(FlaskForm):
@@ -28,8 +35,12 @@ class SeedForm(FlaskForm):
     maturity = StringField(
         "Стиглість", validators=[Optional(), Length(max=120)],
     )
-    packaging = StringField(
-        "Фасування", validators=[Optional(), Length(max=120)],
+    packaging_unit = QuerySelectField(
+        "Фасування",
+        query_factory=_units,
+        get_label="name",
+        allow_blank=True,
+        blank_text="— Оберіть одиницю виміру —",
     )
     submit = SubmitField("Зберегти")
 
