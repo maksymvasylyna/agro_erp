@@ -39,6 +39,7 @@ def create_app():
 
     # Імпорт моделей (зв’язки)
     from modules.reference.products.models import Product
+    from modules.reference.seeds.models import Seed  # separate seed hybrid/variety directory
     from modules.reference.categories.models import Category
     from modules.reference.units.models import Unit
     from modules.reference.groups.models import Group
