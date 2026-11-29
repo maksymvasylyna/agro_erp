@@ -2043,13 +2043,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": "Високоолеїновий",
-      "maturity": null,
+      "maturity": "ранній-середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "новий HO гібрид, добре адаптований для різних зон вирощування; з високою посухостійкісттю та високою толерантністю до основних хвороб, що дозволяє на максимум розкрити потенціал як в вологих інтенсивних зонах та в умовах посушливого півдня; гібрид стійкий до вовчка рас А-G, технологія SUNEO",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50540-ho-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50541 КЛП",
@@ -2059,13 +2063,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Середньоранній гібрид з високим потенціалом врожайності; висока енергія початкового росту; високоврожайний гібрид з гарною посухостійкістю",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50541-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 54 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50549 CХ",
@@ -2075,13 +2083,17 @@
       "fao": null,
       "technology": "ExpressSun",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид стійкий до вовчка рас А-G; висока енергія початкового росту; гібрид під технологію Express™",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50549-ch/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 54 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50550 КЛП",
@@ -2091,13 +2103,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "посухостійкий гібрид з високим потенціалом та вмістом олії; гібрид стійкий до вовчка рас А-G, технологія SUNEO; пластичний до різних зон вирощування завдяки толерантності до хвороб та посухостійкості",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50550-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50610",
@@ -2107,13 +2123,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Класичний гібрид стійкий до вовчка рас А-G; Пластичний до різних зон вирощування завдяки толерантності до хвороб та посухостійкості; Гібрид з максимальним потенціалом та стабільністю у своїй групі стиглості, стабільно висока олійність",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50610/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50616",
@@ -2123,13 +2143,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "висока толерантність до іржі та високий вміст олії; високий потенціал врожайності; середньоранній високопродуктивний гібрид",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50616/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50621",
@@ -2139,13 +2163,17 @@
       "fao": null,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "чудове поєднання пластичності з високою стійкістю до нових рас вовчку; високотолерантний до посухи гібрид; високий вихід олії",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50621/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50635 КЛП",
@@ -2155,13 +2183,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "стабільний та пластичний гібрид для умов достатнього зволоження з дуже високою толерантністю до хвороб та високим потенціалом урожайності; середньоранній гібрид стійкий до гербіциду Євро-Лайтнінг® Плюс виробничої системи Clearfield Plus®; гібрид стійкий до вовчка рас А-G",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-50635-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55-60 тис./га; зона недостатнього зволоження: до 50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50639 СХ",
@@ -2171,13 +2203,17 @@
       "fao": null,
       "technology": "ExpressSun",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "новинка під технологію Express Sun, унікальне поєднання продуктивності, посухостійкості та пластичності; високопродуктивний гібрид, середньо-інтенсивного типу; толерантний до основних хвороб",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50639-sh/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50645 КЛП",
@@ -2187,13 +2223,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "гібрид під Clearfild Plus® технологію; потенційний гібрид пластичний до різних зон вирощування; потужний гібрид з високим потенціалом та вмістом олії",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50645-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50689 СХ",
@@ -2203,13 +2243,17 @@
       "fao": null,
       "technology": "ExpressSun",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "висока продуктивність в високоїнтенсивних зонах; найкращий генетичний контроль бурої іржі та інших основних інфекційних хвороб, технологія Express sun; високопродуктивний гібрид, інтенсивного типу",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg50689-sh/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ50797 КЛП",
@@ -2219,13 +2263,17 @@
       "fao": null,
       "technology": "Clearfield Plus",
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньопізній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "інтенсивний гібрид технології SUNEO® для лісоcтепу України; стійкий до гербіциду Євро-Лайтнінг Plus® виробничої системи Clearfield®Plus; гібрид високоолеїнового напрямку використання",
       "source_url": "https://lgseeds.com.ua/product/sonyashnyk/lg-50797-klp/",
       "source_listing": "https://lgseeds.com.ua/product/sonyashnyk/page/3/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": null,
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ5478",
@@ -2485,5 +2533,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 98
+  "detail_processed_count": 110
 }
