@@ -7,6 +7,7 @@ import unittest
 from app import create_app
 from extensions import db
 from modules.reference.seeds.catalog_import import EXPECTED, SOURCE, validate_catalog
+from modules.reference.seeds.latin_name_migration import build_rename_plan
 from modules.reference.seeds.models import Seed
 from modules.reference.manufacturers.models import Manufacturer
 from modules.reference.products.models import Product
@@ -27,11 +28,42 @@ class LimagrainSeedCatalogTests(unittest.TestCase):
         self.assertTrue(all(s["detail_verified"] and s["maturity"] for s in seeds))
         self.assertEqual(28, sum(s["fao"] is not None for s in seeds))
         self.assertEqual(126, sum(EXPECTED.values()))
-        self.assertEqual(1, sum(s["name"] == "ЛГ ОПТІМІСТ" for s in seeds))
-        self.assertFalse(any(s["name"] == "ЛГ ОПТИМІСТ" for s in seeds))
+        self.assertEqual(1, sum(s["name"] == "LG OPTIMIST" for s in seeds))
+        self.assertFalse(any(s["name"] == "ЛГ ОПТІМІСТ" for s in seeds))
+        self.assertTrue(all(s["name"].isascii() for s in seeds))
+        self.assertTrue(all(s["name_original_uk"] for s in seeds))
         self.assertTrue(all(s["container"] is None for s in seeds))
         self.assertTrue(all(s["seed_unit"] is None for s in seeds))
         self.assertTrue(all(s["source_url"].startswith("https://lgseeds.com.ua/product/") for s in seeds))
+
+    def test_all_latin_names_are_sourced_and_map_to_previous_identity(self):
+        plan = build_rename_plan(self.catalog)
+        self.assertEqual(126, len(plan))
+        self.assertEqual(
+            {"old": "ЛГ31305", "new": "LG31305",
+             "crop": "Кукурудза на зерно",
+             "source": "official_product_page_latin_heading"},
+            plan["https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31305/"],
+        )
+        self.assertEqual("JODIE",
+                         plan["https://lgseeds.com.ua/product/kukurudza-na-sylos/dzhodi/"]["new"])
+        self.assertEqual("HONOREEN",
+                         plan["https://lgseeds.com.ua/product/kukurudza-na-sylos/honorin/"]["new"])
+        self.assertEqual("LG AUCKLAND",
+                         plan["https://lgseeds.com.ua/product/ripak-ozymyj/lg-auckland/"]["new"])
+        self.assertEqual("CARLTON CL",
+                         plan["https://lgseeds.com.ua/product/ripak-ozymyj/karlton-sl/"]["new"])
+
+    def test_rename_plan_rejects_cyrillic_or_duplicate(self):
+        bad = copy.deepcopy(self.catalog)
+        bad["products"][0]["name"] = "БОКСЕР"
+        with self.assertRaises(ValueError):
+            build_rename_plan(bad)
+        bad = copy.deepcopy(self.catalog)
+        bad["products"][1]["name"] = bad["products"][0]["name"]
+        bad["products"][1]["crop"] = bad["products"][0]["crop"]
+        with self.assertRaises(ValueError):
+            build_rename_plan(bad)
 
     def test_reject_invented_packaging(self):
         bad = copy.deepcopy(self.catalog)
@@ -260,6 +292,37 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             page = response.get_data(as_text=True)
             self.assertIn("LG-TEST-500", page)
             self.assertNotIn("LG-TEST-WHEAT", page)
+
+    def test_editor_rejects_cyrillic_cultivar_name(self):
+        with self.app.test_client() as client:
+            response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
+                "name": "ЛГ31305",
+                "crop": "Кукурудза на зерно",
+                "kind": "Гібрид",
+                "fao": "290",
+                "maturity": "середньоранній",
+                "packaging_unit": str(self.unit_id),
+            })
+            self.assertEqual(200, response.status_code)
+            self.assertIn("Назву сорту або гібрида вводьте латиницею.",
+                          response.get_data(as_text=True))
+            db.session.refresh(self.hybrid)
+            self.assertEqual("LG-TEST-500", self.hybrid.name)
+
+    def test_editor_preserves_original_latin_product_labels(self):
+        with self.app.test_client() as client:
+            response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
+                "name": "LG31305",
+                "crop": "Кукурудза на зерно",
+                "kind": "Гібрид",
+                "fao": "290",
+                "maturity": "середньоранній",
+                "packaging_unit": str(self.unit_id),
+            })
+            self.assertEqual(302, response.status_code)
+            db.session.refresh(self.hybrid)
+            self.assertEqual("LG31305", self.hybrid.name)
+            self.assertEqual(self.unit_id, self.hybrid.packaging_unit_id)
 
     def test_seeds_do_not_enter_chemical_products(self):
         self.assertEqual(
