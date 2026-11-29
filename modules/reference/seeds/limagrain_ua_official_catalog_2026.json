@@ -492,13 +492,17 @@
       "fao": 400,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "пізньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "стабільність і високий потенціал врожайності; висока толерантність до посухи; висока енергія початкового росту",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/lg31415-invador/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/page/2/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 55-70 тис./га; посушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "МІДНАЙТ",
@@ -508,13 +512,16 @@
       "fao": 240,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньорання",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Зареєстровано в Україні; Швидка вологовіддача; Висока толерантність до полягання",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/midnajt/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "detail_verified": true
     },
     {
       "name": "УЕСЛІ",
@@ -524,13 +531,17 @@
       "fao": 250,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "ретулярний привабливий качан з розвинутою базальною частиною; висока пластичність і широка географічна адаптивність; раннє дозрівання з хорошою вологовіддачею",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-zerno/uesli/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-zerno/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "кременисто-зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ДЖОДІ",
@@ -540,13 +551,17 @@
       "fao": 380,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "cередньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "відмінний гібрид для виробництва силосу з високим вмістом сухої речовини; чудові агрономічні якості в товарному виробництві; висока продуктивність та стабільність за стресових умов",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/dzhodi/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 80-85 тис./га; зона недостатнього зволоження: 60-65 тис./га; засушлива зона 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ІНВІТЕЙШН",
@@ -556,13 +571,17 @@
       "fao": 390,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "средньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Чудовий баланс енергії в силосі страхує здоров'є худоби; Високо-енергетичний силос; Високий вміст крохмалу",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/invitejshn/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; засушлива зона: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ30308",
@@ -572,13 +591,17 @@
       "fao": 310,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "високорослі рослини; висока перетравність клітковини; гарні агрономічні характеристики",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/lg-30308/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "проміжний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 85-95 тис./га; зона недостатнього зволоження: 70-75 тис./га; засушлива зона 45-50 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31271",
@@ -588,13 +611,17 @@
       "fao": 270,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньоранній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Високоенергетичний силос – запорука здоров'я тварин і висока їх продуктивність!; Cпеціалізований гібрид для виробництва високоенергетичного силосу; Силос з високою перетравністю (DINAG)",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/lg31271/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "кременисто-зубовидний",
+      "quality_group": null,
+      "sowing_rate": "при достатньому зволоженні на силос – 80-95 тис/га; в посушливих умовах знижувати густоту до 65 тис/га і нижче",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31383",
@@ -604,13 +631,17 @@
       "fao": 370,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
       "description": null,
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/lg31383/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ЛГ31479",
@@ -620,13 +651,17 @@
       "fao": 440,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньопізній",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "силосний гібрид напрямку LGAN; високоякісний силос з високою перетравністю (DINAG); оптимальне співвідношення зерна і силосу",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/lg-31479/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубовидний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 75-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "ХОНОРІН",
@@ -636,13 +671,17 @@
       "fao": 310,
       "technology": null,
       "oil_type": null,
-      "maturity": null,
+      "maturity": "середньостиглий",
       "container": null,
       "seed_unit": null,
-      "description": null,
+      "description": "Високоенергетичний силос – запорука здоров'я тварин і висока їх продуктивність; Реєстрація 2024 рік; Силос з високою перетравністю (DINAG)",
       "source_url": "https://lgseeds.com.ua/product/kukurudza-na-sylos/honorin/",
       "source_listing": "https://lgseeds.com.ua/product/kukurudza-na-sylos/",
-      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються."
+      "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
+      "grain_type": "зубоподібний",
+      "quality_group": null,
+      "sowing_rate": "зона достатнього зволоження: 75-85 тис./га; зона недостатнього зволоження: 60 тис./га; засушлива зона: 55 тис./га",
+      "detail_verified": true
     },
     {
       "name": "АВЕНЮ",
@@ -2185,5 +2224,5 @@
     }
   ],
   "detail_updated_at": "2026-11-29",
-  "detail_processed_count": 20
+  "detail_processed_count": 30
 }
