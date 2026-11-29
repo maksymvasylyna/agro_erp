@@ -4,26 +4,95 @@
 {% block header %}🌾 Поля компанії {{ company.name }}{% endblock %}
 
 {% block content %}
-<div class="d-flex justify-content-between mb-3">
+<div class="d-flex justify-content-between align-items-center gap-2 mb-3">
   <a href="{{ url_for('new_plans.select_company', cluster_id=cluster_id) }}"
      class="btn btn-outline-secondary">⬅️ Назад до компаній</a>
+  <span class="text-muted small">Сезон {{ active_year }}</span>
 </div>
 
-<div class="row">
-  {% for field in fields %}
-    <div class="col-md-4 mb-4">
-      <div class="card h-100">
-        <div class="card-body text-center">
-          <h5 class="card-title">{{ field.name }}</h5>
-          <p class="card-text">🌱 Культура: {{ season_labels[field.id]['culture'] }}</p>
-          <p class="small text-muted">Сезон {{ active_year }} · {{ season_labels[field.id]['area'] }} га</p>
-          <a href="{{ url_for('new_plans.create_plan', field_id=field.id) }}"
-             class="btn btn-outline-primary w-100 mt-2">
-             ➕ Додати план
-          </a>
-        </div>
-      </div>
-    </div>
-  {% endfor %}
+<div class="row g-3 align-items-end mb-3">
+  <div class="col-md-5 col-lg-4">
+    <label for="field-culture-filter" class="form-label fw-semibold">Культура</label>
+    <select id="field-culture-filter" class="form-select"
+            {% if not available_fields %}disabled{% endif %}>
+      <option value="">Усі доступні культури</option>
+      {% for culture_id, culture_name in culture_options %}
+        <option value="{{ culture_id }}">{{ culture_name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-auto">
+    <span id="available-fields-count" class="text-muted small" role="status" aria-live="polite">
+      Показано {{ available_fields|length }} із {{ available_fields|length }} полів
+    </span>
+  </div>
 </div>
+
+{% if available_fields %}
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle" id="available-fields-table">
+      <thead class="table-light">
+        <tr>
+          <th scope="col">Поле</th>
+          <th scope="col">Культура</th>
+          <th scope="col" class="text-end">Площа, га</th>
+          <th scope="col" class="text-end">Дія</th>
+        </tr>
+      </thead>
+      <tbody id="available-fields-body">
+        {% for record in available_fields %}
+          <tr data-culture-id="{{ record.plantings[0].culture_id }}">
+            <td class="fw-semibold">{{ record.field.name }}</td>
+            <td>{{ record.plantings[0].culture.name }}</td>
+            <td class="text-end">{{ record.area }} га</td>
+            <td class="text-end">
+              <a href="{{ url_for('new_plans.create_plan', field_id=record.field_id) }}"
+                 class="btn btn-outline-primary btn-sm">
+                ➕ Додати план
+              </a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p id="no-matching-fields" class="text-muted py-3" hidden>
+    За вибраною культурою немає доступних полів без плану.
+  </p>
+{% else %}
+  <p class="text-muted py-3">
+    Для цього підприємства в сезоні {{ active_year }} немає полів без плану.
+  </p>
+{% endif %}
+
+<script>
+  (() => {
+    const filter = document.getElementById('field-culture-filter');
+    const table = document.getElementById('available-fields-table');
+    if (!filter || !table) return;
+
+    const rows = [...table.querySelectorAll('tbody tr[data-culture-id]')];
+    const counter = document.getElementById('available-fields-count');
+    const empty = document.getElementById('no-matching-fields');
+
+    function applyCultureFilter() {
+      const selected = filter.value;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const visible = !selected || row.dataset.cultureId === selected;
+        row.hidden = !visible;
+        // Bootstrap table styles use display:table-row; enforce the filter.
+        row.style.display = visible ? '' : 'none';
+        if (visible) visibleCount += 1;
+      });
+
+      counter.textContent = `Показано ${visibleCount} із ${rows.length} полів`;
+      empty.hidden = visibleCount > 0;
+    }
+
+    filter.addEventListener('change', applyCultureFilter);
+    applyCultureFilter();
+  })();
+</script>
 {% endblock %}
