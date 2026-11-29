@@ -307,7 +307,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31261",
+      "name": "LG31261",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -324,7 +324,9 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31261",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ31263",
@@ -346,7 +348,7 @@
       "detail_verified": true
     },
     {
-      "name": "ЛГ31272",
+      "name": "LG31.272",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -363,10 +365,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 85-95 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31272",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31305",
+      "name": "LG31305",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -383,10 +387,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-80 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31305",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31330",
+      "name": "LG31330",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -403,10 +409,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31330",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31332",
+      "name": "LG31332",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -423,10 +431,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-75 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31332",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31350",
+      "name": "LG 31.350",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -443,10 +453,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 57-65 тис./га; засушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31350",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31365",
+      "name": "LG 31.365",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -463,10 +475,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 57-65 тис./га; засушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31365",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31377",
+      "name": "LG31377",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -483,10 +497,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70–85 тис./га; зона недостатнього зволоження: 60–70 тис./га; посушлива зона: 50–55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31377",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31380",
+      "name": "LG31380",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -503,7 +519,9 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-75 тис./га; зона недостатнього зволоження: 55-65 тис./га; засушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31380",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ31415 ІНВАДОР",
