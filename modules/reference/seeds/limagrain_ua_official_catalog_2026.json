@@ -88,7 +88,7 @@
   ],
   "products": [
     {
-      "name": "БОКСЕР",
+      "name": "BOKSER",
       "crop": "Горох",
       "crop_use": null,
       "kind": "Сорт",
@@ -105,10 +105,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "0.9-1.2 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "БОКСЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ КІНГФІШЕР",
+      "name": "LG KINGFISHER",
       "crop": "Горох",
       "crop_use": null,
       "kind": "Сорт",
@@ -125,10 +127,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "1-1.2 млн/га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ КІНГФІШЕР",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "АДЕВЕЙ",
+      "name": "ADEVEY",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -145,10 +149,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; засушлива зона: 50-60 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "АДЕВЕЙ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "Вуелта",
+      "name": "VUELTA",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -165,10 +171,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; засушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "Вуелта",
+      "name_latin_evidence": "source_slug_and_variety_register"
     },
     {
-      "name": "Гермін",
+      "name": "HERMEEN",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -184,10 +192,12 @@
       "source_note": "Назву та культуру взято з офіційного переліку LG Seeds; технологія за явним суфіксом у назві, потребує звірки з карткою; норми висіву й фасування не вигадуються.",
       "grain_type": "кременисто-зубоподібний",
       "quality_group": null,
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "Гермін",
+      "name_latin_evidence": "source_slug_and_variety_register"
     },
     {
-      "name": "ЛГ30215",
+      "name": "LG 30.215",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -204,10 +214,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-85 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30215",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ30273",
+      "name": "LG30273",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -224,10 +236,12 @@
       "grain_type": "кременисто-зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30273",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ30315",
+      "name": "LG30.315",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -244,10 +258,12 @@
       "grain_type": "зубовидний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-80 тис./га; зона недостатнього зволоження: 60-70 тис./га; посушлива зона: 50-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ30315",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31240",
+      "name": "LG 31.240",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -264,10 +280,12 @@
       "grain_type": "зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 65-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31240",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ31252",
+      "name": "LG31252",
       "crop": "Кукурудза на зерно",
       "crop_use": "Зерно",
       "kind": "Гібрид",
@@ -284,7 +302,9 @@
       "grain_type": "кременисто-зубоподібний",
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: 70-85 тис./га; зона недостатнього зволоження: 55-65 тис./га; посушлива зона: 45-55 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ31252",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ31261",
