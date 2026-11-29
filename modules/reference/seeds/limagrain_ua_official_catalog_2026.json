@@ -2057,7 +2057,7 @@
       "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50486",
+      "name": "LG50486",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2074,7 +2074,9 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50486",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ50487 ХО КЛП",
@@ -2097,7 +2099,7 @@
       "detail_verified": true
     },
     {
-      "name": "ЛГ50489 СХ",
+      "name": "LG50489 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2114,10 +2116,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50489 СХ",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50500",
+      "name": "LG50500",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2134,10 +2138,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50500",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50501 КЛП",
+      "name": "LG50501 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2154,10 +2160,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50501 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50510",
+      "name": "LG50510",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2174,10 +2182,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50510",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50529 СX",
+      "name": "LG50529 SX",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2194,10 +2204,12 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50529 СX",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
-      "name": "ЛГ50530 КЛП",
+      "name": "LG50530 CLP",
       "crop": "Соняшник",
       "crop_use": null,
       "kind": "Гібрид",
@@ -2214,7 +2226,9 @@
       "grain_type": null,
       "quality_group": null,
       "sowing_rate": "зона достатнього зволоження: до 55 тис./га; зона недостатнього зволоження: 45-50 тис./га",
-      "detail_verified": true
+      "detail_verified": true,
+      "name_original_uk": "ЛГ50530 КЛП",
+      "name_latin_evidence": "official_product_page_latin_heading"
     },
     {
       "name": "ЛГ50540 ХО КЛП",
