@@ -3,10 +3,7 @@
 {% block header_text %}Насіння — сорти та гібриди{% endblock %}
 
 {% block before_table %}
-  <p class="text-muted small mb-2">
-    Довідник насіння польових культур. Пілотна база: Limagrain (LG Seeds), дані з офіційного каталогу станом на 29.11.2026.
-    Наявність конкретного насіння, фасування партій і реєстрацію на сезон 2027 потрібно уточнювати окремо.
-  </p>
+  <p class="text-muted small mb-2">Довідник насіння Limagrain: основні параметри для планування посівів. Фасування зазначається лише за підтвердженими даними.</p>
   <div class="d-flex flex-wrap gap-2 mb-3">
     <a class="btn btn-sm {{ 'btn-primary' if archive == 'active' else 'btn-outline-primary' }}"
        href="{{ url_for('seeds.index', archived='active') }}">Актуальний перелік ({{ active_count }})</a>
@@ -22,11 +19,11 @@
         class="row g-2 align-items-end mb-3">
     <input type="hidden" name="archived" value="{{ archive }}">
     <div class="col-sm-6 col-lg-4">
-      <label for="seed-search" class="form-label">Пошук за назвою та характеристиками</label>
+      <label for="seed-search" class="form-label">Пошук</label>
       <input id="seed-search" type="search" class="form-control" name="q"
-             placeholder="Гібрид, ФАО, характеристика" value="{{ q }}">
+             placeholder="Сорт / гібрид, ФАО, фасування" value="{{ q }}">
     </div>
-    <div class="col-sm-6 col-lg-2">
+    <div class="col-sm-6 col-lg-3">
       <label for="seed-crop" class="form-label">Культура</label>
       <select id="seed-crop" name="crop" class="form-select">
         <option value="">— Усі —</option>
@@ -44,21 +41,12 @@
         {% endfor %}
       </select>
     </div>
-    <div class="col-sm-6 col-lg-2">
-      <label for="seed-technology" class="form-label">Технологія</label>
-      <select id="seed-technology" name="technology" class="form-select">
+    <div class="col-sm-6 col-lg-3">
+      <label for="seed-maturity" class="form-label">Стиглість</label>
+      <select id="seed-maturity" name="maturity" class="form-select">
         <option value="">— Усі —</option>
-        {% for item in technologies %}
-          <option value="{{ item }}" {% if item == selected_technology %}selected{% endif %}>{{ item }}</option>
-        {% endfor %}
-      </select>
-    </div>
-    <div class="col-sm-6 col-lg-2">
-      <label for="seed-manufacturer" class="form-label">Виробник</label>
-      <select id="seed-manufacturer" name="manufacturer" class="form-select">
-        <option value="">— Усі —</option>
-        {% for id, label in manufacturers|dictsort(by='value') %}
-          <option value="{{ id }}" {% if (id|string) == selected_manufacturer %}selected{% endif %}>{{ label }}</option>
+        {% for item in maturities %}
+          <option value="{{ item }}" {% if item == selected_maturity %}selected{% endif %}>{{ item }}</option>
         {% endfor %}
       </select>
     </div>
@@ -71,50 +59,29 @@
 {% endblock %}
 
 {% block table_headers %}
-  <th>ID</th>
-  <th>Гібрид / сорт</th>
+  <th>Сорт / гібрид</th>
   <th>Культура</th>
   <th>Тип</th>
-  <th>Виробник</th>
   <th>ФАО</th>
-  <th>Технологія</th>
   <th>Стиглість</th>
-  <th>Особливості</th>
-  <th>Густота / норма висіву</th>
   <th>Фасування</th>
-  <th>Джерело</th>
   <th>Дії</th>
 {% endblock %}
 
 {% block table_rows %}
   {% for item in items %}
     <tr data-seed-row class="{{ 'text-muted' if item.is_archived else '' }}"
-        data-search="{{ item.name }} {{ item.crop }} {{ item.fao or '' }} {{ item.maturity or '' }} {{ item.technology or '' }} {{ item.description or '' }} {{ item.sowing_rate or '' }}"
+        data-search="{{ item.name }} {{ item.crop }} {{ item.kind }} {{ item.fao or '' }} {{ item.maturity or '' }} {{ item.packaging or '' }}"
         data-crop="{{ item.crop }}" data-kind="{{ item.kind }}"
-        data-technology="{{ item.technology or '' }}" data-manufacturer="{{ item.manufacturer_id }}">
-      <td>{{ item.id }}</td>
-      <td class="text-start fw-semibold" style="min-width:170px">
+        data-maturity="{{ item.maturity or '' }}">
+      <td class="text-start fw-semibold">
         {{ item.name }}{% if item.is_archived %} <span class="badge bg-secondary">Архів</span>{% endif %}
       </td>
       <td>{{ item.crop }}</td>
       <td>{{ item.kind }}</td>
-      <td>{{ item.manufacturer.name if item.manufacturer else '—' }}</td>
       <td>{{ item.fao if item.fao is not none else '—' }}</td>
-      <td>{{ item.technology or '—' }}{% if item.oil_type %}<div class="small text-muted">{{ item.oil_type }}</div>{% endif %}</td>
       <td>{{ item.maturity or '—' }}</td>
-      <td class="text-start small" style="min-width:230px;max-width:380px;white-space:normal">
-        {{ item.description or '—' }}
-        {% if item.quality_group %}<div class="small text-muted">Клас: {{ item.quality_group }}</div>{% endif %}
-        {% if item.grain_type %}<div class="small text-muted">Тип зерна: {{ item.grain_type }}</div>{% endif %}
-      </td>
-      <td class="text-start small" style="min-width:170px;max-width:300px;white-space:normal">{{ item.sowing_rate or '—' }}</td>
-      <td>
-        {{ item.packaging or '—' }}
-        {% if item.seed_unit %}<div class="small text-muted">{{ item.seed_unit }}</div>{% endif %}
-      </td>
-      <td>{% if item.source_url %}
-        <a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-secondary">LG Seeds</a>
-      {% else %}—{% endif %}</td>
+      <td>{{ item.packaging or '—' }}</td>
       <td>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <a class="btn btn-sm btn-primary" href="{{ url_for('seeds.edit', id=item.id) }}">Редагувати</a>
@@ -132,10 +99,10 @@
       </td>
     </tr>
   {% else %}
-    <tr><td colspan="13" class="text-muted">Насіння у вибраному переліку немає.</td></tr>
+    <tr><td colspan="7" class="text-muted">Насіння у вибраному переліку немає.</td></tr>
   {% endfor %}
   {% if items %}
-    <tr id="seeds-no-matches" class="d-none"><td colspan="13" class="text-muted text-center">За вибраними фільтрами насіння немає.</td></tr>
+    <tr id="seeds-no-matches" class="d-none"><td colspan="7" class="text-muted text-center">За вибраними фільтрами насіння немає.</td></tr>
   {% endif %}
 {% endblock %}
 
