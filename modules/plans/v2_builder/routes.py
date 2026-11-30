@@ -166,7 +166,7 @@ def field_builder(field_id):
     types = TreatmentType.query.order_by(TreatmentType.name).all()
     return render_template(
         "v2_builder/editor.html", form=form, record=record,
-        field=record.field, season=season, plan=plan,
+        field=record.field, plan=plan,
         treatment_types=types,
         initial_payload=submitted if submitted is not None else (
             _plan_to_payload(plan) if plan is not None else []
