@@ -1,0 +1,65 @@
+name: V2 grouped-plan preview real HTTP smoke (GET only)
+
+on:
+  push:
+    branches: [test/v2-builder-preview-http-2026-11-30]
+    paths: [".github/workflows/v2-builder-live-http-smoke.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  demo-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 13
+    steps:
+      - name: Check separate Render demo and real catalog over GET only
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import re
+          import time
+          import urllib.parse
+          import urllib.request
+
+          base = "https://agro-erp-plan-v2-demo-2026.onrender.com"
+
+          def fetch(path, params=None):
+              url = base + path + (
+                  "?" + urllib.parse.urlencode(params) if params else ""
+              )
+              with urllib.request.urlopen(url, timeout=40) as response:
+                  assert response.status == 200
+                  return response.read().decode("utf-8")
+
+          for attempt in range(28):
+              try:
+                  html = fetch("/v2/plans/")
+                  assert "DEMO V2 001" in html
+                  assert "Соняшник" in html
+                  break
+              except Exception:
+                  if attempt == 27:
+                      raise
+                  time.sleep(6)
+
+          field_id = re.search(r'/v2/plans/field/(\d+)', html)
+          assert field_id is not None
+          editor = fetch("/v2/plans/field/" + field_id.group(1))
+          for marker in ('id="v2-plan-form"', 'name="csrf_token"',
+                         "Додати технологічну операцію", "Каталог із фільтрами",
+                         "js/plan_v2_builder.js"):
+              assert marker in editor, ("Missing editor marker", marker)
+
+          seeds = json.loads(fetch("/materials/api/search",
+                                   {"source": "seed", "q": "4014"}))
+          assert any("4014" in x["name"] and x["unit_name"] == "п.о."
+                     for x in seeds["items"])
+          products = json.loads(fetch("/materials/api/search",
+                                      {"source": "product", "q": "4014"}))
+          assert any("4014" in x["name"] and x["unit_name"] == "л"
+                     for x in products["items"])
+          print("PASS: isolated V2 demo, editor, CSRF, seed and product server search.")
+          PY
