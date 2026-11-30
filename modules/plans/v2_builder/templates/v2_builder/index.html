@@ -8,6 +8,9 @@
     <a class="btn btn-outline-secondary" href="{{ url_for('materials.picker_demo') }}">
       🔎 Перевірити пошук ТМЦ
     </a>
+    <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.ready_list') }}">Готові плани</a>
+    <a class="btn btn-outline-success" href="{{ url_for('v2_builder.approved_list') }}">Затверджені</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a>
   </nav>
   <div class="alert alert-warning">
     <strong>Ізольований тестовий конструктор.</strong>
@@ -33,8 +36,12 @@
             <td>
               {% if not plan %}
                 Не створено
-              {% elif plan.status == 'чернетка_v2' %}
+              {% elif plan.status == 'чернетка_v2' and not plan.is_approved %}
                 Чернетка V2
+              {% elif plan.status == 'готовий_v2' and plan.is_approved %}
+                Затверджено
+              {% elif plan.status == 'готовий_v2' %}
+                Готовий
               {% else %}
                 Старий формат
               {% endif %}
@@ -44,6 +51,8 @@
                 <a class="btn btn-sm btn-primary" href="{{ url_for('v2_builder.field_builder', field_id=row.field_id) }}">
                   {{ "Редагувати" if plan else "Створити план" }}
                 </a>
+              {% elif plan.status in ['чернетка_v2', 'готовий_v2'] %}
+                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('v2_builder.plan_view', plan_id=plan.id) }}">Переглянути</a>
               {% else %}
                 <span class="text-muted small">Не змінюється в V2</span>
               {% endif %}
