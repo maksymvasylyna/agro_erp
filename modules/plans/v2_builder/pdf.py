@@ -17,7 +17,7 @@ from reportlab.platypus import (
     KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
-from modules.plans.v2_builder.reporting import stage_label, plan_stage, total_by_unit
+from modules.plans.v2_builder.reporting import stage_label, plan_stage, total_by_unit, material_labels, format2
 
 FONT = "AgroERP-V2-DejaVu"
 INK = colors.HexColor("#23364b")
@@ -95,7 +95,7 @@ def plan_pdf(plan, label):
         ),
         _p(
             f"Підприємство: {label['company']}    Культура: {label['culture']}"
-            f"    Площа: {label['area']} га",
+            f"    Площа: {format2(label['area'])} га",
             styles["body"],
         ),
         Spacer(1, 18),
@@ -104,29 +104,30 @@ def plan_pdf(plan, label):
         elements.append(_p("Операції відсутні.", styles["body"]))
     for op in plan.operations:
         rows = [[
-            _p("ТМЦ", styles["header"]), _p("Тип", styles["header"]),
+            _p("ТМЦ", styles["header"]), _p("Виробник", styles["header"]), _p("Категорія", styles["header"]),
             _p("Норма / га", styles["header"]), _p("Од.", styles["header"]),
             _p("Потреба", styles["header"]),
         ]]
         for line in op.materials:
             rows.append([
                 _p(line.material_name_snapshot, styles["small"]),
-                _p("Насіння" if line.seed_id is not None else "Продукти", styles["small"]),
-                _p(line.rate, styles["small"]),
+                _p(material_labels(line)["manufacturer_name"], styles["small"]),
+                _p(material_labels(line)["category_name"], styles["small"]),
+                _p(format2(line.rate), styles["small"]),
                 _p(line.unit_name_snapshot, styles["small"]),
-                _p(line.quantity, styles["small"]),
+                _p(format2(line.quantity), styles["small"]),
             ])
         if len(rows) == 1:
             rows.append([_p("Без ТМЦ", styles["small"]),
                          _p("—", styles["small"]), _p("—", styles["small"]),
-                         _p("—", styles["small"]), _p("—", styles["small"])])
+                         _p("—", styles["small"]), _p("—", styles["small"]), _p("—", styles["small"])])
         # Do not KeepTogether a complete operation: a large material table
         # must split across pages rather than trigger a LayoutError.
         elements.append(KeepTogether([
             _p(f"{op.position}. {op.treatment_type.name}", styles["body"]),
             Spacer(1, 5),
         ]))
-        elements.append(_table(rows, [285, 97, 100, 67, 94]))
+        elements.append(_table(rows, [215, 115, 145, 85, 65, 90]))
         elements.append(Spacer(1, 13))
     return _response(elements, f"AgroERP_V2_plan_{plan.id}_{plan.season.year}.pdf")
 
@@ -143,27 +144,27 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
         Spacer(1, 14),
     ]
     table_rows = [[_p(text, styles["header"]) for text in
-                   ("ТМЦ", "Довідник", "Кількість", "Одиниця", "Плани", "Рядки")]]
+                   ("ТМЦ", "Виробник", "Категорія", "Кількість", "Одиниця", "Плани", "Рядки")]]
     for row in rows:
         table_rows.append([
-            _p(row["name"], styles["small"]), _p(row["type"], styles["small"]),
-            _p(f'{row["quantity"]:.3f}', styles["small"]),
+            _p(row["name"], styles["small"]), _p(row["manufacturer_name"], styles["small"]), _p(row["category_name"], styles["small"]),
+            _p(format2(row["quantity"]), styles["small"]),
             _p(row["unit_name"], styles["small"]),
             _p(row["plans"], styles["small"]), _p(row["lines"], styles["small"]),
         ])
     if len(table_rows) == 1:
         table_rows.append([
-            _p("Немає позицій", styles["small"]),
+            _p("Немає позицій", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]),
         ])
-    elements.append(_table(table_rows, [303, 90, 89, 83, 42, 45]))
+    elements.append(_table(table_rows, [210, 105, 145, 85, 70, 42, 45]))
     elements.append(Spacer(1, 17))
     elements.append(_p("Підсумки за одиницями виміру", styles["body"]))
     for total in total_by_unit(rows):
         elements.append(_p(
-            f'{total["quantity"]:.3f} {total["unit_name"]}', styles["body"]
+            f'{format2(total["quantity"])} {total["unit_name"]}', styles["body"]
         ))
     elements.append(Spacer(1, 9))
     elements.append(_p(

@@ -5,7 +5,8 @@ one requested harvest season and optional seasonal company/crop filters. The
 query never joins FieldPlanting directly to PlanMaterial, so multiple crop
 allocations cannot multiply material quantities.
 """
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
+from modules.materials.registry import resolve_material
 
 from sqlalchemy import and_, case, func
 from sqlalchemy.orm import joinedload, selectinload
@@ -22,6 +23,20 @@ DRAFT = "чернетка_v2"
 READY = "готовий_v2"
 V2_STATUSES = frozenset({DRAFT, READY})
 STAGE_OPTIONS = frozenset({"draft", "ready", "approved", "all"})
+
+
+def format2(value):
+    if value is None:
+        return "—"
+    return str(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def material_labels(line):
+    source = line.seed if line.seed_id is not None else line.product
+    return {
+        "category_name": source.category.name if source and source.category else "—",
+        "manufacturer_name": source.manufacturer.name if source and source.manufacturer else "—",
+    }
 
 
 def plan_stage(plan):
@@ -182,7 +197,10 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
     for item in query.all():
         source = "seed" if item.seed_id is not None else "product"
         source_id = item.seed_id if source == "seed" else item.product_id
+        metadata = resolve_material(f"{source}:{source_id}", include_archived=True) or {}
         results.append({
+            "category_name": metadata.get("category_name") or "—",
+            "manufacturer_name": metadata.get("manufacturer_name") or "—",
             "material_key": f"{source}:{source_id}",
             "type": "Насіння" if source == "seed" else "Продукти",
             "name": (item.seed_name if source == "seed" else item.product_name)

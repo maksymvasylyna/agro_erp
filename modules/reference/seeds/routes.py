@@ -10,6 +10,8 @@ from modules.reference.manufacturers.models import Manufacturer
 from modules.reference.units.models import Unit
 from .forms import SeedActionForm, SeedForm
 from .models import Seed
+from .category_mapping import crop_for_category
+from modules.reference.categories.models import Category
 
 
 seeds_bp = Blueprint("seeds", __name__, template_folder="templates")
@@ -17,7 +19,8 @@ seeds_bp = Blueprint("seeds", __name__, template_folder="templates")
 
 def _set_values(seed, form):
     """Update only the six planning fields; preserve imported source and traits."""
-    crop = (form.crop.data or "").strip()
+    crop = crop_for_category(form.category.data, seed.crop)
+    seed.category = form.category.data
     if seed.manufacturer_id is None:
         # Manufacturer is internal metadata, not one of the six planning fields.
         # Limagrain is the pilot seed company; never overwrite an existing brand.
@@ -44,7 +47,7 @@ def _set_values(seed, form):
 
 
 def _fao_valid(form):
-    if form.fao.data is not None and not form.crop.data.strip().casefold().startswith("кукурудза"):
+    if form.fao.data is not None and not crop_for_category(form.category.data).casefold().startswith("кукурудза"):
         form.fao.errors.append("ФАО застосовується тільки для кукурудзи.")
         return False
     return True
@@ -55,7 +58,7 @@ def index():
     archived = (request.args.get("archived") or "active").strip()
     query = Seed.query.options(
         joinedload(Seed.manufacturer), joinedload(Seed.culture),
-        joinedload(Seed.packaging_unit),
+        joinedload(Seed.packaging_unit), joinedload(Seed.category),
     )
     if archived == "archived":
         query = query.filter(Seed.is_archived.is_(True))
@@ -71,6 +74,7 @@ def index():
             query = query.filter(or_(
                 Seed.name.ilike(f"%{search}%"),
                 Seed.crop.ilike(f"%{search}%"),
+                Seed.category.has(Category.name.ilike(f"%{search}%")),
                 Seed.kind.ilike(f"%{search}%"),
                 cast(Seed.fao, String).ilike(f"%{search}%"),
                 Seed.maturity.ilike(f"%{search}%"),
@@ -81,7 +85,7 @@ def index():
         kind = (request.args.get("kind") or "").strip()
         maturity = (request.args.get("maturity") or "").strip()
         if crop:
-            query = query.filter(Seed.crop == crop)
+            query = query.filter(Seed.category.has(Category.name == crop))
         if kind:
             query = query.filter(Seed.kind == kind)
         if maturity:
@@ -94,7 +98,7 @@ def index():
         archive=archived,
         active_count=Seed.query.filter(Seed.is_archived.is_(False)).count(),
         archive_count=Seed.query.filter(Seed.is_archived.is_(True)).count(),
-        crops=sorted({p.crop for p in items}),
+        crops=sorted({p.category.name for p in items if p.category}),
         kinds=sorted({p.kind for p in items}),
         maturities=sorted({p.maturity for p in items if p.maturity}),
         q=request.args.get("q") or "",

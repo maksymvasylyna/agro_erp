@@ -37,7 +37,7 @@
     </div>
     <div class="col-sm-3">
       <div class="text-muted small">Площа поля</div>
-      <strong>{{ record.area }} га</strong>
+      <strong>{{ record.area|v2_number }} га</strong>
     </div>
   </div>
 
@@ -100,7 +100,7 @@
             <thead class="table-light">
               <tr>
                 <th style="min-width:200px">Найменування ТМЦ</th>
-                <th>Тип</th>
+                <th>Виробник</th><th>Категорія</th>
                 <th style="min-width:120px">Норма на га</th>
                 <th>Одиниця</th>
                 <th>Потреба на поле</th>
@@ -120,12 +120,12 @@
   <template id="v2-material-template">
     <tr data-v2-material>
       <td class="fw-semibold" data-material-name></td>
-      <td data-material-type></td>
+      <td data-material-manufacturer></td><td data-material-category></td>
       <td>
         <input class="form-control form-control-sm" data-material-rate
                aria-label="Норма витрати ТМЦ на гектар"
                type="number" min="0.000001" max="1000000"
-               step="0.000001" required placeholder="0,000000">
+               step="0.000001" required placeholder="0,00">
       </td>
       <td data-material-unit></td>
       <td data-material-quantity>—</td>

@@ -25,7 +25,7 @@
             <td>{{ item.label.company }}</td>
             <td class="fw-semibold">{{ item.label.field }}</td>
             <td>{{ item.label.culture }}</td>
-            <td class="text-end">{{ item.label.area }}</td>
+            <td class="text-end">{{ item.label.area|v2_number }}</td>
             <td>
               <a class="btn btn-sm btn-outline-primary" href="{{ url_for('v2_builder.plan_view', plan_id=item.plan.id) }}">Відкрити</a>
               <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('v2_builder.export_plan_pdf', plan_id=item.plan.id) }}">PDF</a>

@@ -24,7 +24,7 @@
              placeholder="Сорт / гібрид, ФАО, одиниці виміру" value="{{ q }}">
     </div>
     <div class="col-sm-6 col-lg-3">
-      <label for="seed-crop" class="form-label">Культура</label>
+      <label for="seed-crop" class="form-label">Категорія</label>
       <select id="seed-crop" name="crop" class="form-select">
         <option value="">— Усі —</option>
         {% for item in crops %}
@@ -60,7 +60,7 @@
 
 {% block table_headers %}
   <th>Сорт / гібрид</th>
-  <th>Культура</th>
+  <th>Категорія</th>
   <th>Тип</th>
   <th>ФАО</th>
   <th>Стиглість</th>
@@ -71,13 +71,13 @@
 {% block table_rows %}
   {% for item in items %}
     <tr data-seed-row class="{{ 'text-muted' if item.is_archived else '' }}"
-        data-search="{{ item.name }} {{ item.crop }} {{ item.kind }} {{ item.fao or '' }} {{ item.maturity or '' }} {{ item.packaging_unit.name if item.packaging_unit else (item.packaging or '') }}"
-        data-crop="{{ item.crop }}" data-kind="{{ item.kind }}"
+        data-search="{{ item.name }} {{ item.category.name if item.category else "—" }} {{ item.kind }} {{ item.fao or '' }} {{ item.maturity or '' }} {{ item.packaging_unit.name if item.packaging_unit else (item.packaging or '') }}"
+        data-crop="{{ item.category.name if item.category else "—" }}" data-kind="{{ item.kind }}"
         data-maturity="{{ item.maturity or '' }}">
       <td class="text-start fw-semibold">
         {{ item.name }}{% if item.is_archived %} <span class="badge bg-secondary">Архів</span>{% endif %}
       </td>
-      <td>{{ item.crop }}</td>
+      <td>{{ item.category.name if item.category else "—" }}</td>
       <td>{{ item.kind }}</td>
       <td>{{ item.fao if item.fao is not none else '—' }}</td>
       <td>{{ item.maturity or '—' }}</td>

@@ -43,11 +43,12 @@
   }
 
   function calculate(row) {
-    const rate = Number(row.querySelector("[data-material-rate]").value);
+    const input = row.querySelector("[data-material-rate]");
+    const rate = Number(input.dataset.exactRate || input.value);
     const total = row.querySelector("[data-material-quantity]");
     total.textContent = Number.isFinite(rate) && rate > 0 &&
       rate <= 1000000 && Number.isFinite(area) && area > 0
-      ? (Math.round((rate * area + Number.EPSILON) * 1000) / 1000).toFixed(3)
+      ? (Math.round((rate * area + Number.EPSILON) * 100) / 100).toFixed(2)
       : "—";
   }
 
@@ -70,14 +71,16 @@
     row.dataset.materialKey = material.material_key;
     if (material.id) row.dataset.materialId = String(material.id);
     row.querySelector("[data-material-name]").textContent = material.name || material.material_key;
-    row.querySelector("[data-material-type]").textContent =
-      material.material_key.startsWith("seed:") ? "Насіння" : "Продукти";
+    row.querySelector("[data-material-manufacturer]").textContent = material.manufacturer_name || "—";
+    row.querySelector("[data-material-category]").textContent = material.category_name || "—";
     row.querySelector("[data-material-unit]").textContent = material.unit_name;
     const rate = row.querySelector("[data-material-rate]");
     if (material.rate !== null && material.rate !== undefined) {
-      rate.value = String(material.rate);
+      rate.value = Number(material.rate).toFixed(2);
+      // Preserve exact saved rate unless the user edits the input.
+      rate.dataset.exactRate = String(material.rate);
     }
-    rate.addEventListener("input", () => calculate(row));
+    rate.addEventListener("input", () => { delete rate.dataset.exactRate; calculate(row); });
     row.querySelector("[data-remove-material]").addEventListener("click", () => {
       row.remove();
       updateEmpty(operation);
@@ -138,7 +141,7 @@
       materials: Array.from(op.querySelectorAll("[data-v2-material]")).map(row => ({
         ...(row.dataset.materialId ? {id: Number(row.dataset.materialId)} : {}),
         material_key: row.dataset.materialKey,
-        rate: row.querySelector("[data-material-rate]").value,
+        rate: row.querySelector("[data-material-rate]").dataset.exactRate || row.querySelector("[data-material-rate]").value,
       })),
     }));
   }

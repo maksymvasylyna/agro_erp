@@ -77,7 +77,7 @@ class MaterialRegistryTests(unittest.TestCase):
         self.assertEqual(product["unit_name"], "л")
         self.assertEqual(seed["name"], "LG 4014")
         self.assertEqual(seed["source"], "seed")
-        self.assertEqual(seed["category_name"], "Соняшник")
+        self.assertIsNone(seed["category_name"])
         self.assertEqual(seed["unit_name"], "п.о.")
         self.assertEqual(seed["manufacturer_name"], "Тестовий виробник")
         self.assertNotEqual(product["material_key"], seed["material_key"])

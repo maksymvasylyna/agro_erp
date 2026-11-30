@@ -11,6 +11,7 @@ from extensions import db
 from modules.reference.products.models import Product
 from .forms import CategoryDeleteForm, CategoryForm
 from .models import Category
+from modules.reference.seeds.models import Seed
 
 
 bp = Blueprint(
@@ -46,6 +47,7 @@ def index():
         "categories/index.html",
         categories=query.order_by(Category.name).all(),
         product_counts=_product_counts(),
+        seed_counts=dict(db.session.query(Seed.category_id, func.count(Seed.id)).group_by(Seed.category_id).all()),
         delete_form=CategoryDeleteForm(),
         search=search,
         create_url=url_for("categories.create"),
@@ -99,9 +101,10 @@ def delete(id):
 
     category = Category.query.get_or_404(id)
     product_count = Product.query.filter_by(category_id=category.id).count()
-    if product_count:
+    seed_count = Seed.query.filter_by(category_id=category.id).count()
+    if product_count or seed_count:
         flash(
-            f"Категорію «{category.name}» використовують {product_count} продуктів. "
+            f"Категорію «{category.name}» використовують {product_count} продуктів і {seed_count} позицій насіння. "
             "Спочатку змініть їхню категорію; видалення заблоковано.",
             "warning",
         )

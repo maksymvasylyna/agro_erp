@@ -82,6 +82,20 @@ def activate_if_enabled(app):
             if repaired:
                 app.logger.warning("AgroERP V2 saved drafts moved to ready: %s", repaired)
 
+    # Explicitly authorized test reset: only previously identified plan #17,
+    # never an unbounded deletion at subsequent application starts.
+    with app.app_context():
+        with db.engine.begin() as connection:
+            deleted = connection.execute(text("""
+                DELETE FROM public.plans p
+                WHERE p.id=17 AND p.field_id=316 AND p.season_id=2
+                  AND p.status IN ('чернетка_v2', 'готовий_v2')
+                  AND NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.plan_id=p.id)
+                  AND NOT EXISTS (SELECT 1 FROM public.plan_treatments t WHERE t.plan_id=p.id)
+            """)).rowcount
+            if deleted:
+                app.logger.warning("Authorized AgroERP test plan #17 deleted")
+
     # Keep V2 models out of create_app()/create_all(): physical schema has
     # already been audited above. Older planning modules are untouched.
     from modules.plans.operation_models import PlanOperation, PlanMaterial  # noqa: F401

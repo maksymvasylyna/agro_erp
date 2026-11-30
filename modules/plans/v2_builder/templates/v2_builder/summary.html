@@ -53,7 +53,7 @@
     <table class="table table-hover table-bordered align-middle" id="v2-summary-table">
       <thead class="table-light">
         <tr>
-          <th>Найменування ТМЦ</th><th>Довідник</th>
+          <th>Найменування ТМЦ</th><th>Виробник</th><th>Категорія</th>
           <th class="text-end">Потреба</th><th>Одиниця виміру</th>
           <th class="text-end">Кількість планів</th><th class="text-end">Рядків ТМЦ</th>
         </tr>
@@ -62,14 +62,14 @@
         {% for row in rows %}
           <tr>
             <td class="fw-semibold">{{ row.name }}</td>
-            <td>{{ row.type }}</td>
-            <td class="text-end">{{ '%.3f'|format(row.quantity) }}</td>
+            <td>{{ row.manufacturer_name }}</td><td>{{ row.category_name }}</td>
+            <td class="text-end">{{ row.quantity|v2_number }}</td>
             <td>{{ row.unit_name }}</td>
             <td class="text-end">{{ row.plans }}</td>
             <td class="text-end">{{ row.lines }}</td>
           </tr>
         {% else %}
-          <tr><td colspan="6" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
+          <tr><td colspan="7" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -79,7 +79,7 @@
       <div class="card-body">
         <h2 class="h6">Підсумки за одиницями виміру</h2>
         {% for total in totals %}
-          <div><strong>{{ '%.3f'|format(total.quantity) }}</strong> {{ total.unit_name }}</div>
+          <div><strong>{{ total.quantity|v2_number }}</strong> {{ total.unit_name }}</div>
         {% endfor %}
         <p class="small text-muted mb-0 mt-2">
           Літри, кілограми й посівні одиниці не додаються до одного числа.
