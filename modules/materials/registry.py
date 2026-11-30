@@ -1,0 +1,116 @@
+"""Internal read-through TMC registry across existing AgroERP master directories.
+
+Design:
+- There is deliberately NO second, manually maintained catalog table.
+  UNION ALL reads the source tables live: create, edit, archive, restore, unit
+  rename and delete are reflected atomically without sync jobs or drift.
+- Source records keep their own IDs. A cross-directory key is e.g. "seed:42"
+  or "product:42": these MUST NEVER be treated as the same identity.
+- Unit names are resolved from the canonical Units dictionary. Legacy seed
+  `packaging` text is never treated as a trustworthy unit of measurement.
+- A product's category is retained (fungicide, fertilizer, etc.); the new seed
+  directory is a distinct material source. A future standalone fertilizer
+  directory can be added as a third UNION branch without changing keys.
+- This module does not expose HTTP endpoints, modify models or alter planning.
+"""
+from sqlalchemy import Integer, String, cast, literal, select, union_all
+
+from extensions import db
+from modules.reference.categories.models import Category
+from modules.reference.manufacturers.models import Manufacturer
+from modules.reference.products.models import Product
+from modules.reference.seeds.models import Seed
+from modules.reference.units.models import Unit
+
+
+MATERIAL_SOURCES = frozenset({"product", "seed"})
+
+
+def material_registry():
+    """Return a SQL subquery with unified fields and disjoint typed IDs.
+
+    SQL runs in PostgreSQL/SQLite; no full catalog is loaded into Python.
+    Consumers MUST supply a LIMIT and use query-time filters before rendering.
+    """
+    products = (
+        select(
+            literal("product").label("source"),
+            Product.id.label("source_id"),
+            (literal("product:") + cast(Product.id, String)).label("material_key"),
+            Product.name.label("name"),
+            Product.unit_id.label("unit_id"),
+            Unit.name.label("unit_name"),
+            Product.category_id.label("category_id"),
+            Category.name.label("category_name"),
+            Manufacturer.name.label("manufacturer_name"),
+            Product.is_archived.label("is_archived"),
+        )
+        .select_from(Product)
+        .outerjoin(Unit, Product.unit_id == Unit.id)
+        .outerjoin(Category, Product.category_id == Category.id)
+        .outerjoin(Manufacturer, Product.manufacturer_id == Manufacturer.id)
+    )
+    seeds = (
+        select(
+            literal("seed").label("source"),
+            Seed.id.label("source_id"),
+            (literal("seed:") + cast(Seed.id, String)).label("material_key"),
+            Seed.name.label("name"),
+            Seed.packaging_unit_id.label("unit_id"),
+            Unit.name.label("unit_name"),
+            cast(literal(None), Integer).label("category_id"),
+            Seed.crop.label("category_name"),
+            Manufacturer.name.label("manufacturer_name"),
+            Seed.is_archived.label("is_archived"),
+        )
+        .select_from(Seed)
+        .outerjoin(Unit, Seed.packaging_unit_id == Unit.id)
+        .outerjoin(Manufacturer, Seed.manufacturer_id == Manufacturer.id)
+    )
+    return union_all(products, seeds).subquery("material_registry")
+
+
+def list_materials(*, source=None, include_archived=False, limit=50, offset=0):
+    """Fetch a bounded, live slice for internal use; no browser API yet.
+
+    The next implementation block will add indexed name/code search and
+    directory-specific filters. This block only validates the data model.
+    """
+    if source is not None and source not in MATERIAL_SOURCES:
+        raise ValueError("Unknown material source.")
+    if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 100:
+        raise ValueError("Page size must be between 1 and 100.")
+    if not isinstance(offset, int) or isinstance(offset, bool) or offset < 0:
+        raise ValueError("Offset must be a nonnegative integer.")
+
+    registry = material_registry()
+    stmt = select(registry)
+    if source is not None:
+        stmt = stmt.where(registry.c.source == source)
+    if not include_archived:
+        stmt = stmt.where(registry.c.is_archived.is_(False))
+    stmt = (
+        stmt.order_by(registry.c.name, registry.c.source, registry.c.source_id)
+        .limit(limit)
+        .offset(offset)
+    )
+    return [dict(row._mapping) for row in db.session.execute(stmt)]
+
+
+def resolve_material(material_key, *, include_archived=False):
+    """Resolve a typed TMC key to its current source record (or None)."""
+    if not isinstance(material_key, str):
+        return None
+    source, separator, raw_id = material_key.partition(":")
+    if (not separator or source not in MATERIAL_SOURCES or
+            not raw_id.isascii() or not raw_id.isdecimal() or
+            raw_id.startswith("0") or len(raw_id) > 18):
+        return None
+    registry = material_registry()
+    stmt = select(registry).where(
+        registry.c.source == source, registry.c.source_id == int(raw_id)
+    )
+    if not include_archived:
+        stmt = stmt.where(registry.c.is_archived.is_(False))
+    row = db.session.execute(stmt).mappings().first()
+    return dict(row) if row else None
