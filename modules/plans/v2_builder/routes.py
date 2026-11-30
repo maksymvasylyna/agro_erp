@@ -216,16 +216,15 @@ def field_builder(field_id):
 
 def _existing_v2_for_action(plan_id):
     """Lock and validate current-season V2 plan, excluding all legacy rows."""
-    from modules.plans.season import plan_or_404
-    plan = plan_or_404(plan_id)
+    plan = Plan.query.filter_by(
+        id=plan_id, season_id=current().id
+    ).populate_existing().with_for_update().first_or_404()
     if plan.status not in (DRAFT, READY):
         abort(409, description="Це не план нового формату.")
     # No plan can be approved when a legacy treatment row is present.
     if plan.treatments:
         abort(409, description="План містить рядки старого формату.")
-    return Plan.query.filter_by(
-        id=plan.id, season_id=current().id
-    ).populate_existing().with_for_update().one()
+    return plan
 
 
 def _verify_transition(*, admin=False):
@@ -241,7 +240,7 @@ def ready_list():
         "v2_builder/status_list.html",
         title="Готові технологічні плани V2",
         rows=plan_rows(season, "ready"),
-        stage="ready", **context(),
+        stage="ready", action_form=SaveV2PlanForm(), **context(),
     )
 
 
@@ -252,7 +251,7 @@ def approved_list():
         "v2_builder/status_list.html",
         title="Затверджені технологічні плани V2",
         rows=plan_rows(season, "approved"),
-        stage="approved", **context(),
+        stage="approved", action_form=SaveV2PlanForm(), **context(),
     )
 
 
@@ -301,6 +300,8 @@ def approve(plan_id):
     plan.is_approved = True
     db.session.commit()
     flash("Технологічний план затверджено.", "success")
+    if request.form.get("from_list") == "1":
+        return redirect(url_for("v2_builder.ready_list"))
     return redirect(url_for("v2_builder.plan_view", plan_id=plan.id))
 
 
@@ -313,7 +314,27 @@ def unlock(plan_id):
     plan.is_approved = False
     db.session.commit()
     flash("План розблоковано та повернено до готових.", "warning")
+    if request.form.get("from_list") == "1":
+        return redirect(url_for("v2_builder.approved_list"))
     return redirect(url_for("v2_builder.plan_view", plan_id=plan.id))
+
+
+@v2_bp.post("/plan/<int:plan_id>/delete")
+def delete_plan(plan_id):
+    _verify_transition(admin=True)
+    plan = _existing_v2_for_action(plan_id)
+    if plan.status != READY or plan.is_approved:
+        abort(409, description="Видаляти можна лише готовий незатверджений план.")
+    # ORM delete-orphan cascades remove operations and materials atomically;
+    # database FK constraints independently guard dependent records.
+    try:
+        db.session.delete(plan)
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        abort(409, description="План має пов’язані записи і не може бути видалений.")
+    flash("План видалено. Поле повернено до списку нових планів.", "success")
+    return redirect(url_for("v2_builder.ready_list"))
 
 
 @v2_bp.get("/plan/<int:plan_id>/pdf")

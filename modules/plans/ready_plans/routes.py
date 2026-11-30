@@ -14,6 +14,13 @@ from modules.reference.cultures.models import Culture
 from modules.reference.treatment_types.models import TreatmentType
 from modules.reference.products.models import Product
 
+def _legacy_plan_or_404(plan_id):
+    plan = plan_or_404(plan_id)
+    if plan.status != 'готовий':
+        abort(404)
+    return plan
+
+
 ready_plans_bp = Blueprint(
     'ready_plans',
     __name__,
@@ -48,7 +55,7 @@ def index():
 
 @ready_plans_bp.route('/<int:plan_id>')
 def view_plan(plan_id):
-    plan = plan_or_404(plan_id)
+    plan = _legacy_plan_or_404(plan_id)
     return render_template('ready_plans/view.html', plan=plan,
                            season_field=season_labels_for_plans([plan])[plan.id])
 
@@ -56,7 +63,7 @@ def view_plan(plan_id):
 def delete_plan(plan_id):
     """Якщо план не затверджений — видаляємо; якщо затверджений — роззатверджуємо."""
     verify_plan_action(admin=True)
-    plan = plan_or_404(plan_id)
+    plan = _legacy_plan_or_404(plan_id)
     if plan.is_approved:
         abort(409, description="Затверджений план не можна видаляти.")
     db.session.delete(plan)
@@ -67,7 +74,7 @@ def delete_plan(plan_id):
 
 @ready_plans_bp.route('/<int:plan_id>/edit', methods=['GET', 'POST'])
 def edit_plan(plan_id):
-    plan = plan_or_404(plan_id)
+    plan = _legacy_plan_or_404(plan_id)
     if plan.is_approved:
         abort(409, description="Затверджений план потрібно спочатку розблокувати.")
     season_record = FieldSeason.query.filter_by(
@@ -150,7 +157,7 @@ def edit_plan(plan_id):
 @ready_plans_bp.post('/approve_plan/<int:plan_id>')
 def approve_plan(plan_id):
     verify_plan_action(admin=True)
-    plan = plan_or_404(plan_id)
+    plan = _legacy_plan_or_404(plan_id)
     if plan.status != 'готовий':
         abort(409, description="Затверджувати можна лише готовий план.")
 
@@ -261,7 +268,7 @@ def export_single_plan_pdf(plan_id):
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
 
-    plan = plan_or_404(plan_id)
+    plan = _legacy_plan_or_404(plan_id)
     season_field = season_labels_for_plans([plan])[plan.id]
 
     buffer = BytesIO()

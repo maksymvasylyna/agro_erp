@@ -12,11 +12,16 @@
   {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning small">Тільки тестові плани V2 сезону {{ active_year }}. Робочі плани не змінюються.</div>
   {% endif %}
+  {% if not season.is_closed and not erp_is_admin %}
+    <p class="small text-muted">Затвердження, видалення та скасування затвердження доступні після
+      <a href="{{ url_for('admin_auth.login', next=request.path) }}">входу адміністратора</a>.
+    </p>
+  {% endif %}
   <div class="table-responsive">
     <table class="table table-hover table-bordered align-middle">
       <thead class="table-light">
         <tr><th>ID</th><th>Підприємство</th><th>Поле</th><th>Культура</th>
-            <th class="text-end">Площа, га</th><th>Перегляд</th></tr>
+            <th class="text-end">Площа, га</th><th>Дії</th></tr>
       </thead>
       <tbody>
         {% for item in rows %}
@@ -27,8 +32,36 @@
             <td>{{ item.label.culture }}</td>
             <td class="text-end">{{ item.label.area|v2_number }}</td>
             <td>
+              <div class="d-flex flex-wrap gap-1">
               <a class="btn btn-sm btn-outline-primary" href="{{ url_for('v2_builder.plan_view', plan_id=item.plan.id) }}">Відкрити</a>
               <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('v2_builder.export_plan_pdf', plan_id=item.plan.id) }}">PDF</a>
+              {% if not season.is_closed %}
+                {% if stage == 'ready' %}
+                  <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('v2_builder.field_builder', field_id=item.plan.field_id) }}">Редагувати</a>
+                  {% if erp_is_admin %}
+                    <form method="post" action="{{ url_for('v2_builder.approve', plan_id=item.plan.id) }}">
+                      {{ action_form.hidden_tag() }}
+                      <input type="hidden" name="season_id" value="{{ season.id }}">
+                      <input type="hidden" name="from_list" value="1">
+                      <button class="btn btn-sm btn-success" type="submit">Затвердити</button>
+                    </form>
+                    <form method="post" action="{{ url_for('v2_builder.delete_plan', plan_id=item.plan.id) }}"
+                          onsubmit="return confirm('Видалити план разом з усіма операціями та матеріалами?');">
+                      {{ action_form.hidden_tag() }}
+                      <input type="hidden" name="season_id" value="{{ season.id }}">
+                      <button class="btn btn-sm btn-outline-danger" type="submit">Видалити</button>
+                    </form>
+                  {% endif %}
+                {% elif stage == 'approved' and erp_is_admin %}
+                  <form method="post" action="{{ url_for('v2_builder.unlock', plan_id=item.plan.id) }}">
+                    {{ action_form.hidden_tag() }}
+                    <input type="hidden" name="season_id" value="{{ season.id }}">
+                    <input type="hidden" name="from_list" value="1">
+                    <button class="btn btn-sm btn-outline-warning" type="submit">Скасувати затвердження</button>
+                  </form>
+                {% endif %}
+              {% endif %}
+              </div>
             </td>
           </tr>
         {% else %}

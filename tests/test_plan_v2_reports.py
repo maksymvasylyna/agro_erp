@@ -11,7 +11,7 @@ from test_plan_v2_builder import V2BuilderTests
 from admin_auth import is_admin
 from extensions import db
 from modules.plans.models import Plan, Treatment
-from modules.plans.operation_models import PlanMaterial
+from modules.plans.operation_models import PlanMaterial, PlanOperation
 from modules.plans.v2_builder.reporting import (
     DRAFT, READY, plan_rows, summary_rows, total_by_unit,
 )
@@ -124,6 +124,52 @@ class V2ReportsTests(unittest.TestCase):
         self.assertEqual(self.post_action(plan.id, "return-to-draft").status_code, 302)
         self.assertEqual(plan.status, READY)
         self.assertEqual(Treatment.query.count(), 0)
+
+    def test_ready_list_actions_delete_and_restore_field(self):
+        plan = self.created()
+        plan_id = plan.id
+        self.assertEqual(self.post_action(plan_id, "submit").status_code, 302)
+        ready_url = "/v2/plans/ready"
+        delete_url = f"/v2/plans/plan/{plan_id}/delete"
+        approve_url = f"/v2/plans/plan/{plan_id}/approve"
+        page = self.client.get(ready_url).get_data(as_text=True)
+        self.assertIn("Редагувати", page)
+        self.assertNotIn(delete_url, page)
+        self.assertNotIn(approve_url, page)
+        self.assertEqual(self.post_action(plan_id, "delete").status_code, 403)
+        self.activate_demo_admin()
+        page = self.client.get(ready_url).get_data(as_text=True)
+        self.assertIn(delete_url, page)
+        self.assertIn(approve_url, page)
+        self.assertIn("confirm(", page)
+        self.assertEqual(self.client.get(delete_url).status_code, 405)
+        self.assertEqual(self.post_action(plan_id, "delete", season_id="999").status_code, 409)
+        result = self.post_action(plan_id, "approve", from_list="1")
+        self.assertEqual(result.status_code, 302)
+        self.assertTrue(result.location.endswith(ready_url))
+        self.assertEqual(self.post_action(plan_id, "delete").status_code, 409)
+        page = self.client.get("/v2/plans/approved").get_data(as_text=True)
+        self.assertIn("Скасувати затвердження", page)
+        self.assertNotIn(delete_url, page)
+        result = self.post_action(plan_id, "unlock", from_list="1")
+        self.assertEqual(result.status_code, 302)
+        self.assertTrue(result.location.endswith("/v2/plans/approved"))
+        op_ids = [op.id for op in plan.operations]
+        self.app.config["WTF_CSRF_ENABLED"] = True
+        self.assertEqual(self.post_action(plan_id, "delete").status_code, 400)
+        html = self.client.get(ready_url).get_data(as_text=True)
+        token = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', html).group(1)
+        plan.season.is_closed = True
+        db.session.commit()
+        self.assertEqual(self.post_action(plan_id, "delete", csrf_token=token).status_code, 409)
+        plan.season.is_closed = False
+        db.session.commit()
+        self.assertEqual(self.post_action(plan_id, "delete", csrf_token=token).status_code, 302)
+        self.assertIsNone(db.session.get(Plan, plan_id))
+        self.assertEqual(PlanOperation.query.filter(PlanOperation.id.in_(op_ids)).count(), 0)
+        self.assertEqual(PlanMaterial.query.filter(PlanMaterial.operation_id.in_(op_ids)).count(), 0)
+        self.assertIn("TEST-V2-101", self.client.get("/v2/plans/").get_data(as_text=True))
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
 
     def test_needs_default_only_approved_and_all_counts_once(self):
         payload = self.payload(
