@@ -256,7 +256,7 @@ class V2ReportsTests(unittest.TestCase):
         pdf = self.client.get(f"/v2/plans/plan/{plan.id}/pdf")
         self.assertEqual(pdf.status_code, 200)
         self.assertTrue(pdf.data.startswith(b"%PDF-"))
-        pages = len(re.findall(rb"/Type\\s*/Page\\b", pdf.data))
+        pages = len(re.findall(rb"/Type\s*/Page\b", pdf.data))
         self.assertGreaterEqual(pages, 2)
 
     def test_source_and_unit_remain_distinct_after_master_unit_changes(self):
