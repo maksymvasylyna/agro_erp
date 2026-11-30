@@ -1,0 +1,82 @@
+name: AgroERP V2 production activation guard and legacy compatibility
+
+on:
+  pull_request:
+    paths:
+      - "wsgi_v2_postgres.py"
+      - "modules/plans/operation_models.py"
+      - "modules/plans/v2_builder/routes.py"
+      - "modules/plans/approved_plans/routes.py"
+      - "tests/test_plan_v2_reports.py"
+      - ".github/workflows/v2-prod-entrypoint-gates-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "wsgi_v2_postgres.py"
+      - "modules/plans/operation_models.py"
+      - "modules/plans/approved_plans/routes.py"
+      - ".github/workflows/v2-prod-entrypoint-gates-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  v2-opt-in-and-legacy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+      - name: Block accidental V2 production launch without explicit flag
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "v2-migration-guard-test"
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+          import sys
+          env = dict(os.environ)
+          env.pop("AGROERP_V2_POSTGRES_ENABLE", None)
+          p = subprocess.run(
+              [sys.executable, "-c", "import wsgi_v2_postgres"],
+              env=env, capture_output=True, text=True
+          )
+          assert p.returncode != 0
+          assert "disabled until the verified restore gate" in p.stderr
+          print("PASS: production V2 WSGI cannot be used without opt-in.")
+          PY
+      - name: Test new staged PostgreSQL-compatible IDs on SQLite
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "v2-migration-ids-test"
+        run: |
+          python -m unittest discover -s tests -p "test_plan_operation_model.py" -v
+          python -m unittest discover -s tests -p "test_plan_v2_builder.py" -v
+          python -m unittest discover -s tests -p "test_plan_v2_reports.py" -v
+      - name: Test old planning compatibility and normal factory isolation
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "v2-migration-legacy-compat"
+          ADMIN_PASSWORD: "migration-compat-admin-password"
+        run: |
+          python -m unittest discover -s tests -p "test_plans_seasonal.py" -v
+          python -m unittest discover -s tests -p "test_plans_hardening.py" -v
+          python - <<'PY'
+          from sqlalchemy import inspect
+          from app import create_app
+          from extensions import db
+          app = create_app()
+          with app.app_context():
+              tables = set(inspect(db.engine).get_table_names())
+              assert "plan_operations" not in tables
+              assert "plan_operation_materials" not in tables
+              response = app.test_client().get("/v2/plans/")
+              assert response.status_code == 404
+          print("PASS: default production WSGI loads old plans, never V2.")
+          PY

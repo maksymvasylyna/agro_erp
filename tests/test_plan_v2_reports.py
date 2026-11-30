@@ -259,6 +259,31 @@ class V2ReportsTests(unittest.TestCase):
         pages = len(re.findall(rb"/Type\s*/Page\b", pdf.data))
         self.assertGreaterEqual(pages, 2)
 
+    def test_old_approved_views_never_misrepresent_v2_approved_plan(self):
+        plan = self.created()
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
+        self.assertTrue(plan.is_approved)
+
+        legacy_index = self.client.get("/approved_plans/")
+        self.assertEqual(legacy_index.status_code, 200)
+        self.assertNotIn("TEST-V2-101", legacy_index.get_data(as_text=True))
+        self.assertEqual(self.client.get(
+            f"/approved_plans/{plan.id}"
+        ).status_code, 404)
+        self.assertEqual(self.client.get(
+            f"/approved_plans/{plan.id}/export_pdf"
+        ).status_code, 404)
+        self.assertEqual(self.client.post(
+            f"/approved_plans/unlock/{plan.id}",
+            data={"season_id": str(self.ids["season"])}
+        ).status_code, 404)
+        self.assertTrue(plan.is_approved)
+        self.assertEqual(self.client.get(
+            f"/v2/plans/plan/{plan.id}"
+        ).status_code, 200)
+
     def test_source_and_unit_remain_distinct_after_master_unit_changes(self):
         plan1 = self.created()
         self.assertEqual(self.post_action(plan1.id, "submit").status_code, 302)

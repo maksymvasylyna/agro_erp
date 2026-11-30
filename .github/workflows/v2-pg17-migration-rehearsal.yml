@@ -1,0 +1,171 @@
+name: AgroERP V2 PostgreSQL 17 backup-restore and DDL rehearsal
+
+on:
+  pull_request:
+    paths:
+      - "migrations/20261130_v2_operations_postgres.sql"
+      - "scripts/v2_migration_preflight.py"
+      - "tests/fixtures/v2_pg17_legacy_schema.sql"
+      - "modules/plans/operation_models.py"
+      - ".github/workflows/v2-pg17-migration-rehearsal.yml"
+  push:
+    branches: [main]
+    paths:
+      - "migrations/20261130_v2_operations_postgres.sql"
+      - "scripts/v2_migration_preflight.py"
+      - ".github/workflows/v2-pg17-migration-rehearsal.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pg17-backup-restore-rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 17
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: legacy_fixture
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres -d legacy_fixture"
+          --health-interval=5s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install Python client
+        run: python -m pip install 'psycopg[binary]>=3.2,<4'
+      - name: Rehearse logical backup, restore, transactional V2 DDL, and rollback
+        shell: bash
+        env:
+          PGPASSWORD: ci-only-password
+        run: |
+          set -euo pipefail
+          mkdir -p .tmp-v2
+          pg() {
+            docker run --rm --network host \
+              -e PGPASSWORD="$PGPASSWORD" \
+              -v "$PWD:/work" -w /work postgres:17 "$@"
+          }
+
+          pg psql -h localhost -U postgres -d legacy_fixture \
+             -v ON_ERROR_STOP=1 -f tests/fixtures/v2_pg17_legacy_schema.sql
+
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/legacy_fixture" \
+            python scripts/v2_migration_preflight.py > .tmp-v2/preflight-before.json
+          python - <<'PY'
+          import json
+          info = json.load(open(".tmp-v2/preflight-before.json"))
+          assert info["v2_schema"] == "absent", info
+          assert info["plans"] == 1 and info["legacy_treatment_lines"] == 1, info
+          assert info["ready_for_reviewed_migration"], info
+          PY
+
+          # Real pg_dump/pg_restore round trip, but ONLY for disposable fixture.
+          pg pg_dump -h localhost -U postgres -d legacy_fixture \
+             --format=custom --no-owner --no-acl -f .tmp-v2/legacy_before.dump
+          pg pg_restore --list .tmp-v2/legacy_before.dump > .tmp-v2/restore-manifest.txt
+          grep -q "TABLE public plans" .tmp-v2/restore-manifest.txt
+          pg createdb -h localhost -U postgres rehearsal_db
+          pg pg_restore --no-owner --no-acl -h localhost -U postgres \
+             -d rehearsal_db .tmp-v2/legacy_before.dump
+
+          # Migration applied only to restored disposable copy, all-or-nothing.
+          pg psql -h localhost -U postgres -d rehearsal_db \
+             -v ON_ERROR_STOP=1 --single-transaction \
+             -f migrations/20261130_v2_operations_postgres.sql
+
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/rehearsal_db" \
+             python scripts/v2_migration_preflight.py > .tmp-v2/preflight-after.json
+          python - <<'PY'
+          import json
+          info = json.load(open(".tmp-v2/preflight-after.json"))
+          assert info["v2_schema"] == "present", info
+          assert info["plans_unique_constraint"], info
+          assert info["plans"] == 1 and info["legacy_treatment_lines"] == 1, info
+          PY
+
+          # Verify source type integrity, all constraints, legacy preservation,
+          # an operation without materials and mixed seed/product in one op.
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/rehearsal_db" \
+          python - <<'PY'
+          import os
+          import psycopg
+          from psycopg.errors import CheckViolation, UniqueViolation, ForeignKeyViolation
+
+          with psycopg.connect(os.environ["DATABASE_URL"]) as conn:
+              with conn.cursor() as cur:
+                  cur.execute("SELECT count(*) FROM treatments")
+                  assert cur.fetchone()[0] == 1
+                  cur.execute("INSERT INTO plan_operations(plan_id,treatment_type_id,position) VALUES(1,1,1) RETURNING id")
+                  op_id = cur.fetchone()[0]
+                  cur.execute("INSERT INTO plan_operations(plan_id,treatment_type_id,position) VALUES(1,1,2) RETURNING id")
+                  cur.fetchone()  # empty operation is allowed
+                  cur.execute("""INSERT INTO plan_operation_materials
+                      (operation_id,position,product_id,unit_id,rate,quantity,material_name_snapshot,unit_name_snapshot)
+                      VALUES (%s,1,1,1,0.600000,49.500,'DEMO Фунгіцид','л')""", (op_id,))
+                  cur.execute("""INSERT INTO plan_operation_materials
+                      (operation_id,position,seed_id,unit_id,rate,quantity,material_name_snapshot,unit_name_snapshot)
+                      VALUES (%s,2,1,2,1.000000,82.500,'DEMO Насіння','п.о.')""", (op_id,))
+                  cur.execute("SELECT count(*) FROM plan_operation_materials")
+                  assert cur.fetchone()[0] == 2
+                  bad_cases = [
+                      ("INSERT INTO plan_operations(plan_id,treatment_type_id,position) VALUES(1,1,1)", UniqueViolation),
+                      ("""INSERT INTO plan_operation_materials
+                        (operation_id,position,unit_id,rate,quantity,material_name_snapshot,unit_name_snapshot)
+                        VALUES(1,3,1,0.1,1,'BAD','л')""", CheckViolation),
+                      ("""INSERT INTO plan_operation_materials
+                        (operation_id,position,seed_id,product_id,unit_id,rate,quantity,material_name_snapshot,unit_name_snapshot)
+                        VALUES(1,3,1,1,1,0.1,1,'BAD','л')""", CheckViolation),
+                      ("""INSERT INTO plan_operation_materials
+                        (operation_id,position,product_id,unit_id,rate,quantity,material_name_snapshot,unit_name_snapshot)
+                        VALUES(1,3,99999,1,0.1,1,'BAD','л')""", ForeignKeyViolation),
+                  ]
+                  for statement, expected in bad_cases:
+                      cur.execute("SAVEPOINT v2_bad_case")
+                      try:
+                          cur.execute(statement)
+                          raise AssertionError("Unexpectedly accepted invalid data")
+                      except expected:
+                          cur.execute("ROLLBACK TO SAVEPOINT v2_bad_case")
+                      finally:
+                          cur.execute("RELEASE SAVEPOINT v2_bad_case")
+          print("PASS: source FKs, XOR/unique checks and legacy treatments intact.")
+          PY
+
+          # Restore original backup again: V2 schema MUST be absent.
+          pg createdb -h localhost -U postgres restored_original
+          pg pg_restore --no-owner --no-acl -h localhost -U postgres \
+             -d restored_original .tmp-v2/legacy_before.dump
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/restored_original" \
+             python scripts/v2_migration_preflight.py > .tmp-v2/roundtrip.json
+          python - <<'PY'
+          import json
+          info = json.load(open(".tmp-v2/roundtrip.json"))
+          assert info["v2_schema"] == "absent"
+          assert info["plans"] == 1 and info["legacy_treatment_lines"] == 1
+          PY
+
+          # Failure case: duplicate old plans must roll back the entire DDL.
+          pg createdb -h localhost -U postgres duplicate_fixture
+          pg pg_restore --no-owner --no-acl -h localhost -U postgres \
+             -d duplicate_fixture .tmp-v2/legacy_before.dump
+          pg psql -h localhost -U postgres -d duplicate_fixture -v ON_ERROR_STOP=1 \
+             -c "INSERT INTO plans(id,field_id,season_id,status) VALUES(2,101,1,'готовий')"
+          if pg psql -h localhost -U postgres -d duplicate_fixture \
+             -v ON_ERROR_STOP=1 --single-transaction \
+             -f migrations/20261130_v2_operations_postgres.sql; then
+              echo "ERROR: Migration incorrectly accepted duplicate plans." >&2
+              exit 1
+          fi
+          pg psql -h localhost -U postgres -d duplicate_fixture \
+             -tAc "SELECT count(*) = 2 AND to_regclass('public.plan_operations') IS NULL FROM plans" \
+             | grep -q '^t$'
+          echo "PASS: PostgreSQL 17 fixture backup restored, migration validated, failure rolled back."

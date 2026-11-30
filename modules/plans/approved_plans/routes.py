@@ -21,7 +21,7 @@ def index():
     product_id = request.args.get('product_id', type=int)
 
     # ⏬ Базовий запит: лише затверджені плани
-    plans_query = Plan.query.filter_by(is_approved=True, season_id=current().id).options(
+    plans_query = Plan.query.filter_by(status='готовий', is_approved=True, season_id=current().id).options(
         joinedload(Plan.field),
         joinedload(Plan.treatments).joinedload(Treatment.product)
     )
@@ -51,6 +51,8 @@ def index():
 def unlock_plan(plan_id):
     verify_plan_action(admin=True)
     plan = plan_or_404(plan_id)
+    if plan.status != 'готовий':
+        abort(404, description="План V2 переглядається у новому модулі.")
 
     if plan.is_approved:
         plan.is_approved = False
@@ -64,6 +66,8 @@ def unlock_plan(plan_id):
 @bp.route('/<int:plan_id>')
 def view_plan(plan_id):
     plan = plan_or_404(plan_id)
+    if plan.status != 'готовий':
+        abort(404, description="План V2 переглядається у новому модулі.")
     field = plan.field
     treatments = plan.treatments
     season_field = season_labels_for_plans([plan])[plan.id]
@@ -80,6 +84,8 @@ def view_plan(plan_id):
 def unapprove_plan(plan_id):
     verify_plan_action(admin=True)
     plan = plan_or_404(plan_id)
+    if plan.status != 'готовий':
+        abort(404, description="План V2 переглядається у новому модулі.")
     if not plan.is_approved:
         abort(409, description="План уже не затверджений.")
     plan.is_approved = False
@@ -175,6 +181,8 @@ def export_plan_pdf(plan_id):
     from modules.plans.models import Plan, Treatment
 
     plan = plan_or_404(plan_id)
+    if plan.status != 'готовий':
+        abort(404, description="План V2 переглядається у новому модулі.")
     season_field = season_labels_for_plans([plan])[plan.id]
 
     buffer = BytesIO()
