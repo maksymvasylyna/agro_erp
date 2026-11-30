@@ -73,6 +73,34 @@ jobs:
               assert c.get("/v2/plans/").status_code == 404
           print("PASS: production app does not load staged V2 model or routes.")
           PY
+      - name: Start real isolated preview entrypoint and check seeded 2027 fields
+        env:
+          DATABASE_URL: "sqlite:////tmp/agro_erp_plan_v2_preview.sqlite"
+          SECRET_KEY: "v2-demo-startup-ci-only"
+          AGROERP_TEST_INSTANCE: "1"
+          AGROERP_V2_PREVIEW: "1"
+        run: |
+          python - <<'PY'
+          from wsgi_v2_preview import app
+          from extensions import db
+          from modules.reference.fields.season_models import FieldSeason
+          from modules.plans.operation_models import PlanOperation
+          from modules.reference.seeds.models import Seed
+          with app.app_context():
+              assert db.engine.dialect.name == "sqlite"
+              assert FieldSeason.query.count() == 3
+              assert Seed.query.count() == 3
+              assert PlanOperation.query.count() == 0
+              c = app.test_client()
+              assert c.get("/v2/plans/").status_code == 200
+              page = c.get("/v2/plans/").get_data(as_text=True)
+              assert "DEMO V2 001" in page
+              assert "Соняшник" in page
+              field = FieldSeason.query.order_by(FieldSeason.id).first()
+              assert c.get(f"/v2/plans/field/{field.field_id}").status_code == 200
+              assert c.get("/materials/api/search?source=seed").status_code == 200
+              print("PASS: standalone V2 demo boots and serves fictional fields.")
+          PY
       - name: Reject accidental V2 preview launch without safety flags
         env:
           DATABASE_URL: "sqlite:///:memory:"
