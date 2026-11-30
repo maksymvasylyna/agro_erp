@@ -1,0 +1,41 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const vm = require("node:vm");
+const source = fs.readFileSync("static/js/v2_field_selection.js","utf8");
+function setup(closed=false,mode="bulk") {
+  const element = (extra={}) => ({value:"",checked:false,disabled:false,hidden:false,
+    handlers:{},addEventListener(k,f){this.handlers[k]=f;},fire(k){this.handlers[k]?.();},...extra});
+  const select=()=>element({replaceChildren(){this.options=[];this.value="";},add(x){this.options.push(x);}});
+  const rows=[["1","1","1",10],["1","2","1",20],["1","2","2",30],["2","3","2",40]].map(([cluster,company,culture,area])=>{
+    const checkbox=element({disabled:true});
+    return {dataset:{cluster,clusterName:"Cluster "+cluster,company,companyName:"Company "+company,culture,cultureName:"Crop "+culture,area},hidden:false,querySelector(){return checkbox;}};
+  });
+  const els={"v2-selection":element({dataset:{mode},querySelectorAll(){return rows;}}),
+    "v2-filter-cluster":select(),"v2-filter-company":select(),"v2-filter-culture":select(),
+    "v2-select-all":element(),"v2-selection-total":element(),"v2-selection-hint":element()};
+  if(!closed) els["v2-continue"]=element();
+  vm.runInNewContext(source,{document:{getElementById:id=>els[id]},Option:function(n,v){this.text=n;this.value=v;}});
+  return {rows,els};
+}
+let {rows,els}=setup();
+const cb=r=>r.querySelector("input");
+assert.ok(rows.every(r=>!cb(r).disabled));
+assert.equal(els["v2-select-all"].disabled,true);
+cb(rows[0]).checked=true;cb(rows[0]).fire("change");
+assert.equal(els["v2-filter-culture"].value,"1");
+assert.ok(rows[2].hidden&&cb(rows[2]).disabled);
+assert.equal(els["v2-continue"].disabled,false);
+assert.equal(els["v2-selection-total"].textContent,"1 полів · 10.00 га");
+els["v2-select-all"].checked=true;els["v2-select-all"].fire("change");
+assert.equal(els["v2-selection-total"].textContent,"2 полів · 30.00 га");
+els["v2-filter-culture"].value="";els["v2-filter-culture"].fire("change");
+assert.ok(rows.every(r=>!cb(r).disabled&&!cb(r).checked));
+assert.equal(els["v2-continue"].disabled,true);
+els["v2-filter-company"].value="1";els["v2-filter-company"].fire("change");
+assert.equal(els["v2-select-all"].disabled,false);
+els["v2-select-all"].checked=true;els["v2-select-all"].fire("change");
+assert.equal(els["v2-filter-culture"].value,"1");
+assert.equal(els["v2-selection-total"].textContent,"1 полів · 10.00 га");
+({rows,els}=setup(true));assert.ok(rows.every(r=>cb(r).disabled));assert.equal(els["v2-select-all"].disabled,true);
+setup(false,"single");
+console.log("PASS: initial checkboxes, automatic crop, select all, reset and closed-season guard");

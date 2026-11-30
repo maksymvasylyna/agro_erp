@@ -7,6 +7,8 @@ on:
       - "modules/plans/operation_service.py"
       - "modules/materials/templates/materials/_picker.html"
       - "static/js/plan_v2_builder.js"
+      - "static/js/v2_field_selection.js"
+      - "tests/test_v2_field_selection.js"
       - "scripts/seed_v2_preview.py"
       - "wsgi_v2_preview.py"
       - "tests/test_plan_v2_builder.py"
@@ -17,6 +19,8 @@ on:
       - "modules/plans/v2_builder/**"
       - "modules/plans/operation_service.py"
       - "static/js/plan_v2_builder.js"
+      - "static/js/v2_field_selection.js"
+      - "tests/test_v2_field_selection.js"
       - "tests/test_plan_v2_builder.py"
       - ".github/workflows/planning-v2-builder-tests.yml"
   workflow_dispatch:
@@ -39,6 +43,8 @@ jobs:
         run: |
           node --check static/js/material_picker.js
           node --check static/js/plan_v2_builder.js
+          node --check static/js/v2_field_selection.js
+          node tests/test_v2_field_selection.js
       - name: Full V2 create-edit-regression tests on disposable SQLite
         env:
           DATABASE_URL: "sqlite:///:memory:"
