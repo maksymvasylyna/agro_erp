@@ -245,6 +245,20 @@ class V2ReportsTests(unittest.TestCase):
         ).status_code, 404)
         self.assertEqual(self.client.get("/v2/plans/summary/pdf").status_code, 200)
 
+    def test_large_plan_pdf_table_spans_multiple_pages_without_layout_error(self):
+        # A single operational pass may contain up to 200 materials; long
+        # reports need stable repeated table headers over multiple pages.
+        many = [self.material("product", self.ids["product"], "0.5")
+                for _ in range(75)]
+        plan = self.created(payload=self.payload(
+            self.operation(self.ids["spray"], *many)
+        ))
+        pdf = self.client.get(f"/v2/plans/plan/{plan.id}/pdf")
+        self.assertEqual(pdf.status_code, 200)
+        self.assertTrue(pdf.data.startswith(b"%PDF-"))
+        pages = len(re.findall(rb"/Type\\s*/Page\\b", pdf.data))
+        self.assertGreaterEqual(pages, 2)
+
     def test_source_and_unit_remain_distinct_after_master_unit_changes(self):
         plan1 = self.created()
         self.assertEqual(self.post_action(plan1.id, "submit").status_code, 302)
