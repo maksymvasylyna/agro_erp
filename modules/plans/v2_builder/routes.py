@@ -135,7 +135,8 @@ def index():
     }
     return render_template(
         "v2_builder/index.html",
-        rows=[row for row in rows if len(row.plantings) == 1],
+        rows=[row for row in rows if len(row.plantings) == 1
+              and row.field_id not in plans],
         plans=plans, **context(),
     )
 
@@ -151,10 +152,11 @@ def field_builder(field_id):
         db.session.query(FieldSeason.id).filter(
             FieldSeason.id == record.id
         ).with_for_update().one()
-    plan = Plan.query.filter_by(
-        field_id=field_id, season_id=season.id
-    ).first()
-    if plan is not None and plan.status != "чернетка_v2":
+    query = Plan.query.filter_by(field_id=field_id, season_id=season.id)
+    if request.method == "POST":
+        query = query.with_for_update()
+    plan = query.first()
+    if plan is not None and plan.status not in (DRAFT, READY):
         abort(409, description="Для цього поля вже є план старого формату.")
     if plan is not None and plan.is_approved:
         abort(409, description="Затверджений план не можна редагувати.")
@@ -174,14 +176,15 @@ def field_builder(field_id):
             if plan is None:
                 plan = Plan(
                     field_id=record.field_id, season_id=season.id,
-                    status="чернетка_v2", is_approved=False,
+                    status=READY, is_approved=False,
                 )
                 db.session.add(plan)
                 db.session.flush()
             replace_plan_operations(plan_id=plan.id, operations=submitted)
+            plan.status = READY
             db.session.commit()
-            flash("Технологічний план збережено.", "success")
-            return redirect(url_for("v2_builder.field_builder", field_id=field_id))
+            flash("Технологічний план збережено в готових.", "success")
+            return redirect(url_for("v2_builder.ready_list"))
         except (OperationValidationError, IntegrityError, ValueError) as error:
             db.session.rollback()
             error_message = str(error) if not isinstance(error, IntegrityError) else (
@@ -216,7 +219,7 @@ def _existing_v2_for_action(plan_id):
         abort(409, description="План містить рядки старого формату.")
     return Plan.query.filter_by(
         id=plan.id, season_id=current().id
-    ).with_for_update().one()
+    ).populate_existing().with_for_update().one()
 
 
 def _verify_transition(*, admin=False):
@@ -279,9 +282,7 @@ def return_to_draft(plan_id):
     plan = _existing_v2_for_action(plan_id)
     if plan.status != READY or plan.is_approved:
         abort(409, description="До чернеток можна повернути лише незатверджений план.")
-    plan.status = DRAFT
-    db.session.commit()
-    flash("План повернено до чернеток для редагування.", "info")
+    # Compatibility with older clients: open the editor without changing status.
     return redirect(url_for("v2_builder.field_builder", field_id=plan.field_id))
 
 

@@ -43,9 +43,14 @@ class V2ReportsTests(unittest.TestCase):
         )
         self.assertEqual(response.status_code, 302, response.get_data(as_text=True))
         field_id = field_id or self.ids["field"]
-        return Plan.query.filter_by(
+        plan = Plan.query.filter_by(
             field_id=field_id, season_id=self.ids["season"]
         ).one()
+        self.assertEqual(plan.status, READY)
+        # Explicitly construct a historical draft to exercise compatibility.
+        plan.status = DRAFT
+        db.session.commit()
+        return plan
 
     def activate_demo_admin(self):
         # Test-specific secrets; these never leave this disposable database.
@@ -67,7 +72,7 @@ class V2ReportsTests(unittest.TestCase):
         plan = self.created()
         self.assertEqual(plan.status, DRAFT)
         home = self.client.get("/v2/plans/").get_data(as_text=True)
-        self.assertIn("Чернетка V2", home)
+        self.assertNotIn("TEST-V2-101", home)
         self.assertIn("Зведена потреба", home)
         view = self.client.get(f"/v2/plans/plan/{plan.id}")
         self.assertEqual(view.status_code, 200)
@@ -93,14 +98,14 @@ class V2ReportsTests(unittest.TestCase):
             len([x for x in plan_rows(plan.season, "ready")
                  if x["plan"].id == plan.id]), 1
         )
-        self.assertEqual(self.client.get(self.endpoint()).status_code, 409)
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
         self.assertEqual(self.post_action(plan.id, "submit").status_code, 409)
         self.assertEqual(self.post_action(plan.id, "approve").status_code, 403)
         self.assertFalse(plan.is_approved)
         self.assertEqual(self.post_action(plan.id, "return-to-draft").status_code, 302)
-        self.assertEqual(plan.status, DRAFT)
+        self.assertEqual(plan.status, READY)
         self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
-        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 409)
 
         self.activate_demo_admin()
         self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
@@ -117,7 +122,7 @@ class V2ReportsTests(unittest.TestCase):
         self.assertFalse(plan.is_approved)
         self.assertEqual(plan.status, READY)
         self.assertEqual(self.post_action(plan.id, "return-to-draft").status_code, 302)
-        self.assertEqual(plan.status, DRAFT)
+        self.assertEqual(plan.status, READY)
         self.assertEqual(Treatment.query.count(), 0)
 
     def test_needs_default_only_approved_and_all_counts_once(self):

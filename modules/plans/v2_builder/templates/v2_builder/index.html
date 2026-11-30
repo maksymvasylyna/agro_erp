@@ -20,7 +20,7 @@
   </div>
   {% endif %}
   <p><strong>Сезон:</strong> {{ active_year }}.
-    Оберіть поле зі списку та створіть або змініть план.</p>
+    Оберіть поле без технологічного плану в цьому сезоні. Збережені плани доступні в розділі «Готові плани» або «Затверджені».</p>
   <div class="table-responsive">
     <table class="table table-hover table-bordered align-middle">
       <thead class="table-light">
@@ -61,7 +61,7 @@
             </td>
           </tr>
         {% else %}
-          <tr><td colspan="6" class="text-muted text-center">У цьому сезоні немає доступних полів.</td></tr>
+          <tr><td colspan="6" class="text-muted text-center">Усі доступні поля цього сезону вже мають плани або відсутні.</td></tr>
         {% endfor %}
       </tbody>
     </table>
