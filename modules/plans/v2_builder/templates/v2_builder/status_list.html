@@ -9,7 +9,9 @@
     <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a>
     <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a>
   </nav>
+  {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning small">Тільки тестові плани V2 сезону {{ active_year }}. Робочі плани не змінюються.</div>
+  {% endif %}
   <div class="table-responsive">
     <table class="table table-hover table-bordered align-middle">
       <thead class="table-light">

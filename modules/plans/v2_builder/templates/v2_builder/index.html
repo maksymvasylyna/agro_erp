@@ -1,24 +1,26 @@
 {% extends "base.html" %}
-{% block title %}Технологічні плани V2 — тест{% endblock %}
+{% block title %}Технологічні плани V2{% if config.get('AGROERP_V2_PREVIEW') %} — тест{% endif %}{% endblock %}
 {% block header %}🌱 Конструктор планів V2{% endblock %}
 
 {% block content %}
   <nav class="d-flex gap-2 mb-3">
     <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">← Головне меню</a>
     <a class="btn btn-outline-secondary" href="{{ url_for('materials.picker_demo') }}">
-      🔎 Перевірити пошук ТМЦ
+      🔎 Пошук ТМЦ
     </a>
     <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.ready_list') }}">Готові плани</a>
     <a class="btn btn-outline-success" href="{{ url_for('v2_builder.approved_list') }}">Затверджені</a>
     <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a>
   </nav>
+  {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning">
     <strong>Ізольований тестовий конструктор.</strong>
     Усі поля та ТМЦ — демонстраційні. Це окрема SQLite, не робоча
     PostgreSQL; зміни в основні плани не передаються.
   </div>
+  {% endif %}
   <p><strong>Сезон:</strong> {{ active_year }}.
-    Для тестування оберіть поле зі списку та створіть або змініть план.</p>
+    Оберіть поле зі списку та створіть або змініть план.</p>
   <div class="table-responsive">
     <table class="table table-hover table-bordered align-middle">
       <thead class="table-light">

@@ -14,11 +14,13 @@
     </a>
   </nav>
 
+  {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning small" role="note">
     <strong>Тестова версія конструктора V2.</strong>
     Тут використовуються демонстраційні поля й ТМЦ в окремій SQLite.
     Робочі плани AgroERP не змінюються.
   </div>
+  {% endif %}
 
   <div class="row g-3 mb-4">
     <div class="col-sm-3">

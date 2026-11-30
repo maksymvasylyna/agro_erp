@@ -9,10 +9,11 @@
     <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.approved_list') }}">Затверджені плани</a>
     <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a>
   </nav>
-  <div class="alert alert-warning small">
-    Тестова база V2. За замовчуванням враховуються лише <strong>затверджені</strong>
+  <div class="alert alert-info small">
+    {% if config.get('AGROERP_V2_PREVIEW') %}Тестова база V2. {% endif %}
+    За замовчуванням враховуються лише <strong>затверджені</strong>
     плани сезону {{ active_year }}. Чернетки та готові незатверджені плани
-    можна переглянути окремо, вони не потрапляють у розрахунок закупівель.
+    можна переглянути окремо; вони не враховуються у зведенні затверджених планів.
   </div>
   <form method="get" class="row g-2 align-items-end mb-3" id="v2-summary-filters">
     <div class="col-md-3">

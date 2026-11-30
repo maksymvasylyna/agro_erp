@@ -9,9 +9,11 @@
     <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a>
     <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a>
   </nav>
+  {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning small">
     Тестова копія V2. Плани та підсумки не передаються в робочу базу AgroERP.
   </div>
+  {% endif %}
   <div class="row g-2 mb-3">
     <div class="col-md-3"><span class="text-muted">Сезон:</span> <strong>{{ active_year }}</strong></div>
     <div class="col-md-3"><span class="text-muted">Підприємство:</span> <strong>{{ label.company }}</strong></div>
