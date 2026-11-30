@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Зведена потреба ТМЦ V2{% endblock %}
+{% block header %}📊 Зведена потреба в ТМЦ — V2{% endblock %}
+
+{% block content %}
+  <nav class="d-flex flex-wrap gap-2 mb-3">
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← До планів</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.ready_list') }}">Готові плани</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.approved_list') }}">Затверджені плани</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a>
+  </nav>
+  <div class="alert alert-warning small">
+    Тестова база V2. За замовчуванням враховуються лише <strong>затверджені</strong>
+    плани сезону {{ active_year }}. Чернетки та готові незатверджені плани
+    можна переглянути окремо, вони не потрапляють у розрахунок закупівель.
+  </div>
+  <form method="get" class="row g-2 align-items-end mb-3" id="v2-summary-filters">
+    <div class="col-md-3">
+      <label class="form-label" for="v2-stage">Стан планів</label>
+      <select class="form-select" name="stage" id="v2-stage" onchange="this.form.submit()">
+        <option value="approved" {{ 'selected' if stage == 'approved' }}>Затверджені</option>
+        <option value="ready" {{ 'selected' if stage == 'ready' }}>Готові (без затвердження)</option>
+        <option value="draft" {{ 'selected' if stage == 'draft' }}>Чернетки</option>
+        <option value="all" {{ 'selected' if stage == 'all' }}>Усі V2 (для контролю)</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="v2-company">Підприємство</label>
+      <select class="form-select" name="company_id" id="v2-company" onchange="this.form.submit()">
+        <option value="">Усі підприємства</option>
+        {% for item in companies %}
+          <option value="{{ item.id }}" {{ 'selected' if company_id == item.id }}>{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="v2-culture">Культура</label>
+      <select class="form-select" name="culture_id" id="v2-culture" onchange="this.form.submit()">
+        <option value="">Усі культури</option>
+        {% for item in cultures %}
+          <option value="{{ item.id }}" {{ 'selected' if culture_id == item.id }}>{{ item.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-flex gap-2">
+      <a href="{{ url_for('v2_builder.summary') }}" class="btn btn-outline-secondary">Скинути</a>
+      <a href="{{ url_for('v2_builder.export_summary_pdf', stage=stage, company_id=company_id or '', culture_id=culture_id or '') }}"
+         class="btn btn-outline-primary">⬇ Експорт PDF</a>
+    </div>
+  </form>
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle" id="v2-summary-table">
+      <thead class="table-light">
+        <tr>
+          <th>Найменування ТМЦ</th><th>Довідник</th>
+          <th class="text-end">Потреба</th><th>Одиниця виміру</th>
+          <th class="text-end">Кількість планів</th><th class="text-end">Рядків ТМЦ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td class="fw-semibold">{{ row.name }}</td>
+            <td>{{ row.type }}</td>
+            <td class="text-end">{{ '%.3f'|format(row.quantity) }}</td>
+            <td>{{ row.unit_name }}</td>
+            <td class="text-end">{{ row.plans }}</td>
+            <td class="text-end">{{ row.lines }}</td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% if totals %}
+    <div class="card mb-3">
+      <div class="card-body">
+        <h2 class="h6">Підсумки за одиницями виміру</h2>
+        {% for total in totals %}
+          <div><strong>{{ '%.3f'|format(total.quantity) }}</strong> {{ total.unit_name }}</div>
+        {% endfor %}
+        <p class="small text-muted mb-0 mt-2">
+          Літри, кілограми й посівні одиниці не додаються до одного числа.
+          Одна й та сама ТМЦ повторно в межах операцій підсумовується коректно.
+        </p>
+      </div>
+    </div>
+  {% endif %}
+  <p class="small text-muted">
+    Довідковий звіт V2: він не формує заявки та не змінює
+    наявний закупівельний модуль AgroERP.
+  </p>
+{% endblock %}

@@ -1,0 +1,209 @@
+"""V2-only grouped plan reporting. Keep legacy summaries and purchases untouched.
+
+Aggregations are one row per typed material + canonical unit, across exactly
+one requested harvest season and optional seasonal company/crop filters. The
+query never joins FieldPlanting directly to PlanMaterial, so multiple crop
+allocations cannot multiply material quantities.
+"""
+from decimal import Decimal
+
+from sqlalchemy import and_, case, func
+from sqlalchemy.orm import joinedload, selectinload
+
+from extensions import db
+from modules.plans.models import Plan
+from modules.plans.operation_models import PlanOperation, PlanMaterial
+from modules.reference.fields.season_models import FieldSeason, FieldPlanting
+from modules.reference.products.models import Product
+from modules.reference.seeds.models import Seed
+from modules.reference.units.models import Unit
+
+DRAFT = "чернетка_v2"
+READY = "готовий_v2"
+V2_STATUSES = frozenset({DRAFT, READY})
+STAGE_OPTIONS = frozenset({"draft", "ready", "approved", "all"})
+
+
+def plan_stage(plan):
+    if plan.status != READY and plan.status != DRAFT:
+        return None
+    return "approved" if plan.is_approved else (
+        "ready" if plan.status == READY else "draft"
+    )
+
+
+def stage_label(stage):
+    return {
+        "draft": "Чернетка", "ready": "Готовий",
+        "approved": "Затверджений", "all": "Усі стани"
+    }.get(stage, "—")
+
+
+def stage_filter(query, stage):
+    """One stage per plan; 'all' includes each plan exactly once."""
+    if stage not in STAGE_OPTIONS:
+        raise ValueError("Невідомий статус плану.")
+    query = query.filter(Plan.status.in_((DRAFT, READY)))
+    if stage == "approved":
+        return query.filter(Plan.status == READY, Plan.is_approved.is_(True))
+    if stage == "ready":
+        return query.filter(Plan.status == READY, Plan.is_approved.is_(False))
+    if stage == "draft":
+        return query.filter(Plan.status == DRAFT, Plan.is_approved.is_(False))
+    return query
+
+
+def season_plan_query(season, stage="all"):
+    return stage_filter(Plan.query.filter(Plan.season_id == season.id), stage)
+
+
+def plan_with_operations(season, plan_id):
+    return (
+        Plan.query.options(
+            joinedload(Plan.field),
+            selectinload(Plan.operations)
+            .joinedload(PlanOperation.treatment_type),
+            selectinload(Plan.operations)
+            .selectinload(PlanOperation.materials),
+        )
+        .filter(Plan.id == plan_id, Plan.season_id == season.id,
+                Plan.status.in_((DRAFT, READY)))
+        .first_or_404()
+    )
+
+
+def field_info(plan):
+    record = (
+        FieldSeason.query.options(
+            joinedload(FieldSeason.field),
+            joinedload(FieldSeason.company),
+            selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture)
+        )
+        .filter_by(field_id=plan.field_id, season_id=plan.season_id)
+        .first()
+    )
+    if record is None:
+        return None
+    names = sorted({p.culture.name for p in record.plantings})
+    return {
+        "area": record.area,
+        "company": record.company.name if record.company else "—",
+        "culture": ", ".join(names) or "—",
+        "field": record.field.name if record.field else "—",
+    }
+
+
+def plan_rows(season, stage="all"):
+    """Read V2 plan list with season-specific labels, not legacy Field columns."""
+    plans = season_plan_query(season, stage).order_by(Plan.created_at.desc(),
+                                                      Plan.id.desc()).all()
+    if not plans:
+        return []
+    field_ids = [p.field_id for p in plans]
+    records = (
+        FieldSeason.query.options(
+            joinedload(FieldSeason.company),
+            joinedload(FieldSeason.field),
+            selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture),
+        )
+        .filter(FieldSeason.season_id == season.id,
+                FieldSeason.field_id.in_(field_ids))
+        .all()
+    )
+    by_field = {}
+    for record in records:
+        by_field[record.field_id] = {
+            "field": record.field.name if record.field else "—",
+            "company": record.company.name if record.company else "—",
+            "culture": ", ".join(sorted({p.culture.name for p in record.plantings})) or "—",
+            "area": record.area,
+        }
+    return [{"plan": plan, "stage": plan_stage(plan),
+             "label": by_field.get(plan.field_id, {
+                "field": "—", "company": "—", "culture": "—", "area": None,
+             })}
+            for plan in plans]
+
+
+def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
+    """Aggregate one material once per operation, without area/crop join fanout.
+
+    Group by typed source FK (seed/product) and unit FK. Never sum quantities
+    across unlike units; every returned row has precisely one unit.
+    """
+    if stage not in STAGE_OPTIONS:
+        raise ValueError("Невідомий статус плану.")
+    query = (
+        db.session.query(
+            PlanMaterial.seed_id.label("seed_id"),
+            PlanMaterial.product_id.label("product_id"),
+            PlanMaterial.unit_id.label("unit_id"),
+            func.max(Seed.name).label("seed_name"),
+            func.max(Product.name).label("product_name"),
+            func.min(PlanMaterial.material_name_snapshot).label("snapshot_name"),
+            func.max(Unit.name).label("unit_name"),
+            func.sum(PlanMaterial.quantity).label("quantity"),
+            func.count(PlanMaterial.id).label("lines"),
+            func.count(func.distinct(Plan.id)).label("plans"),
+        )
+        .select_from(PlanMaterial)
+        .join(PlanOperation, PlanMaterial.operation_id == PlanOperation.id)
+        .join(Plan, PlanOperation.plan_id == Plan.id)
+        .join(FieldSeason, and_(FieldSeason.field_id == Plan.field_id,
+                                FieldSeason.season_id == Plan.season_id))
+        .outerjoin(Seed, PlanMaterial.seed_id == Seed.id)
+        .outerjoin(Product, PlanMaterial.product_id == Product.id)
+        .join(Unit, PlanMaterial.unit_id == Unit.id)
+        .filter(Plan.season_id == season.id)
+    )
+    if stage == "approved":
+        query = query.filter(Plan.status == READY, Plan.is_approved.is_(True))
+    elif stage == "ready":
+        query = query.filter(Plan.status == READY, Plan.is_approved.is_(False))
+    elif stage == "draft":
+        query = query.filter(Plan.status == DRAFT, Plan.is_approved.is_(False))
+    else:
+        query = query.filter(Plan.status.in_((DRAFT, READY)))
+    if company_id is not None:
+        query = query.filter(FieldSeason.company_id == company_id)
+    if culture_id is not None:
+        query = query.filter(
+            FieldSeason.plantings.any(FieldPlanting.culture_id == culture_id)
+        )
+    query = (
+        query.group_by(
+            PlanMaterial.seed_id, PlanMaterial.product_id,
+            PlanMaterial.unit_id
+        )
+        .order_by(PlanMaterial.seed_id, PlanMaterial.product_id,
+                  PlanMaterial.unit_id)
+    )
+    results = []
+    for item in query.all():
+        source = "seed" if item.seed_id is not None else "product"
+        source_id = item.seed_id if source == "seed" else item.product_id
+        results.append({
+            "material_key": f"{source}:{source_id}",
+            "type": "Насіння" if source == "seed" else "Продукти",
+            "name": (item.seed_name if source == "seed" else item.product_name)
+                    or item.snapshot_name,
+            "unit_id": item.unit_id,
+            "unit_name": item.unit_name,
+            "quantity": Decimal(str(item.quantity)),
+            "lines": item.lines,
+            "plans": item.plans,
+        })
+    return sorted(results, key=lambda row: (row["type"], row["name"].casefold(),
+                                            row["unit_name"], row["material_key"]))
+
+
+def total_by_unit(rows):
+    """Meaningful totals only within the same canonical measurement unit."""
+    totals = {}
+    for row in rows:
+        key = (row["unit_id"], row["unit_name"])
+        totals[key] = totals.get(key, Decimal("0")) + row["quantity"]
+    return [
+        {"unit_id": key[0], "unit_name": key[1], "quantity": quantity}
+        for key, quantity in sorted(totals.items(), key=lambda entry: entry[0][1])
+    ]

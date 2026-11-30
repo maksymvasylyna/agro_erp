@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}План V2 №{{ plan.id }} — {{ label.field }}{% endblock %}
+{% block header %}🌱 План поля {{ label.field }}{% endblock %}
+{% block content %}
+  <nav class="d-flex gap-2 flex-wrap mb-3">
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← Усі поля</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.ready_list') }}">Готові плани</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.approved_list') }}">Затверджені</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a>
+  </nav>
+  <div class="alert alert-warning small">
+    Тестова копія V2. Плани та підсумки не передаються в робочу базу AgroERP.
+  </div>
+  <div class="row g-2 mb-3">
+    <div class="col-md-3"><span class="text-muted">Сезон:</span> <strong>{{ active_year }}</strong></div>
+    <div class="col-md-3"><span class="text-muted">Підприємство:</span> <strong>{{ label.company }}</strong></div>
+    <div class="col-md-3"><span class="text-muted">Культура:</span> <strong>{{ label.culture }}</strong></div>
+    <div class="col-md-3"><span class="text-muted">Площа:</span> <strong>{{ label.area }} га</strong></div>
+  </div>
+  <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
+    <span class="badge {{ 'bg-success' if stage == 'approved' else ('bg-primary' if stage == 'ready' else 'bg-secondary') }}">
+      {{ 'Затверджено' if stage == 'approved' else ('Готовий' if stage == 'ready' else 'Чернетка') }}
+    </span>
+    <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.export_plan_pdf', plan_id=plan.id) }}">⬇ PDF плану</a>
+    {% if stage == 'draft' and not season.is_closed %}
+      <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.field_builder', field_id=plan.field_id) }}">Редагувати</a>
+      <form action="{{ url_for('v2_builder.submit_for_approval', plan_id=plan.id) }}" method="post" class="d-inline">
+        {{ action_form.hidden_tag() }}
+        <input type="hidden" name="season_id" value="{{ season.id }}">
+        <button type="submit" class="btn btn-primary" {% if not plan.operations %}disabled{% endif %}>
+          Передати до готових
+        </button>
+      </form>
+    {% elif stage == 'ready' and not season.is_closed %}
+      <form action="{{ url_for('v2_builder.return_to_draft', plan_id=plan.id) }}" method="post" class="d-inline">
+        {{ action_form.hidden_tag() }}
+        <input type="hidden" name="season_id" value="{{ season.id }}">
+        <button type="submit" class="btn btn-outline-secondary">Повернути до чернеток</button>
+      </form>
+      {% if erp_is_admin %}
+        <form action="{{ url_for('v2_builder.approve', plan_id=plan.id) }}" method="post" class="d-inline">
+          {{ action_form.hidden_tag() }}
+          <input type="hidden" name="season_id" value="{{ season.id }}">
+          <button type="submit" class="btn btn-success">Затвердити план</button>
+        </form>
+      {% else %}
+        <span class="small text-muted">Затвердження доступне після входу адміністратора.</span>
+      {% endif %}
+    {% elif stage == 'approved' and not season.is_closed and erp_is_admin %}
+      <form action="{{ url_for('v2_builder.unlock', plan_id=plan.id) }}" method="post" class="d-inline">
+        {{ action_form.hidden_tag() }}
+        <input type="hidden" name="season_id" value="{{ season.id }}">
+        <button type="submit" class="btn btn-outline-warning">Розблокувати план</button>
+      </form>
+    {% endif %}
+  </div>
+
+  {% for operation in plan.operations %}
+    <section class="card mb-3">
+      <div class="card-header fw-semibold">
+        Операція №{{ operation.position }} — {{ operation.treatment_type.name }}
+      </div>
+      <div class="card-body">
+        {% if operation.materials %}
+          <div class="table-responsive">
+            <table class="table table-bordered table-sm align-middle mb-0">
+              <thead class="table-light">
+                <tr>
+                  <th>Матеріал</th><th>Довідник</th>
+                  <th class="text-end">Норма / га</th><th>Од. виміру</th>
+                  <th class="text-end">Потреба</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for material in operation.materials %}
+                  <tr>
+                    <td>{{ material.material_name_snapshot }}</td>
+                    <td>{{ 'Насіння' if material.seed_id is not none else 'Продукти' }}</td>
+                    <td class="text-end">{{ material.rate }}</td>
+                    <td>{{ material.unit_name_snapshot }}</td>
+                    <td class="text-end fw-semibold">{{ material.quantity }}</td>
+                  </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted mb-0">Без ТМЦ — механічна або інша технологічна операція.</p>
+        {% endif %}
+      </div>
+    </section>
+  {% else %}
+    <p class="text-muted">У цьому плані операції ще не створені.</p>
+  {% endfor %}
+{% endblock %}

@@ -12,6 +12,7 @@ from flask import (
     request, url_for,
 )
 from flask_wtf import FlaskForm
+from admin_auth import is_admin
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import selectinload, joinedload
 
@@ -26,6 +27,14 @@ from modules.plans.season import (
 )
 from modules.reference.fields.season_models import FieldSeason, FieldPlanting
 from modules.reference.treatment_types.models import TreatmentType
+from modules.reference.companies.models import Company
+from modules.reference.cultures.models import Culture
+from modules.plans.v2_builder.reporting import (
+    DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage,
+    plan_with_operations, season_plan_query, stage_label, summary_rows,
+    total_by_unit,
+)
+from modules.plans.v2_builder.pdf import plan_pdf, summary_pdf
 
 
 v2_bp = Blueprint(
@@ -175,4 +184,183 @@ def field_builder(field_id):
         ),
         error_message=error_message,
         **context(),
+    )
+
+
+def _existing_v2_for_action(plan_id):
+    """Lock and validate current-season V2 plan, excluding all legacy rows."""
+    from modules.plans.season import plan_or_404
+    plan = plan_or_404(plan_id)
+    if plan.status not in (DRAFT, READY):
+        abort(409, description="Це не план нового формату.")
+    # No plan can be approved when a legacy treatment row is present.
+    if plan.treatments:
+        abort(409, description="План містить рядки старого формату.")
+    return Plan.query.filter_by(
+        id=plan.id, season_id=current().id
+    ).with_for_update().one()
+
+
+def _verify_transition(*, admin=False):
+    """POST, matching active open season, CSRF and admin when required."""
+    from modules.plans.security import verify_plan_action
+    return verify_plan_action(admin=admin)
+
+
+@v2_bp.get("/ready")
+def ready_list():
+    season = current()
+    return render_template(
+        "v2_builder/status_list.html",
+        title="Готові технологічні плани V2",
+        rows=plan_rows(season, "ready"),
+        stage="ready", **context(),
+    )
+
+
+@v2_bp.get("/approved")
+def approved_list():
+    season = current()
+    return render_template(
+        "v2_builder/status_list.html",
+        title="Затверджені технологічні плани V2",
+        rows=plan_rows(season, "approved"),
+        stage="approved", **context(),
+    )
+
+
+@v2_bp.get("/plan/<int:plan_id>")
+def plan_view(plan_id):
+    season = current()
+    plan = plan_with_operations(season, plan_id)
+    label = field_info(plan)
+    if label is None:
+        abort(409, description="Структура поля на вибраний сезон відсутня.")
+    return render_template(
+        "v2_builder/view.html",
+        plan=plan, label=label, stage=plan_stage(plan),
+        action_form=SaveV2PlanForm(), **context(),
+    )
+
+
+@v2_bp.post("/plan/<int:plan_id>/submit")
+def submit_for_approval(plan_id):
+    _verify_transition()
+    plan = _existing_v2_for_action(plan_id)
+    if plan.status != DRAFT or plan.is_approved or not plan.operations:
+        abort(409, description="Лише заповнену чернетку можна передати до готових.")
+    plan.status = READY
+    db.session.commit()
+    flash("План передано до готових.", "success")
+    return redirect(url_for("v2_builder.plan_view", plan_id=plan.id))
+
+
+@v2_bp.post("/plan/<int:plan_id>/return-to-draft")
+def return_to_draft(plan_id):
+    _verify_transition()
+    plan = _existing_v2_for_action(plan_id)
+    if plan.status != READY or plan.is_approved:
+        abort(409, description="До чернеток можна повернути лише незатверджений план.")
+    plan.status = DRAFT
+    db.session.commit()
+    flash("План повернено до чернеток для редагування.", "info")
+    return redirect(url_for("v2_builder.field_builder", field_id=plan.field_id))
+
+
+@v2_bp.post("/plan/<int:plan_id>/approve")
+def approve(plan_id):
+    _verify_transition(admin=True)
+    plan = _existing_v2_for_action(plan_id)
+    if plan.status != READY or plan.is_approved or not plan.operations:
+        abort(409, description="Затверджувати можна лише готовий план.")
+    plan.is_approved = True
+    db.session.commit()
+    flash("Технологічний план затверджено.", "success")
+    return redirect(url_for("v2_builder.plan_view", plan_id=plan.id))
+
+
+@v2_bp.post("/plan/<int:plan_id>/unlock")
+def unlock(plan_id):
+    _verify_transition(admin=True)
+    plan = _existing_v2_for_action(plan_id)
+    if plan.status != READY or not plan.is_approved:
+        abort(409, description="План не затверджений.")
+    plan.is_approved = False
+    db.session.commit()
+    flash("План розблоковано та повернено до готових.", "warning")
+    return redirect(url_for("v2_builder.plan_view", plan_id=plan.id))
+
+
+@v2_bp.get("/plan/<int:plan_id>/pdf")
+def export_plan_pdf(plan_id):
+    season = current()
+    plan = plan_with_operations(season, plan_id)
+    label = field_info(plan)
+    if label is None:
+        abort(409, description="Структура поля на вибраний сезон відсутня.")
+    return plan_pdf(plan, label)
+
+
+def _summary_filters():
+    stage = (request.args.get("stage") or "approved").strip()
+    if stage not in STAGE_OPTIONS:
+        abort(400, description="Невідомий стан плану.")
+    company = request.args.get("company_id", type=int)
+    culture = request.args.get("culture_id", type=int)
+    for raw, value in (("company_id", company), ("culture_id", culture)):
+        if request.args.get(raw) and (value is None or value < 1):
+            abort(400, description=f"Некоректний параметр {raw}.")
+    return stage, company, culture
+
+
+def _v2_summary_content():
+    season = current()
+    stage, company_id, culture_id = _summary_filters()
+    rows = summary_rows(
+        season, stage=stage, company_id=company_id, culture_id=culture_id
+    )
+    # Dropdowns derive only from the active season, not from old years.
+    companies = (
+        Company.query.filter(
+            Company.id.in_(db.session.query(FieldSeason.company_id).filter(
+                FieldSeason.season_id == season.id
+            ))
+        ).order_by(Company.name).all()
+    )
+    cultures = (
+        Culture.query.filter(
+            Culture.id.in_(
+                db.session.query(FieldPlanting.culture_id)
+                .join(FieldSeason, FieldPlanting.field_season_id == FieldSeason.id)
+                .filter(FieldSeason.season_id == season.id)
+            )
+        ).order_by(Culture.name).all()
+    )
+    return {
+        "season": season, "stage": stage,
+        "rows": rows, "totals": total_by_unit(rows),
+        "company_id": company_id, "culture_id": culture_id,
+        "companies": companies, "cultures": cultures,
+    }
+
+
+@v2_bp.get("/summary")
+def summary():
+    data = _v2_summary_content()
+    return render_template(
+        "v2_builder/summary.html", **data,
+        **{key: value for key, value in context().items() if key not in data}
+    )
+
+
+@v2_bp.get("/summary/pdf")
+def export_summary_pdf():
+    data = _v2_summary_content()
+    company = next((x.name for x in data["companies"]
+                    if x.id == data["company_id"]), None)
+    culture = next((x.name for x in data["cultures"]
+                    if x.id == data["culture_id"]), None)
+    return summary_pdf(
+        season=data["season"], stage=data["stage"],
+        rows=data["rows"], company=company, culture=culture,
     )
