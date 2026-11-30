@@ -148,6 +148,8 @@ class MaterialPickerTests(unittest.TestCase):
 
     def test_cascading_facets_and_missing_unit(self):
         crop_facets = self.facets(source="seed")
+        self.assertNotIn("categories", crop_facets)
+        self.assertNotIn("groups", crop_facets)
         crop_names = {x["label"] for x in crop_facets["crops"]["options"]}
         self.assertEqual(crop_names, {"Соняшник", "Кукурудза"})
         self.assertEqual(
