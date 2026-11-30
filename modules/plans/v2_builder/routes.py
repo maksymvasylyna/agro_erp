@@ -65,9 +65,11 @@ def _season_record(field_id, season):
 def _plan_to_payload(plan):
     return [
         {
+            "id": operation.id,
             "treatment_type_id": operation.treatment_type_id,
             "materials": [
                 {
+                    "id": material.id,
                     "material_key": material.material_key,
                     "name": material.material_name_snapshot,
                     "unit_name": material.unit_name_snapshot,
