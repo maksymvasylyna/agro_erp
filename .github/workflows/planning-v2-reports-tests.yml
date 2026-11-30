@@ -1,0 +1,61 @@
+name: AgroERP phase 5 V2 report and approval tests
+
+on:
+  pull_request:
+    paths:
+      - "modules/plans/v2_builder/**"
+      - "tests/test_plan_v2_reports.py"
+      - "wsgi_v2_preview.py"
+      - ".github/workflows/planning-v2-reports-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/plans/v2_builder/**"
+      - "tests/test_plan_v2_reports.py"
+      - ".github/workflows/planning-v2-reports-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lifecycle-pdf-needs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Test V2 transitions, PDF, aggregation, source/units, legacy separation
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "v2-stage5-test-secret-32-characters-long"
+        run: python -m unittest discover -s tests -p "test_plan_v2_reports.py" -v
+      - name: Check existing V2 editor regressions
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "v2-stage5-editor-test-secret-32-chars"
+        run: python -m unittest discover -s tests -p "test_plan_v2_builder.py" -v
+      - name: Verify stage isolation from production startup
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "v2-stage5-prod-isolation-secret-32-chars"
+        run: |
+          python - <<'PY'
+          from app import create_app
+          from extensions import db
+          from sqlalchemy import inspect
+          app = create_app()
+          with app.app_context():
+              tables = set(inspect(db.engine).get_table_names())
+              assert "plan_operations" not in tables
+              assert "plan_operation_materials" not in tables
+              client = app.test_client()
+              for path in ("/v2/plans/", "/v2/plans/ready",
+                           "/v2/plans/approved", "/v2/plans/summary"):
+                  assert client.get(path).status_code == 404
+              print("PASS: no new production schema, endpoints or writes.")
+          PY
