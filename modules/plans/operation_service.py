@@ -275,6 +275,7 @@ def replace_plan_operations(*, plan_id, operations):
                 operation.materials.append(line)
             else:
                 old = old_materials[op_id][material_id]
+                old_source_key = old.material_key
                 old.position = material_position
                 old.seed_id = line.seed_id
                 old.product_id = line.product_id
@@ -282,7 +283,7 @@ def replace_plan_operations(*, plan_id, operations):
                 old.rate = line.rate
                 old.quantity = line.quantity
                 # Retain original audit labels for unchanged source ID.
-                if old.material_key != line.material_key:
+                if old_source_key != line.material_key:
                     old.material_name_snapshot = line.material_name_snapshot
                     old.unit_name_snapshot = line.unit_name_snapshot
         result.append(operation)
