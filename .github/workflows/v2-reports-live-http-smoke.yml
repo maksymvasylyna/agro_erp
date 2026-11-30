@@ -1,0 +1,71 @@
+name: Live V2 report and approval UI smoke (GET only)
+
+on:
+  push:
+    branches: [test/v2-reports-live-smoke-2026-11-30]
+    paths: [".github/workflows/v2-reports-live-http-smoke.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Verify real V2 demo pages, PDF, and production isolation
+        shell: bash
+        run: |
+          python - <<'PY'
+          import urllib.request, urllib.error, time
+          demo = "https://agro-erp-plan-v2-demo-2026.onrender.com"
+          main = "https://agro-erp.onrender.com"
+
+          def get(base, path, expect=200):
+              try:
+                  with urllib.request.urlopen(
+                      urllib.request.Request(base+path, headers={
+                          "Accept": "text/html,application/pdf"
+                      }), timeout=45
+                  ) as response:
+                      status = response.status
+                      body = response.read()
+                      headers = dict(response.headers)
+              except urllib.error.HTTPError as error:
+                  status, body, headers = error.code, error.read(), dict(error.headers)
+              assert status == expect, (base, path, status, body[:220])
+              return body, headers
+
+          for attempt in range(26):
+              try:
+                  root, _ = get(demo, "/v2/plans/")
+                  assert b"DEMO V2 001" in root
+                  ready, _ = get(demo, "/v2/plans/ready")
+                  approved, _ = get(demo, "/v2/plans/approved")
+                  summary, _ = get(demo, "/v2/plans/summary")
+                  assert "Готові технологічні плани V2".encode() in ready
+                  assert "Затверджені технологічні плани V2".encode() in approved
+                  assert "Зведена потреба".encode() in summary
+                  assert "Затверджені".encode() in summary
+                  for path in ("/v2/plans/summary?stage=draft",
+                               "/v2/plans/summary?stage=ready",
+                               "/v2/plans/summary?stage=all"):
+                      get(demo, path)
+                  pdf, headers = get(demo, "/v2/plans/summary/pdf")
+                  assert pdf.startswith(b"%PDF-"), pdf[:70]
+                  assert len(pdf) > 2000
+                  assert "application/pdf" in headers.get("Content-Type","")
+                  get(demo, "/v2/plans/summary?stage=invalid", expect=400)
+                  break
+              except Exception:
+                  if attempt == 25:
+                      raise
+                  time.sleep(6)
+
+          # The original production app intentionally has no V2 blueprint.
+          get(main, "/v2/plans/", expect=404)
+          get(main, "/v2/plans/summary", expect=404)
+          get(main, "/")
+          print("PASS: live V2 ready/approved/needs/PDF, and old production isolation.")
+          PY
