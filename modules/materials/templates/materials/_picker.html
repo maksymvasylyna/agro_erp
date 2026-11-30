@@ -1,0 +1,152 @@
+{# Reusable Bootstrap picker: include this file wherever a material selector is needed.
+   It emits agroerp:material-selected; the server MUST validate the typed key
+   and canonical unit before persisting a future plan line (phase 4). #}
+{% macro material_picker(picker_id='agroerp-material-picker') %}
+<button type="button" class="btn btn-outline-primary"
+        data-bs-toggle="modal" data-bs-target="#{{ picker_id }}">
+  🔎 Вибрати ТМЦ
+</button>
+<div class="modal fade" id="{{ picker_id }}" tabindex="-1"
+     aria-labelledby="{{ picker_id }}-title" aria-hidden="true"
+     data-material-picker
+     data-search-url="{{ url_for('materials.search') }}"
+     data-facets-url="{{ url_for('materials.facets') }}">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 class="modal-title fs-5" id="{{ picker_id }}-title">Вибір ТМЦ</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"
+                aria-label="Закрити"></button>
+      </div>
+      <div class="modal-body">
+        <div class="btn-group mb-3" role="group" aria-label="Спосіб пошуку">
+          <button type="button" class="btn btn-primary" data-picker-mode="quick"
+                  aria-pressed="true">Швидкий пошук</button>
+          <button type="button" class="btn btn-outline-primary" data-picker-mode="filters"
+                  aria-pressed="false">Каталог із фільтрами</button>
+        </div>
+
+        <label class="form-label" for="{{ picker_id }}-query">Назва, шифр або склад</label>
+        <input type="search" class="form-control mb-3" id="{{ picker_id }}-query"
+               data-picker-query maxlength="120"
+               autocomplete="off" placeholder="Наприклад, 4014 або назва препарату">
+
+        <div data-picker-advanced hidden>
+          <div class="row g-2 mb-3 align-items-end">
+            <div class="col-md-5">
+              <label class="form-label" for="{{ picker_id }}-source">Каталог</label>
+              <select class="form-select" id="{{ picker_id }}-source" data-picker-source>
+                <option value="all">Усі ТМЦ</option>
+                <option value="seed">Насіння</option>
+                <option value="fertilizer">Добрива (за категорією продуктів)</option>
+                <option value="product">Продукти / ЗЗР</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="{{ picker_id }}-manufacturer">Виробник</label>
+              <select class="form-select" id="{{ picker_id }}-manufacturer"
+                      data-picker-filter="manufacturer_id" data-picker-facet="manufacturers">
+                <option value="">Усі виробники</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="{{ picker_id }}-unit">Одиниця виміру</label>
+              <select class="form-select" id="{{ picker_id }}-unit"
+                      data-picker-filter="unit_id" data-picker-facet="units">
+                <option value="">Усі одиниці</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-2 mb-3" data-picker-product-filters hidden>
+            <div class="col-md-4">
+              <label class="form-label" for="{{ picker_id }}-category">Категорія</label>
+              <select class="form-select" id="{{ picker_id }}-category"
+                      data-picker-filter="category_id" data-picker-facet="categories">
+                <option value="">Усі категорії</option>
+              </select>
+            </div>
+            <div class="col-md-4">
+              <label class="form-label" for="{{ picker_id }}-group">Група</label>
+              <select class="form-select" id="{{ picker_id }}-group"
+                      data-picker-filter="group_id" data-picker-facet="groups">
+                <option value="">Усі групи</option>
+              </select>
+            </div>
+          </div>
+          <div class="row g-2 mb-3" data-picker-seed-filters hidden>
+            <div class="col-md-3">
+              <label class="form-label" for="{{ picker_id }}-crop">Культура</label>
+              <select class="form-select" id="{{ picker_id }}-crop"
+                      data-picker-filter="crop" data-picker-facet="crops">
+                <option value="">Усі культури</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="{{ picker_id }}-kind">Тип</label>
+              <select class="form-select" id="{{ picker_id }}-kind"
+                      data-picker-filter="kind" data-picker-facet="kinds">
+                <option value="">Усі типи</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="{{ picker_id }}-maturity">Стиглість</label>
+              <select class="form-select" id="{{ picker_id }}-maturity"
+                      data-picker-filter="maturity" data-picker-facet="maturities">
+                <option value="">Усі групи стиглості</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label" for="{{ picker_id }}-fao">ФАО</label>
+              <select class="form-select" id="{{ picker_id }}-fao"
+                      data-picker-filter="fao" data-picker-facet="fao_values">
+                <option value="">Усі ФАО</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <button type="button" class="btn btn-sm btn-outline-secondary"
+                    data-picker-reset>Скинути фільтри</button>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-sm table-hover table-bordered align-middle mb-2">
+            <thead class="table-light">
+              <tr>
+                <th>Найменування</th>
+                <th>Довідник</th>
+                <th>Категорія / культура</th>
+                <th>Виробник</th>
+                <th>Од. виміру</th>
+                <th>Дія</th>
+              </tr>
+            </thead>
+            <tbody data-picker-results>
+              <tr><td colspan="6" class="text-muted">Відкрийте пошук ТМЦ.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span class="small text-muted" role="status" aria-live="polite"
+                data-picker-status>Доступні позиції з чинних довідників.</span>
+          <div class="btn-group btn-group-sm" role="group" aria-label="Сторінки результатів">
+            <button type="button" class="btn btn-outline-secondary"
+                    data-picker-previous disabled>← Назад</button>
+            <span class="btn btn-light disabled" data-picker-page>1</span>
+            <button type="button" class="btn btn-outline-secondary"
+                    data-picker-next disabled>Далі →</button>
+          </div>
+        </div>
+        <p class="small text-muted mt-3 mb-0">
+          Якщо для ТМЦ не задано одиниці виміру, її потрібно заповнити в довіднику
+          перед використанням у технологічному плані.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary"
+                data-bs-dismiss="modal">Закрити</button>
+      </div>
+    </div>
+  </div>
+</div>
+{% endmacro %}
