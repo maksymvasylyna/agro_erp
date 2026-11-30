@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 {% from "materials/_picker.html" import material_picker %}
 
-{% block title %}Конструктор V2 — {{ field.name }}{% endblock %}
-{% block header %}🌱 Технологічний план — {{ field.name }}{% endblock %}
+{% block title %}Конструктор V2 — {{ 'Шаблон' if bulk_rows else field.name }}{% endblock %}
+{% block header %}🌱 Технологічний план — {{ 'Шаблон для кількох полів' if bulk_rows else field.name }}{% endblock %}
 
 {% block content %}
   <nav class="d-flex justify-content-between align-items-center gap-2 mb-3">
-    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.select_fields', mode='bulk' if bulk_rows else 'single') }}">
       ← До списку полів
     </a>
     <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">
@@ -29,25 +29,31 @@
     </div>
     <div class="col-sm-3">
       <div class="text-muted small">Підприємство</div>
-      <strong>{{ record.company.name }}</strong>
+      <strong>{{ 'Кілька підприємств' if bulk_rows and bulk_rows|map(attribute='company_id')|unique|list|length > 1 else record.company.name }}</strong>
     </div>
     <div class="col-sm-3">
       <div class="text-muted small">Культура</div>
       <strong>{{ record.plantings[0].culture.name }}</strong>
     </div>
     <div class="col-sm-3">
-      <div class="text-muted small">Площа поля</div>
-      <strong>{{ record.area|v2_number }} га</strong>
+      <div class="text-muted small">{{ 'Загальна площа' if bulk_rows else 'Площа поля' }}</div>
+      <strong>{{ (total_area if bulk_rows else record.area)|v2_number }} га</strong>
     </div>
   </div>
 
+  {% if bulk_rows %}
+  <details class="mb-3"><summary>Обрано {{ bulk_rows|length }} полів</summary>
+    <ul>{% for row in bulk_rows %}<li>{{ row.company.name }} — {{ row.field.name }} ({{ row.area|v2_number }} га)</li>{% endfor %}</ul>
+  </details>
+  {% endif %}
   {% if error_message %}
     <div class="alert alert-danger" role="alert">{{ error_message }}</div>
   {% endif %}
 
-  <form method="POST" id="v2-plan-form" data-field-area="{{ record.area }}">
+  <form method="POST" id="v2-plan-form" data-field-area="{{ total_area if bulk_rows else record.area }}" {% if bulk_rows %}action="{{ url_for('v2_builder.bulk_save') }}"{% endif %}>
     {{ form.hidden_tag() }}
     <input type="hidden" name="season_id" value="{{ season.id }}">
+    {% if bulk_rows %}{% for row in bulk_rows %}<input type="hidden" name="field_ids" value="{{ row.field_id }}">{% endfor %}{% endif %}
     <input type="hidden" name="payload" id="v2-plan-payload">
 
     <div id="v2-operations" class="d-grid gap-3"></div>
@@ -60,7 +66,7 @@
     <div id="v2-form-error" class="alert alert-danger" hidden role="alert"></div>
     <div class="d-flex justify-content-end mb-4">
       <button class="btn btn-success btn-lg" type="submit" id="v2-save-plan">
-        💾 Зберегти {{ "зміни" if plan else "план" }}
+        💾 Зберегти {{ "плани" if bulk_rows else ("зміни" if plan else "план") }}
       </button>
     </div>
   </form>
@@ -103,7 +109,7 @@
                 <th>Виробник</th><th>Категорія</th>
                 <th style="min-width:120px">Норма на га</th>
                 <th>Одиниця</th>
-                <th>Потреба на поле</th>
+                <th>{{ 'Загальна потреба' if bulk_rows else 'Потреба на поле' }}</th>
                 <th></th>
               </tr>
             </thead>

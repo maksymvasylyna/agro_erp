@@ -13,7 +13,9 @@ from flask import (
 )
 from flask_wtf import FlaskForm
 from admin_auth import is_admin
+from sqlalchemy import func
 from sqlalchemy.exc import IntegrityError
+from modules.reference.fields.field_models import Field
 from sqlalchemy.orm import selectinload, joinedload
 
 from extensions import db
@@ -124,27 +126,105 @@ def _parse_payload():
     return payload
 
 
+def _eligible_rows(season):
+    used = db.session.query(Plan.field_id).filter(Plan.season_id == season.id)
+    single = (db.session.query(FieldPlanting.field_season_id)
+              .group_by(FieldPlanting.field_season_id)
+              .having(func.count(FieldPlanting.id) == 1))
+    return (FieldSeason.query.join(Field, FieldSeason.field_id == Field.id)
+            .options(joinedload(FieldSeason.field), joinedload(FieldSeason.company),
+                     joinedload(FieldSeason.cluster),
+                     selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture))
+            .filter(FieldSeason.season_id == season.id, FieldSeason.id.in_(single),
+                    ~FieldSeason.field_id.in_(used)))
+
+
+def _selection_rows(season):
+    return _eligible_rows(season).order_by(FieldSeason.cluster_id, FieldSeason.company_id, Field.name).all()
+
+
 @v2_bp.get("/")
 def index():
+    return render_template("v2_builder/index.html", **context())
+
+
+@v2_bp.get("/select/<mode>")
+def select_fields(mode):
+    if mode not in ("single", "bulk"):
+        abort(404)
     season = current()
-    rows = (
-        FieldSeason.query.options(
-            joinedload(FieldSeason.field),
-            joinedload(FieldSeason.company),
-            selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture),
-        ).filter_by(season_id=season.id)
-        .order_by(FieldSeason.company_id, FieldSeason.field_id).all()
-    )
-    plans = {
-        plan.field_id: plan
-        for plan in Plan.query.filter_by(season_id=season.id).all()
-    }
-    return render_template(
-        "v2_builder/index.html",
-        rows=[row for row in rows if len(row.plantings) == 1
-              and row.field_id not in plans],
-        plans=plans, **context(),
-    )
+    return render_template("v2_builder/select_fields.html", rows=_selection_rows(season),
+                           mode=mode, form=SaveV2PlanForm(), **context())
+
+
+def _bulk_ids(raw):
+    try:
+        ids = [int(x) for x in raw]
+    except (TypeError, ValueError):
+        abort(400, description="Некоректний перелік полів.")
+    if not 1 <= len(ids) <= 1000 or len(ids) != len(set(ids)) or any(x < 1 for x in ids):
+        abort(400, description="Оберіть від 1 до 1000 різних полів.")
+    return ids
+
+
+def _bulk_records(season, ids):
+    rows = _eligible_rows(season).filter(FieldSeason.field_id.in_(ids)).order_by(FieldSeason.field_id).all()
+    if {row.field_id for row in rows} != set(ids):
+        abort(409, description="Деякі поля вже мають план або недоступні в цьому сезоні.")
+    if len({row.plantings[0].culture_id for row in rows}) != 1:
+        abort(400, description="Для одного шаблону оберіть поля однієї культури.")
+    return rows
+
+
+@v2_bp.post("/bulk/select")
+def bulk_select():
+    season = writable()
+    validate_posted_season(season)
+    form = SaveV2PlanForm()
+    if not form.validate_on_submit():
+        abort(400)
+    ids = _bulk_ids(request.form.getlist("field_ids"))
+    _bulk_records(season, ids)
+    # POST keeps large selections out of the URL; the editor posts the same IDs.
+    return _bulk_editor(season, ids, form)
+
+
+def _bulk_editor(season, ids, form, submitted=None, error=None):
+    rows = _bulk_records(season, ids)
+    return render_template("v2_builder/editor.html", form=form, record=rows[0],
+                           field=rows[0].field, plan=None, bulk_rows=rows,
+                           total_area=sum((row.area for row in rows), Decimal("0")),
+                           treatment_types=TreatmentType.query.order_by(TreatmentType.name).all(),
+                           initial_payload=submitted or [], error_message=error, **context())
+
+
+@v2_bp.post("/bulk/save")
+def bulk_save():
+    season = writable()
+    validate_posted_season(season)
+    form = SaveV2PlanForm()
+    if not form.validate_on_submit():
+        abort(400)
+    ids = _bulk_ids(request.form.getlist("field_ids"))
+    # Acquire locks in stable order, shared with the single-field editor.
+    (db.session.query(FieldSeason.id).filter(FieldSeason.season_id == season.id,
+        FieldSeason.field_id.in_(ids)).order_by(FieldSeason.id).with_for_update().all())
+    rows = _bulk_records(season, ids)
+    submitted = None
+    try:
+        submitted = _parse_payload()
+        for row in rows:
+            plan = Plan(field_id=row.field_id, season_id=season.id, status=READY, is_approved=False)
+            db.session.add(plan)
+            db.session.flush()
+            replace_plan_operations(plan_id=plan.id, operations=submitted)
+        db.session.commit()
+    except (OperationValidationError, IntegrityError, ValueError) as error:
+        db.session.rollback()
+        message = str(error) if not isinstance(error, IntegrityError) else "Конфлікт даних. Оновіть вибір полів."
+        return _bulk_editor(season, ids, form, submitted, message)
+    flash(f"Створено {len(ids)} готових технологічних планів.", "success")
+    return redirect(url_for("v2_builder.ready_list"))
 
 
 @v2_bp.route("/field/<int:field_id>", methods=["GET", "POST"])

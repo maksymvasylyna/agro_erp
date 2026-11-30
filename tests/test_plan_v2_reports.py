@@ -71,7 +71,7 @@ class V2ReportsTests(unittest.TestCase):
     def test_draft_detail_ready_and_approved_lists_are_separate(self):
         plan = self.created()
         self.assertEqual(plan.status, DRAFT)
-        home = self.client.get("/v2/plans/").get_data(as_text=True)
+        home = self.client.get("/v2/plans/select/single").get_data(as_text=True)
         self.assertNotIn("TEST-V2-101", home)
         self.assertIn("Зведена потреба", home)
         view = self.client.get(f"/v2/plans/plan/{plan.id}")
@@ -168,7 +168,7 @@ class V2ReportsTests(unittest.TestCase):
         self.assertIsNone(db.session.get(Plan, plan_id))
         self.assertEqual(PlanOperation.query.filter(PlanOperation.id.in_(op_ids)).count(), 0)
         self.assertEqual(PlanMaterial.query.filter(PlanMaterial.operation_id.in_(op_ids)).count(), 0)
-        self.assertIn("TEST-V2-101", self.client.get("/v2/plans/").get_data(as_text=True))
+        self.assertIn("TEST-V2-101", self.client.get("/v2/plans/select/single").get_data(as_text=True))
         self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
 
     def test_needs_default_only_approved_and_all_counts_once(self):
