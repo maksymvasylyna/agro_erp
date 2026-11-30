@@ -48,11 +48,22 @@ class SaveV2PlanForm(FlaskForm):
 
 
 @v2_bp.before_request
-def require_isolated_preview():
-    if not current_app.config.get("AGROERP_V2_PREVIEW"):
-        abort(404)
-    if db.engine.dialect.name != "sqlite":
-        abort(503, description="V2 builder is enabled only on isolated SQLite preview.")
+def require_v2_enabled():
+    """No V2 routes without the matching explicitly gated entrypoint.
+
+    The normal production WSGI never imports this blueprint; even if it did,
+    an absent flag still returns 404. SQLite and PostgreSQL are mutually
+    exclusive opt-in modes so a preview cannot write to production.
+    """
+    engine = db.engine.dialect.name
+    if current_app.config.get("AGROERP_V2_PREVIEW") and engine == "sqlite":
+        return None
+    if current_app.config.get("AGROERP_V2_PRODUCTION_ENABLED") and engine == "postgresql":
+        return None
+    if (current_app.config.get("AGROERP_V2_PREVIEW") or
+            current_app.config.get("AGROERP_V2_PRODUCTION_ENABLED")):
+        abort(503, description="V2 database does not match the authorized mode.")
+    abort(404)
 
 
 def _season_record(field_id, season):
@@ -133,6 +144,13 @@ def index():
 def field_builder(field_id):
     season = writable() if request.method == "POST" else current()
     record = _season_record(field_id, season)
+    if request.method == "POST":
+        # Serialize competing submissions for the same seasonal field.
+        # A unique (season_id, field_id) constraint is installed during the
+        # reviewed PG migration as a second layer of protection.
+        db.session.query(FieldSeason.id).filter(
+            FieldSeason.id == record.id
+        ).with_for_update().one()
     plan = Plan.query.filter_by(
         field_id=field_id, season_id=season.id
     ).first()
