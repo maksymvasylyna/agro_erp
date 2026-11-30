@@ -70,3 +70,9 @@ if os.environ.get("AGROERP_NORMALIZE_LIMAGRAIN_NAMES_LATIN_ONCE") == (
     from modules.reference.seeds.latin_name_migration import run_once as fix_lg_latin_names
     with app.app_context():
         app.logger.warning("AgroERP Limagrain Latin names: %s", fix_lg_latin_names())
+
+
+# Production V2 is completely opt-in. After the audited, one-time PostgreSQL
+# migration the existing main WSGI retains legacy routes and adds V2 routes.
+from modules.plans.v2_production import activate_if_enabled
+activate_if_enabled(app)
