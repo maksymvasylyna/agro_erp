@@ -53,7 +53,9 @@
     function refreshSourceVisibility() {
       const source = visibleSource();
       el.seeds.hidden = source !== "seed";
+      el.seeds.classList.toggle("d-none", source !== "seed");
       el.products.hidden = !["product", "fertilizer"].includes(source);
+      el.products.classList.toggle("d-none", !["product", "fertilizer"].includes(source));
     }
 
     function isActiveFilter(filter) {
