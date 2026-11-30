@@ -21,7 +21,8 @@ def run_once():
     if os.environ.get(MIGRATION_FLAG) != MIGRATION_TOKEN:
         return {"status": "not_requested"}
 
-    url = os.environ.get("RENDER_DATABASE_URL") or os.environ.get("DATABASE_URL")
+    # Render connection values may include a trailing newline; never log DSNs.
+    url = (os.environ.get("RENDER_DATABASE_URL") or os.environ.get("DATABASE_URL") or "").strip()
     if not url or not url.startswith(("postgresql://", "postgres://", "postgresql+psycopg://")):
         raise RuntimeError("V2 migration needs the already configured PostgreSQL URL.")
     if url.startswith("postgresql+psycopg://"):
