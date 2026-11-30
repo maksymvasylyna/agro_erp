@@ -194,6 +194,7 @@ class V2BuilderTests(unittest.TestCase):
         self.save(self.valid())
         plan = Plan.query.one()
         original_operation_ids = [x.id for x in plan.operations]
+        original_seed_row_id = plan.operations[0].materials[0].id
         changed = self.payload(
             self.operation(self.ids["harvest"]),
             self.operation(
@@ -205,6 +206,10 @@ class V2BuilderTests(unittest.TestCase):
                 self.material("seed", self.ids["seed"], "1.5"),
             ),
         )
+        # The browser round-trips IDs for unchanged operations/materials.
+        changed[0]["id"] = original_operation_ids[1]
+        changed[2]["id"] = original_operation_ids[0]
+        changed[2]["materials"][0]["id"] = original_seed_row_id
         self.assertEqual(self.save(changed).status_code, 302)
         db.session.expire_all()
         plan = Plan.query.one()
@@ -220,6 +225,7 @@ class V2BuilderTests(unittest.TestCase):
         self.assertEqual(PlanMaterial.query.count(), 2)
         self.assertEqual(plan.operations[1].materials[0].quantity, Decimal("103.125"))
         self.assertEqual(plan.operations[2].materials[0].quantity, Decimal("123.750"))
+        self.assertEqual(plan.operations[2].materials[0].id, original_seed_row_id)
         self.assertEqual(Treatment.query.count(), 0)
 
     def test_failed_edit_is_atomic_and_retains_saved_plan(self):
