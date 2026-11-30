@@ -1,0 +1,49 @@
+name: AgroERP internal materials registry and seed unit tests
+
+on:
+  pull_request:
+    paths:
+      - "modules/materials/**"
+      - "modules/reference/seeds/**"
+      - "tests/test_material_registry.py"
+      - "tests/test_limagrain_seeds.py"
+      - ".github/workflows/material-registry-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/materials/**"
+      - "modules/reference/seeds/**"
+      - "tests/test_material_registry.py"
+      - "tests/test_limagrain_seeds.py"
+      - ".github/workflows/material-registry-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install test dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify live materials and unchanged seed forms with disposable SQLite
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "materials-registry-ci-key"
+        run: |
+          python -m unittest discover -s tests -p "test_material_registry.py" -v
+          python -m unittest discover -s tests -p "test_limagrain_seeds.py" -v
+      - name: Verify old planning still works
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "materials-plan-compat-ci-key"
+          ADMIN_PASSWORD: "materials-plan-admin-test"
+        run: |
+          python -m unittest discover -s tests -p "test_plans_seasonal.py" -v
+          python -m unittest discover -s tests -p "test_plans_hardening.py" -v
