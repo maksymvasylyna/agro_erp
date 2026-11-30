@@ -1,0 +1,147 @@
+{% extends "base.html" %}
+{% from "materials/_picker.html" import material_picker %}
+
+{% block title %}Конструктор V2 — {{ field.name }}{% endblock %}
+{% block header %}🌱 Технологічний план — {{ field.name }}{% endblock %}
+
+{% block content %}
+  <nav class="d-flex justify-content-between align-items-center gap-2 mb-3">
+    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">
+      ← До списку полів
+    </a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">
+      До головного меню
+    </a>
+  </nav>
+
+  <div class="alert alert-warning small" role="note">
+    <strong>Тестова версія конструктора V2.</strong>
+    Тут використовуються демонстраційні поля й ТМЦ в окремій SQLite.
+    Робочі плани AgroERP не змінюються.
+  </div>
+
+  <div class="row g-3 mb-4">
+    <div class="col-sm-3">
+      <div class="text-muted small">Сезон</div>
+      <strong>{{ active_year }}</strong>
+    </div>
+    <div class="col-sm-3">
+      <div class="text-muted small">Підприємство</div>
+      <strong>{{ record.company.name }}</strong>
+    </div>
+    <div class="col-sm-3">
+      <div class="text-muted small">Культура</div>
+      <strong>{{ record.plantings[0].culture.name }}</strong>
+    </div>
+    <div class="col-sm-3">
+      <div class="text-muted small">Площа поля</div>
+      <strong>{{ record.area }} га</strong>
+    </div>
+  </div>
+
+  {% if error_message %}
+    <div class="alert alert-danger" role="alert">{{ error_message }}</div>
+  {% endif %}
+
+  <form method="POST" id="v2-plan-form" data-field-area="{{ record.area }}">
+    {{ form.hidden_tag() }}
+    <input type="hidden" name="season_id" value="{{ season.id }}">
+    <input type="hidden" name="payload" id="v2-plan-payload">
+
+    <div id="v2-operations" class="d-grid gap-3"></div>
+    <div class="d-flex align-items-center flex-wrap gap-2 mt-3 mb-3">
+      <button class="btn btn-outline-primary" type="button" id="v2-add-operation">
+        ➕ Додати технологічну операцію
+      </button>
+      <span class="small text-muted">Одна операція може містити декілька ТМЦ або жодної.</span>
+    </div>
+    <div id="v2-form-error" class="alert alert-danger" hidden role="alert"></div>
+    <div class="d-flex justify-content-end mb-4">
+      <button class="btn btn-success btn-lg" type="submit" id="v2-save-plan">
+        💾 Зберегти {{ "зміни" if plan else "план" }}
+      </button>
+    </div>
+  </form>
+
+  <template id="v2-operation-template">
+    <section class="card shadow-sm v2-operation" data-v2-operation>
+      <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <strong data-operation-number>Операція</strong>
+        <div class="btn-group btn-group-sm" role="group" aria-label="Черговість операцій">
+          <button type="button" class="btn btn-outline-secondary"
+                  data-move-up title="Перемістити вище">↑</button>
+          <button type="button" class="btn btn-outline-secondary"
+                  data-move-down title="Перемістити нижче">↓</button>
+          <button type="button" class="btn btn-outline-danger"
+                  data-remove-operation>Видалити операцію</button>
+        </div>
+      </div>
+      <div class="card-body">
+        <div class="row g-2 align-items-end mb-3">
+          <div class="col-md-7">
+            <label class="form-label fw-semibold">Вид обробітку</label>
+            <select class="form-select" data-operation-type required>
+              <option value="">— Оберіть із довідника —</option>
+              {% for treatment in treatment_types %}
+                <option value="{{ treatment.id }}">{{ treatment.name }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="col-md-5 d-flex justify-content-md-end">
+            <button type="button" class="btn btn-outline-primary"
+                    data-add-material data-bs-toggle="modal"
+                    data-bs-target="#v2-material-picker">🔎 Додати ТМЦ</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-bordered align-middle table-sm mb-2">
+            <thead class="table-light">
+              <tr>
+                <th style="min-width:200px">Найменування ТМЦ</th>
+                <th>Тип</th>
+                <th style="min-width:120px">Норма на га</th>
+                <th>Одиниця</th>
+                <th>Потреба на поле</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody data-operation-materials></tbody>
+          </table>
+        </div>
+        <p class="text-muted small mb-0" data-operation-empty>
+          Матеріали не додано. Це допустимо, наприклад для механічного обробітку.
+        </p>
+      </div>
+    </section>
+  </template>
+
+  <template id="v2-material-template">
+    <tr data-v2-material>
+      <td class="fw-semibold" data-material-name></td>
+      <td data-material-type></td>
+      <td>
+        <input class="form-control form-control-sm" data-material-rate
+               aria-label="Норма витрати ТМЦ на гектар"
+               type="number" min="0.000001" max="1000000"
+               step="0.000001" required placeholder="0,000000">
+      </td>
+      <td data-material-unit></td>
+      <td data-material-quantity>—</td>
+      <td>
+        <button type="button" class="btn btn-sm btn-outline-danger"
+                data-remove-material aria-label="Видалити ТМЦ">✕</button>
+      </td>
+    </tr>
+  </template>
+
+  {{ material_picker("v2-material-picker", show_trigger=False) }}
+  <script id="v2-initial-payload" type="application/json">{{ initial_payload | tojson }}</script>
+  <noscript>
+    <p class="alert alert-warning">Для конструктора V2 потрібен JavaScript.</p>
+  </noscript>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/material_picker.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/plan_v2_builder.js') }}" defer></script>
+{% endblock %}
