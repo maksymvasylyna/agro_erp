@@ -1,0 +1,64 @@
+name: AgroERP phase 3 grouped operation data model checks
+
+on:
+  pull_request:
+    paths:
+      - "modules/plans/operation_models.py"
+      - "modules/plans/operation_service.py"
+      - "tests/test_plan_operation_model.py"
+      - ".github/workflows/plan-operation-model-tests.yml"
+  push:
+    branches: [main]
+    paths:
+      - "modules/plans/operation_models.py"
+      - "modules/plans/operation_service.py"
+      - "tests/test_plan_operation_model.py"
+      - ".github/workflows/plan-operation-model-tests.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  isolated-new-model:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Verify new operation and material tables in disposable SQLite
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "phase3-new-model-tests-only"
+        run: python -m unittest discover -s tests -p "test_plan_operation_model.py" -v
+      - name: Check unchanged old plans and source lookups
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "phase3-legacy-planning-test-only"
+          ADMIN_PASSWORD: "phase3-ci-legacy-test-admin"
+        run: |
+          python -m unittest discover -s tests -p "test_plans_seasonal.py" -v
+          python -m unittest discover -s tests -p "test_plans_hardening.py" -v
+          python -m unittest discover -s tests -p "test_material_registry.py" -v
+          python -m unittest discover -s tests -p "test_material_picker.py" -v
+      - name: Confirm app startup doesn't import staged tables
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "phase3-boot-isolation-only"
+        run: |
+          python - <<'PY'
+          from app import create_app
+          from sqlalchemy import inspect
+          from extensions import db
+          app = create_app()
+          with app.app_context():
+              tables = set(inspect(db.engine).get_table_names())
+              assert "plans" in tables and "treatments" in tables
+              assert "plan_operations" not in tables
+              assert "plan_operation_materials" not in tables
+              print("PASS: staged tables aren't created on normal startup")
+          PY
