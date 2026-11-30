@@ -32,6 +32,15 @@ FACETS = {
     "fao_values": ("fao", "fao"),
 }
 
+# Do not run irrelevant facet queries over the entire 20k-row catalog.
+VISIBLE_FACETS = {
+    "all": frozenset({"manufacturers", "units"}),
+    "seed": frozenset({"manufacturers", "units", "crops", "kinds",
+                       "maturities", "fao_values"}),
+    "product": frozenset({"categories", "groups", "manufacturers", "units"}),
+    "fertilizer": frozenset({"categories", "groups", "manufacturers", "units"}),
+}
+
 
 @dataclass(frozen=True)
 class SearchParams:
@@ -143,6 +152,8 @@ def material_facets(params):
     registry = material_registry()
     results = {}
     for label, (value_col, name_col) in FACETS.items():
+        if label not in VISIBLE_FACETS[params.source]:
+            continue
         stmt = (
             _filtered_query(registry, params, without=value_col)
             .with_only_columns(
