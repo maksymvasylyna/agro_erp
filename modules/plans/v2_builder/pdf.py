@@ -120,14 +120,14 @@ def plan_pdf(plan, label):
             rows.append([_p("Без ТМЦ", styles["small"]),
                          _p("—", styles["small"]), _p("—", styles["small"]),
                          _p("—", styles["small"]), _p("—", styles["small"])])
-        elements.append(
-            KeepTogether([
-                _p(f"{op.position}. {op.treatment_type.name}", styles["body"]),
-                Spacer(1, 5),
-                _table(rows, [285, 97, 100, 67, 94]),
-                Spacer(1, 13),
-            ])
-        )
+        # Do not KeepTogether a complete operation: a large material table
+        # must split across pages rather than trigger a LayoutError.
+        elements.append(KeepTogether([
+            _p(f"{op.position}. {op.treatment_type.name}", styles["body"]),
+            Spacer(1, 5),
+        ]))
+        elements.append(_table(rows, [285, 97, 100, 67, 94]))
+        elements.append(Spacer(1, 13))
     return _response(elements, f"AgroERP_V2_plan_{plan.id}_{plan.season.year}.pdf")
 
 
