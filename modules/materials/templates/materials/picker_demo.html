@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "materials/_picker.html" import material_picker %}
+
+{% block title %}Вибір ТМЦ — тестовий перегляд{% endblock %}
+{% block header %}🔎 Універсальний вибір ТМЦ{% endblock %}
+
+{% block content %}
+  <div class="d-flex justify-content-between flex-wrap gap-2 mb-3">
+    <a class="btn btn-outline-secondary" href="{{ url_for('new_plans.index') }}">
+      ← Повернутися до планування
+    </a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">
+      До головного меню
+    </a>
+  </div>
+  <div class="alert alert-info" role="note">
+    <strong>Перевірка блоку №2.</strong>
+    Тут можна перевірити пошук насіння, добрив за категорією, препаратів
+    та їхні фільтри. Вибір ТМЦ <strong>не зберігає план</strong> — інтеграція
+    з технологічними операціями буде наступним етапом.
+  </div>
+
+  <div class="card">
+    <div class="card-body">
+      <h2 class="h5">Перевірка роботи універсального каталогу</h2>
+      <p class="text-muted">Натисніть кнопку, щоб відкрити два режими пошуку.</p>
+      {{ material_picker() }}
+      <div id="material-picker-demo-result" class="mt-3 small" role="status"
+           aria-live="polite">ТМЦ ще не вибрано.</div>
+    </div>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='js/material_picker.js') }}" defer></script>
+  <script>
+    document.addEventListener("agroerp:material-selected", (event) => {
+      const material = event.detail;
+      const message = document.getElementById("material-picker-demo-result");
+      message.replaceChildren();
+      const title = document.createElement("strong");
+      title.textContent = "Вибрано: ";
+      message.appendChild(title);
+      message.appendChild(document.createTextNode(
+        `${material.name} · ${material.unit_name} · ${material.material_key}`
+      ));
+    });
+  </script>
+{% endblock %}

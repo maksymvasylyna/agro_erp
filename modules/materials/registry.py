@@ -18,6 +18,7 @@ from sqlalchemy import Integer, String, cast, literal, select, union_all
 from extensions import db
 from modules.reference.categories.models import Category
 from modules.reference.manufacturers.models import Manufacturer
+from modules.reference.groups.models import Group
 from modules.reference.products.models import Product
 from modules.reference.seeds.models import Seed
 from modules.reference.units.models import Unit
@@ -43,12 +44,23 @@ def material_registry():
             Product.category_id.label("category_id"),
             Category.name.label("category_name"),
             Manufacturer.name.label("manufacturer_name"),
+            Product.manufacturer_id.label("manufacturer_id"),
+            Product.group_id.label("group_id"),
+            Group.name.label("group_name"),
+            cast(literal(None), String).label("crop"),
+            cast(literal(None), String).label("kind"),
+            cast(literal(None), String).label("maturity"),
+            cast(literal(None), Integer).label("fao"),
+            Product.formulation_code.label("code"),
+            Product.composition.label("composition"),
+            Product.container.label("container"),
             Product.is_archived.label("is_archived"),
         )
         .select_from(Product)
         .outerjoin(Unit, Product.unit_id == Unit.id)
         .outerjoin(Category, Product.category_id == Category.id)
         .outerjoin(Manufacturer, Product.manufacturer_id == Manufacturer.id)
+        .outerjoin(Group, Product.group_id == Group.id)
     )
     seeds = (
         select(
@@ -61,6 +73,16 @@ def material_registry():
             cast(literal(None), Integer).label("category_id"),
             Seed.crop.label("category_name"),
             Manufacturer.name.label("manufacturer_name"),
+            Seed.manufacturer_id.label("manufacturer_id"),
+            cast(literal(None), Integer).label("group_id"),
+            cast(literal(None), String).label("group_name"),
+            Seed.crop.label("crop"),
+            Seed.kind.label("kind"),
+            Seed.maturity.label("maturity"),
+            Seed.fao.label("fao"),
+            cast(Seed.fao, String).label("code"),
+            cast(literal(None), String).label("composition"),
+            cast(literal(None), String).label("container"),
             Seed.is_archived.label("is_archived"),
         )
         .select_from(Seed)
@@ -73,8 +95,7 @@ def material_registry():
 def list_materials(*, source=None, include_archived=False, limit=50, offset=0):
     """Fetch a bounded, live slice for internal use; no browser API yet.
 
-    The next implementation block will add indexed name/code search and
-    directory-specific filters. This block only validates the data model.
+    The search endpoint applies SQL filters and pagination to this same registry.
     """
     if source is not None and source not in MATERIAL_SOURCES:
         raise ValueError("Unknown material source.")
