@@ -18,7 +18,7 @@
     <div class="col-md-3"><span class="text-muted">Сезон:</span> <strong>{{ active_year }}</strong></div>
     <div class="col-md-3"><span class="text-muted">Підприємство:</span> <strong>{{ label.company }}</strong></div>
     <div class="col-md-3"><span class="text-muted">Культура:</span> <strong>{{ label.culture }}</strong></div>
-    <div class="col-md-3"><span class="text-muted">Площа:</span> <strong>{{ label.area }} га</strong></div>
+    <div class="col-md-3"><span class="text-muted">Площа:</span> <strong>{{ label.area|v2_number }} га</strong></div>
   </div>
   <div class="d-flex flex-wrap gap-2 align-items-center mb-4">
     <span class="badge {{ 'bg-success' if stage == 'approved' else ('bg-primary' if stage == 'ready' else 'bg-secondary') }}">
@@ -65,7 +65,7 @@
             <table class="table table-bordered table-sm align-middle mb-0">
               <thead class="table-light">
                 <tr>
-                  <th>Матеріал</th><th>Довідник</th>
+                  <th>Матеріал</th><th>Виробник</th><th>Категорія</th>
                   <th class="text-end">Норма / га</th><th>Од. виміру</th>
                   <th class="text-end">Потреба</th>
                 </tr>
@@ -74,10 +74,12 @@
                 {% for material in operation.materials %}
                   <tr>
                     <td>{{ material.material_name_snapshot }}</td>
-                    <td>{{ 'Насіння' if material.seed_id is not none else 'Продукти' }}</td>
-                    <td class="text-end">{{ material.rate }}</td>
+                    {% set source = material.seed if material.seed_id is not none else material.product %}
+                    <td>{{ source.manufacturer.name if source and source.manufacturer else '—' }}</td>
+                    <td>{{ source.category.name if source and source.category else '—' }}</td>
+                    <td class="text-end">{{ material.rate|v2_number }}</td>
                     <td>{{ material.unit_name_snapshot }}</td>
-                    <td class="text-end fw-semibold">{{ material.quantity }}</td>
+                    <td class="text-end fw-semibold">{{ material.quantity|v2_number }}</td>
                   </tr>
                 {% endfor %}
               </tbody>

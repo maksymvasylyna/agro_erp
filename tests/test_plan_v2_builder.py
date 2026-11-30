@@ -191,8 +191,8 @@ class V2BuilderTests(unittest.TestCase):
         view = self.client.get(self.endpoint()).get_data(as_text=True)
         self.assertIn("TEST-SEED-4014", view)
         self.assertIn("TEST-FUNGICIDE", view)
-        self.assertIn("82.500", view)
-        self.assertIn("49.500", view)
+        self.assertIn("82.50", view)
+        self.assertIn("49.50", view)
 
     def test_edit_moves_operation_order_and_replaces_rows_without_duplicates(self):
         self.save(self.valid())

@@ -34,7 +34,7 @@
             <td>{{ row.company.name }}</td>
             <td class="fw-semibold">{{ row.field.name }}</td>
             <td>{{ row.plantings[0].culture.name }}</td>
-            <td class="text-end">{{ row.area }}</td>
+            <td class="text-end">{{ row.area|v2_number }}</td>
             <td>
               {% if not plan %}
                 Не створено

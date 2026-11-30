@@ -79,7 +79,7 @@ class V2ReportsTests(unittest.TestCase):
         html = view.get_data(as_text=True)
         for phrase in ("Соняшник тест", "82.50 га", "TEST-SEED-4014",
                        "TEST-FUNGICIDE", "Посів", "Пряме комбайнування",
-                       "82.500", "49.500", "Передати до готових"):
+                       "82.50", "49.50", "Передати до готових"):
             self.assertIn(phrase, html)
         self.assertNotIn("999.0 га", html)
         self.assertNotIn("Затвердити план</button>", html)
@@ -179,14 +179,14 @@ class V2ReportsTests(unittest.TestCase):
         page = self.client.get("/v2/plans/summary")
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
-        self.assertIn("82.500", html)
-        self.assertNotIn("182.500", html)
+        self.assertIn("82.50", html)
+        self.assertNotIn("182.50", html)
         self.assertIn("Затверджені", html)
         self.assertIn("Експорт PDF", html)
         all_html = self.client.get(
             "/v2/plans/summary?stage=all"
         ).get_data(as_text=True)
-        self.assertIn("182.500", all_html)
+        self.assertIn("182.50", all_html)
         self.assertEqual(Treatment.query.count(), 0)
 
     def test_filters_use_season_company_crop_and_no_fanout(self):

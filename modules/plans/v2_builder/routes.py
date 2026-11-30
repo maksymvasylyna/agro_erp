@@ -30,7 +30,7 @@ from modules.reference.treatment_types.models import TreatmentType
 from modules.reference.companies.models import Company
 from modules.reference.cultures.models import Culture
 from modules.plans.v2_builder.reporting import (
-    DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage,
+    DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage, material_labels, format2,
     plan_with_operations, season_plan_query, stage_label, summary_rows,
     total_by_unit,
 )
@@ -45,6 +45,11 @@ v2_bp = Blueprint(
 
 class SaveV2PlanForm(FlaskForm):
     """Flask-WTF CSRF for every write, including the test preview."""
+
+
+@v2_bp.app_template_filter("v2_number")
+def v2_number(value):
+    return format2(value)
 
 
 @v2_bp.before_request
@@ -92,6 +97,7 @@ def _plan_to_payload(plan):
                     "id": material.id,
                     "material_key": material.material_key,
                     "name": material.material_name_snapshot,
+                    **material_labels(material),
                     "unit_name": material.unit_name_snapshot,
                     "unit_id": material.unit_id,
                     "rate": str(material.rate),
