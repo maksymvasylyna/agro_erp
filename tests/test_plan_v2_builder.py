@@ -1,0 +1,328 @@
+"""Phase-4 isolated V2 plan builder integration tests, never production.
+
+The staged operation models are imported before create_app so the temporary
+SQLite engine includes them; normal production wsgi.py does NOT import them.
+"""
+import json
+import os
+import re
+import unittest
+from decimal import Decimal
+
+os.environ["DATABASE_URL"] = "sqlite:///:memory:"
+os.environ.pop("RENDER_DATABASE_URL", None)
+os.environ["SECRET_KEY"] = "staged-v2-builder-test-only"
+
+from modules.plans.operation_models import PlanMaterial, PlanOperation  # noqa: E402
+from app import create_app
+from extensions import db
+from modules.plans.models import Plan, Treatment
+from modules.plans.v2_builder.routes import v2_bp
+from modules.reference.clusters.models import Cluster
+from modules.reference.companies.models import Company
+from modules.reference.cultures.models import Culture
+from modules.reference.fields.field_models import Field
+from modules.reference.fields.season_models import FieldPlanting, FieldSeason, Season
+from modules.reference.manufacturers.models import Manufacturer
+from modules.reference.products.models import Product
+from modules.reference.seeds.models import Seed
+from modules.reference.treatment_types.models import TreatmentType
+from modules.reference.units.models import Unit
+from scripts.seed_v2_preview import seed_demo
+
+
+class V2BuilderTests(unittest.TestCase):
+    def setUp(self):
+        self.app = create_app()
+        self.app.config.update(
+            TESTING=True, AGROERP_V2_PREVIEW=True, WTF_CSRF_ENABLED=False
+        )
+        self.app.register_blueprint(v2_bp)
+        self.ctx = self.app.app_context()
+        self.ctx.push()
+        cluster = Cluster(name="TEST V2 кластер")
+        company = Company(name="TEST V2 господарство", cluster=cluster)
+        sunflower = Culture(name="Соняшник тест")
+        wheat = Culture(name="Пшениця тест")
+        field = Field(
+            name="TEST-V2-101", cluster=cluster, company=company,
+            culture=wheat, area=999.0, is_active=True,
+        )
+        legacy_field = Field(
+            name="TEST-V2-102", cluster=cluster, company=company,
+            culture=wheat, area=999.0, is_active=True,
+        )
+        unit_l = Unit(name="л")
+        unit_pack = Unit(name="п.о.")
+        producer = Manufacturer(name="TEST-V2 виробник")
+        sow = TreatmentType(name="Посів")
+        spray = TreatmentType(name="Внесення по вегетації")
+        harvest = TreatmentType(name="Пряме комбайнування")
+        seed = Seed(
+            name="TEST-SEED-4014", crop="Соняшник тест", kind="Гібрид",
+            manufacturer=producer, packaging_unit=unit_pack,
+            is_archived=False
+        )
+        no_unit_seed = Seed(
+            name="TEST-NO-UNIT", crop="Соняшник тест", kind="Гібрид",
+            manufacturer=producer, is_archived=False
+        )
+        fungicide = Product(
+            name="TEST-FUNGICIDE", manufacturer=producer,
+            unit=unit_l, is_archived=False
+        )
+        archived = Product(
+            name="TEST-ARCHIVED", manufacturer=producer,
+            unit=unit_l, is_archived=True
+        )
+        db.session.add_all([
+            cluster, company, sunflower, wheat, field, legacy_field, unit_l,
+            unit_pack, producer, sow, spray, harvest, seed, no_unit_seed,
+            fungicide, archived,
+        ])
+        db.session.flush()
+        season = Season.query.filter_by(year=2027).one()
+        for f, area in [(field, Decimal("82.50")), (legacy_field, Decimal("50.00"))]:
+            fs = FieldSeason(
+                field_id=f.id, season_id=season.id,
+                company_id=company.id, cluster_id=cluster.id, area=area
+            )
+            db.session.add(fs)
+            db.session.flush()
+            db.session.add(FieldPlanting(
+                field_season_id=fs.id, culture_id=sunflower.id, area=area
+            ))
+        db.session.commit()
+        self.ids = {
+            "field": field.id, "legacy_field": legacy_field.id,
+            "season": season.id, "seed": seed.id, "no_unit_seed": no_unit_seed.id,
+            "product": fungicide.id, "archived": archived.id, "spray": spray.id,
+            "sow": sow.id, "harvest": harvest.id,
+        }
+        self.client = self.app.test_client()
+        self.client.get("/fields/select-season", query_string={
+            "year": 2027, "next": "/v2/plans/"
+        })
+
+    def tearDown(self):
+        db.session.remove()
+        db.drop_all()
+        self.ctx.pop()
+
+    def endpoint(self, field_id=None):
+        return f"/v2/plans/field/{field_id or self.ids['field']}"
+
+    def payload(self, *operations):
+        return list(operations)
+
+    def operation(self, treatment, *materials):
+        return {"treatment_type_id": treatment, "materials": list(materials)}
+
+    def material(self, source, source_id, rate):
+        return {"material_key": f"{source}:{source_id}", "rate": str(rate)}
+
+    def valid(self):
+        return self.payload(
+            self.operation(
+                self.ids["sow"],
+                self.material("seed", self.ids["seed"], "1"),
+                self.material("product", self.ids["product"], "0.6"),
+            ),
+            self.operation(self.ids["harvest"]),
+        )
+
+    def save(self, operations, field_id=None, season_id=None, **extra):
+        return self.client.post(self.endpoint(field_id), data={
+            "season_id": str(season_id or self.ids["season"]),
+            "payload": json.dumps(operations, ensure_ascii=False),
+            **extra,
+        })
+
+    def test_new_editor_lists_actual_season_crop_and_reuses_picker(self):
+        page = self.client.get("/v2/plans/")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("TEST-V2-101", html)
+        self.assertIn("Соняшник тест", html)
+        self.assertIn("82.50", html)
+        edit = self.client.get(self.endpoint())
+        self.assertEqual(edit.status_code, 200)
+        body = edit.get_data(as_text=True)
+        self.assertIn("TEST V2 господарство", body)
+        self.assertIn("82.50 га", body)
+        self.assertIn("Соняшник тест", body)
+        self.assertIn("Посів", body)
+        self.assertIn("Внесення по вегетації", body)
+        self.assertIn("Додати технологічну операцію", body)
+        self.assertIn('id="v2-operation-template"', body)
+        self.assertIn('id="v2-material-template"', body)
+        self.assertIn("Каталог із фільтрами", body)
+        self.assertIn("/materials/api/search", body)
+        self.assertIn("js/plan_v2_builder.js", body)
+        self.assertNotIn("999.0 га", body)
+        self.assertEqual(TreatmentType.query.count(), 3)
+
+    def test_create_two_operations_multiple_tmcs_and_zero_materials(self):
+        response = self.save(self.valid())
+        self.assertEqual(response.status_code, 302, response.get_data(as_text=True))
+        plan = Plan.query.one()
+        self.assertEqual(plan.status, "чернетка_v2")
+        self.assertEqual(plan.season_id, self.ids["season"])
+        self.assertFalse(plan.is_approved)
+        self.assertEqual(Treatment.query.count(), 0)
+        self.assertEqual([(op.position, op.treatment_type.name) for op in plan.operations],
+                         [(1, "Посів"), (2, "Пряме комбайнування")])
+        first, second = plan.operations
+        self.assertEqual(len(first.materials), 2)
+        self.assertEqual(second.materials, [])
+        self.assertEqual([line.material_key for line in first.materials], [
+            f"seed:{self.ids['seed']}", f"product:{self.ids['product']}",
+        ])
+        self.assertEqual(first.materials[0].unit_name_snapshot, "п.о.")
+        self.assertEqual(first.materials[1].unit_name_snapshot, "л")
+        self.assertEqual(first.materials[0].quantity, Decimal("82.500"))
+        self.assertEqual(first.materials[1].quantity, Decimal("49.500"))
+        self.assertEqual(first.materials[1].rate, Decimal("0.600000"))
+        self.assertEqual(first.materials[1].material_name_snapshot, "TEST-FUNGICIDE")
+        view = self.client.get(self.endpoint()).get_data(as_text=True)
+        self.assertIn("TEST-SEED-4014", view)
+        self.assertIn("TEST-FUNGICIDE", view)
+        self.assertIn("82.500", view)
+        self.assertIn("49.500", view)
+
+    def test_edit_moves_operation_order_and_replaces_rows_without_duplicates(self):
+        self.save(self.valid())
+        plan = Plan.query.one()
+        original_operation_ids = [x.id for x in plan.operations]
+        changed = self.payload(
+            self.operation(self.ids["harvest"]),
+            self.operation(
+                self.ids["spray"],
+                self.material("product", self.ids["product"], "1.25"),
+            ),
+            self.operation(
+                self.ids["sow"],
+                self.material("seed", self.ids["seed"], "1.5"),
+            ),
+        )
+        self.assertEqual(self.save(changed).status_code, 302)
+        db.session.expire_all()
+        plan = Plan.query.one()
+        self.assertEqual(len(plan.operations), 3)
+        self.assertEqual([x.position for x in plan.operations], [1, 2, 3])
+        self.assertEqual(
+            [x.treatment_type_id for x in plan.operations],
+            [self.ids["harvest"], self.ids["spray"], self.ids["sow"]],
+        )
+        self.assertTrue(set(original_operation_ids).isdisjoint(
+            {x.id for x in plan.operations}
+        ))
+        self.assertEqual(PlanMaterial.query.count(), 2)
+        self.assertEqual(plan.operations[1].materials[0].quantity, Decimal("103.125"))
+        self.assertEqual(plan.operations[2].materials[0].quantity, Decimal("123.750"))
+        self.assertEqual(Treatment.query.count(), 0)
+
+    def test_failed_edit_is_atomic_and_retains_saved_plan(self):
+        self.assertEqual(self.save(self.valid()).status_code, 302)
+        old = [(o.treatment_type_id, [(m.material_key, m.quantity)
+                                     for m in o.materials])
+               for o in Plan.query.one().operations]
+        invalid = self.payload(
+            self.operation(self.ids["harvest"]),
+            self.operation(
+                self.ids["spray"],
+                self.material("product", self.ids["archived"], "1"),
+            ),
+        )
+        result = self.save(invalid)
+        self.assertEqual(result.status_code, 200)
+        self.assertIn("ТМЦ не знайдена або архівована", result.get_data(as_text=True))
+        db.session.expire_all()
+        new = [(o.treatment_type_id, [(m.material_key, m.quantity)
+                                     for m in o.materials])
+               for o in Plan.query.one().operations]
+        self.assertEqual(new, old)
+        self.assertEqual(PlanMaterial.query.count(), 2)
+
+    def test_invalid_input_and_missing_units_never_creates_half_plan(self):
+        invalid_cases = [
+            self.payload(),
+            self.payload(self.operation(99999)),
+            self.payload(self.operation(self.ids["spray"],
+                                        self.material("seed", self.ids["no_unit_seed"], 1))),
+            self.payload(self.operation(self.ids["spray"],
+                                        self.material("product", self.ids["archived"], 1))),
+            self.payload(self.operation(self.ids["spray"],
+                                        self.material("product", self.ids["product"], -1))),
+            self.payload(self.operation(self.ids["spray"],
+                                        self.material("product", self.ids["product"], "NaN"))),
+            self.payload(self.operation(self.ids["spray"],
+                                        {"material_key": "fake:1", "rate": "1"})),
+        ]
+        for invalid in invalid_cases:
+            with self.subTest(invalid=invalid):
+                self.assertIn(self.save(invalid).status_code, (200, 400))
+                self.assertEqual(Plan.query.count(), 0)
+                self.assertEqual(PlanOperation.query.count(), 0)
+                self.assertEqual(PlanMaterial.query.count(), 0)
+        result = self.client.post(self.endpoint(), data={
+            "season_id": str(self.ids["season"]),
+            "payload": "{invalid-json",
+        })
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(Plan.query.count(), 0)
+
+    def test_season_mismatch_approved_and_legacy_plan_blocked(self):
+        self.assertEqual(self.save(self.valid(), season_id=999999).status_code, 409)
+        self.assertEqual(Plan.query.count(), 0)
+        self.assertEqual(self.save(self.valid()).status_code, 302)
+        plan = Plan.query.one()
+        plan.is_approved = True
+        db.session.commit()
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 409)
+        self.assertEqual(self.save(self.valid()).status_code, 409)
+        plan.is_approved = False
+        db.session.commit()
+        season = Season.query.filter_by(year=2027).one()
+        season.is_closed = True
+        db.session.commit()
+        self.assertEqual(self.save(self.valid()).status_code, 409)
+        season.is_closed = False
+        db.session.add(Plan(field_id=self.ids["legacy_field"],
+                            season_id=season.id, status="готовий"))
+        db.session.commit()
+        self.assertEqual(
+            self.client.get(self.endpoint(self.ids["legacy_field"])).status_code, 409
+        )
+        self.assertEqual(
+            self.save(self.valid(), field_id=self.ids["legacy_field"]).status_code,
+            409,
+        )
+
+    def test_real_csrf_blocks_write_and_accepts_valid_token(self):
+        self.app.config["WTF_CSRF_ENABLED"] = True
+        self.assertEqual(self.save(self.valid()).status_code, 400)
+        self.assertEqual(Plan.query.count(), 0)
+        html = self.client.get(self.endpoint()).get_data(as_text=True)
+        match = re.search(r'name="csrf_token" value="([^"]+)"', html)
+        self.assertIsNotNone(match)
+        response = self.save(self.valid(), csrf_token=match.group(1))
+        self.assertEqual(response.status_code, 302)
+        self.assertEqual(Plan.query.count(), 1)
+
+    def test_demo_seed_guard_refuses_any_non_preview_database(self):
+        with self.assertRaises(RuntimeError):
+            seed_demo()
+        self.assertEqual(Plan.query.count(), 0)
+        self.assertEqual(TreatmentType.query.count(), 3)
+
+    def test_disabled_preview_routes_produce_404(self):
+        self.app.config["AGROERP_V2_PREVIEW"] = False
+        self.assertEqual(self.client.get("/v2/plans/").status_code, 404)
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 404)
+        self.assertEqual(self.save(self.valid()).status_code, 404)
+        self.assertEqual(Plan.query.count(), 0)
+
+
+if __name__ == "__main__":
+    unittest.main()
