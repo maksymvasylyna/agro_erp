@@ -60,7 +60,7 @@ class SeedForm(FlaskForm):
         "Стиглість", validators=[Optional(), Length(max=120)],
     )
     packaging_unit = QuerySelectField(
-        "Фасування",
+        "Одиниці виміру",
         query_factory=_units,
         get_label="name",
         allow_blank=True,
