@@ -167,3 +167,48 @@ def reorder_operations(*, plan_id, ordered_operation_ids):
         by_id[operation_id].position = position
     db.session.flush()
     return [by_id[key] for key in ordered_operation_ids]
+
+
+def replace_plan_operations(*, plan_id, operations):
+    """Validate and replace all grouped operations atomically in caller's transaction.
+
+    Only the V2 preview builder uses this in phase 4. All source lookup,
+    seasonal area, type and quantity checks finish BEFORE old rows are touched.
+    An exception from the final flush must be handled by db.session.rollback()
+    at the route boundary. Legacy treatments are always preserved and cannot
+    be silently converted or mixed.
+    """
+    plan = _editable_plan(plan_id)
+    if (not isinstance(operations, list)
+            or not 1 <= len(operations) <= MAX_OPERATIONS):
+        raise OperationValidationError(
+            "План має містити від 1 до 300 технологічних операцій."
+        )
+    hectares = _hectares(plan)
+    prepared = []
+    for position, raw in enumerate(operations, start=1):
+        if not isinstance(raw, dict):
+            raise OperationValidationError("Некоректний опис технологічної операції.")
+        type_id = raw.get("treatment_type_id")
+        if type(type_id) is not int or type_id < 1:
+            raise OperationValidationError("Оберіть вид обробітку з довідника.")
+        if db.session.get(TreatmentType, type_id) is None:
+            raise OperationValidationError("Невідомий вид обробітку.")
+        lines = raw.get("materials")
+        if not isinstance(lines, list):
+            raise OperationValidationError("Некоректний перелік ТМЦ операції.")
+        prepared.append((position, type_id, _prepare_materials(lines, hectares)))
+
+    # All business checks succeeded. Replace within one enclosing transaction.
+    # A two-step delete/insert avoids temporary collisions of unique positions.
+    for existing in list(plan.operations):
+        db.session.delete(existing)
+    db.session.flush()
+    for position, type_id, lines in prepared:
+        item = PlanOperation(
+            plan_id=plan.id, position=position, treatment_type_id=type_id
+        )
+        item.materials.extend(lines)
+        db.session.add(item)
+    db.session.flush()
+    return plan
