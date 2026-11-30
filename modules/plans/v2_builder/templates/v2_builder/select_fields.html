@@ -2,7 +2,7 @@
 {% block title %}Вибір полів V2{% endblock %}
 {% block header %}{{ 'Плани за шаблоном' if mode == 'bulk' else 'План по полю' }}{% endblock %}
 {% block content %}
-<nav class="d-flex gap-2 mb-3"><a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← Нові плани</a><a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a></nav>
+<nav class="d-flex gap-2 mb-3"><a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← Нові плани</a><a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a><a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a></nav>
 <p>Сезон {{ active_year }}. Доступні лише поля без плану. {% if mode == 'bulk' %}Оберіть одну культуру та потрібні поля.{% endif %}</p>
 <div class="row g-2 mb-3">
 {% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
