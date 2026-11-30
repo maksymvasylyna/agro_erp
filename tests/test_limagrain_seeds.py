@@ -149,7 +149,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             # Exactly six planning columns plus a separate actions column.
             header = re.search(r'<thead class="text-center">(.*?)</thead>', page, re.S).group(1)
             self.assertEqual(7, header.count("<th"))
-            for label in ("Сорт / гібрид", "Культура", "Тип", "ФАО", "Стиглість", "Фасування", "Дії"):
+            for label in ("Сорт / гібрид", "Культура", "Тип", "ФАО", "Стиглість", "Одиниці виміру", "Дії"):
                 self.assertIn(label, header)
             for label in ("Виробник", "Технологія", "Особливості", "Джерело"):
                 self.assertNotIn(f"<th>{label}</th>", header)
