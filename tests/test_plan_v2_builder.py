@@ -139,7 +139,9 @@ class V2BuilderTests(unittest.TestCase):
         })
 
     def test_new_editor_lists_actual_season_crop_and_reuses_picker(self):
-        page = self.client.get("/v2/plans/")
+        home = self.client.get("/v2/plans/").get_data(as_text=True)
+        self.assertIn("Створити кілька планів за шаблоном", home)
+        page = self.client.get("/v2/plans/select/single")
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
         self.assertIn("TEST-V2-101", html)
@@ -168,8 +170,8 @@ class V2BuilderTests(unittest.TestCase):
         plan = Plan.query.one()
         self.assertEqual(plan.status, "готовий_v2")
         self.assertTrue(response.location.endswith("/v2/plans/ready"))
-        self.assertNotIn("TEST-V2-101", self.client.get("/v2/plans/").get_data(as_text=True))
-        self.assertIn("TEST-V2-102", self.client.get("/v2/plans/").get_data(as_text=True))
+        self.assertNotIn("TEST-V2-101", self.client.get("/v2/plans/select/single").get_data(as_text=True))
+        self.assertIn("TEST-V2-102", self.client.get("/v2/plans/select/single").get_data(as_text=True))
         self.assertIn("TEST-V2-101", self.client.get("/v2/plans/ready").get_data(as_text=True))
         self.assertEqual(plan.season_id, self.ids["season"])
         self.assertFalse(plan.is_approved)
@@ -193,6 +195,26 @@ class V2BuilderTests(unittest.TestCase):
         self.assertIn("TEST-FUNGICIDE", view)
         self.assertIn("82.50", view)
         self.assertIn("49.50", view)
+
+    def test_bulk_template_creates_separate_plans_and_correct_quantities(self):
+        ids = [str(self.ids["field"]), str(self.ids["legacy_field"])]
+        data = {"field_ids": ids, "season_id": str(self.ids["season"])}
+        preview = self.client.post("/v2/plans/bulk/select", data=data)
+        self.assertEqual(preview.status_code, 200)
+        self.assertIn("132.50", preview.get_data(as_text=True))
+        bad = self.valid()
+        bad[0]["materials"][0]["rate"] = "-1"
+        result = self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(bad)})
+        self.assertEqual(result.status_code, 200)
+        self.assertEqual(Plan.query.count(), 0)
+        result = self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(self.valid())})
+        self.assertEqual(result.status_code, 302)
+        plans = Plan.query.order_by(Plan.field_id).all()
+        self.assertEqual(len(plans), 2)
+        self.assertEqual({p.operations[0].materials[0].quantity for p in plans}, {Decimal("82.500"), Decimal("50.000")})
+        self.assertTrue(all(p.status == "готовий_v2" and not p.is_approved for p in plans))
+        self.assertEqual(self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(self.valid())}).status_code, 409)
+        self.assertEqual(Plan.query.count(), 2)
 
     def test_edit_moves_operation_order_and_replaces_rows_without_duplicates(self):
         self.save(self.valid())
@@ -301,7 +323,7 @@ class V2BuilderTests(unittest.TestCase):
         db.session.add(Plan(field_id=self.ids["legacy_field"],
                             season_id=season.id, status="готовий"))
         db.session.commit()
-        self.assertNotIn("TEST-V2-102", self.client.get("/v2/plans/").get_data(as_text=True))
+        self.assertNotIn("TEST-V2-102", self.client.get("/v2/plans/select/single").get_data(as_text=True))
         self.assertEqual(
             self.client.get(self.endpoint(self.ids["legacy_field"])).status_code, 409
         )

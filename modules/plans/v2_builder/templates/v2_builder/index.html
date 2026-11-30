@@ -19,51 +19,13 @@
     PostgreSQL; зміни в основні плани не передаються.
   </div>
   {% endif %}
-  <p><strong>Сезон:</strong> {{ active_year }}.
-    Оберіть поле без технологічного плану в цьому сезоні. Збережені плани доступні в розділі «Готові плани» або «Затверджені».</p>
-  <div class="table-responsive">
-    <table class="table table-hover table-bordered align-middle">
-      <thead class="table-light">
-        <tr><th>Підприємство</th><th>Поле</th><th>Культура</th>
-            <th class="text-end">Площа, га</th><th>План</th><th>Дія</th></tr>
-      </thead>
-      <tbody>
-        {% for row in rows %}
-          {% set plan = plans.get(row.field_id) %}
-          <tr>
-            <td>{{ row.company.name }}</td>
-            <td class="fw-semibold">{{ row.field.name }}</td>
-            <td>{{ row.plantings[0].culture.name }}</td>
-            <td class="text-end">{{ row.area|v2_number }}</td>
-            <td>
-              {% if not plan %}
-                Не створено
-              {% elif plan.status == 'чернетка_v2' and not plan.is_approved %}
-                Чернетка V2
-              {% elif plan.status == 'готовий_v2' and plan.is_approved %}
-                Затверджено
-              {% elif plan.status == 'готовий_v2' %}
-                Готовий
-              {% else %}
-                Старий формат
-              {% endif %}
-            </td>
-            <td>
-              {% if not plan or (plan.status == 'чернетка_v2' and not plan.is_approved) %}
-                <a class="btn btn-sm btn-primary" href="{{ url_for('v2_builder.field_builder', field_id=row.field_id) }}">
-                  {{ "Редагувати" if plan else "Створити план" }}
-                </a>
-              {% elif plan.status in ['чернетка_v2', 'готовий_v2'] %}
-                <a class="btn btn-sm btn-outline-primary" href="{{ url_for('v2_builder.plan_view', plan_id=plan.id) }}">Переглянути</a>
-              {% else %}
-                <span class="text-muted small">Не змінюється в V2</span>
-              {% endif %}
-            </td>
-          </tr>
-        {% else %}
-          <tr><td colspan="6" class="text-muted text-center">Усі доступні поля цього сезону вже мають плани або відсутні.</td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
+  <p><strong>Сезон:</strong> {{ active_year }}.</p>
+  {% if season.is_closed %}
+    <div class="alert alert-warning">Сезон закритий для створення планів.</div>
+  {% else %}
+  <div class="row g-3">
+    <div class="col-md-6"><a class="card h-100 text-decoration-none border-success" href="{{ url_for('v2_builder.select_fields', mode='single') }}"><div class="card-body text-center"><h5>📍 Створити план по полю</h5><p class="text-muted mb-0">Індивідуальна технологія</p></div></a></div>
+    <div class="col-md-6"><a class="card h-100 text-decoration-none border-success" href="{{ url_for('v2_builder.select_fields', mode='bulk') }}"><div class="card-body text-center"><h5>📋 Створити кілька планів за шаблоном</h5><p class="text-muted mb-0">Одна технологія для полів однієї культури</p></div></a></div>
   </div>
+  {% endif %}
 {% endblock %}

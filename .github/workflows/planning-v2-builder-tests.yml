@@ -93,7 +93,9 @@ jobs:
               assert PlanOperation.query.count() == 0
               c = app.test_client()
               assert c.get("/v2/plans/").status_code == 200
-              page = c.get("/v2/plans/").get_data(as_text=True)
+              home = c.get("/v2/plans/").get_data(as_text=True)
+              assert "Створити кілька планів за шаблоном" in home
+              page = c.get("/v2/plans/select/single").get_data(as_text=True)
               assert "DEMO V2 001" in page
               assert "Соняшник" in page
               field = FieldSeason.query.order_by(FieldSeason.id).first()
