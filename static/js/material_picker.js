@@ -181,7 +181,7 @@
       return data;
     }
 
-    async function load() {
+    async function load({ refreshFacets = true } = {}) {
       clearTimeout(timer);
       const currentRequest = ++requestId;
       const params = parameters();
@@ -190,7 +190,7 @@
         const result = await readJSON(root.dataset.searchUrl, params);
         if (currentRequest !== requestId) return;
         renderItems(result);
-        if (mode === "filters") {
+        if (mode === "filters" && refreshFacets) {
           const facetData = await readJSON(root.dataset.facetsUrl, params);
           if (currentRequest !== requestId) return;
           for (const filter of filters) {
@@ -245,10 +245,10 @@
       load();
     });
     el.previous.addEventListener("click", () => {
-      if (page > 1) { page -= 1; load(); }
+      if (page > 1) { page -= 1; load({ refreshFacets: false }); }
     });
     el.next.addEventListener("click", () => {
-      if (!el.next.disabled) { page += 1; load(); }
+      if (!el.next.disabled) { page += 1; load({ refreshFacets: false }); }
     });
     root.addEventListener("shown.bs.modal", () => {
       el.query.focus();
