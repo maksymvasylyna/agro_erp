@@ -12,21 +12,25 @@ from datetime import datetime
 
 from extensions import db
 
+# Production keys: plans/products/treatment_types/units are BIGINT while
+# seeds are INTEGER. SQLite needs INTEGER for generated PK test fixtures.
+BIG_ID = db.BigInteger().with_variant(db.Integer, "sqlite")
+
 
 class PlanOperation(db.Model):
     """One numbered *execution* in a plan; zero or many distinct TMC lines."""
 
     __tablename__ = "plan_operations"
 
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(BIG_ID, primary_key=True)
     plan_id = db.Column(
-        db.Integer,
+        BIG_ID,
         db.ForeignKey("plans.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
     )
     treatment_type_id = db.Column(
-        db.Integer,
+        BIG_ID,
         db.ForeignKey("treatment_types.id", ondelete="RESTRICT"),
         nullable=False,
         index=True,
@@ -62,9 +66,9 @@ class PlanMaterial(db.Model):
 
     __tablename__ = "plan_operation_materials"
 
-    id = db.Column(db.Integer, primary_key=True)
+    id = db.Column(BIG_ID, primary_key=True)
     operation_id = db.Column(
-        db.Integer,
+        BIG_ID,
         db.ForeignKey("plan_operations.id", ondelete="CASCADE"),
         nullable=False,
         index=True,
@@ -77,11 +81,11 @@ class PlanMaterial(db.Model):
         nullable=True, index=True,
     )
     product_id = db.Column(
-        db.Integer, db.ForeignKey("products.id", ondelete="RESTRICT"),
+        BIG_ID, db.ForeignKey("products.id", ondelete="RESTRICT"),
         nullable=True, index=True,
     )
     unit_id = db.Column(
-        db.Integer, db.ForeignKey("units.id", ondelete="RESTRICT"),
+        BIG_ID, db.ForeignKey("units.id", ondelete="RESTRICT"),
         nullable=False,
     )
     # Decimal avoids float rounding and no conversion between units is inferred.
