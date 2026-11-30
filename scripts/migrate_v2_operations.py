@@ -66,3 +66,8 @@ def run_once():
         "legacy_treatments": after["legacy_treatment_lines"],
         "fields": after["fields"],
     }
+
+
+if __name__ == "__main__":
+    import json
+    print(json.dumps(run_once(), sort_keys=True))
