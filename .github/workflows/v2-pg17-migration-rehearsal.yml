@@ -5,6 +5,8 @@ on:
     paths:
       - "migrations/20261130_v2_operations_postgres.sql"
       - "scripts/v2_migration_preflight.py"
+      - "scripts/migrate_v2_operations.py"
+      - "modules/plans/v2_production.py"
       - "tests/fixtures/v2_pg17_legacy_schema.sql"
       - "modules/plans/operation_models.py"
       - ".github/workflows/v2-pg17-migration-rehearsal.yml"
@@ -169,3 +171,26 @@ jobs:
              -tAc "SELECT count(*) = 2 AND to_regclass('public.plan_operations') IS NULL FROM plans" \
              | grep -q '^t$'
           echo "PASS: PostgreSQL 17 fixture backup restored, migration validated, failure rolled back."
+
+          # Execute the exact one-time Python runner against a disposable
+          # PostgreSQL 17 database with the real production database NAME.
+          # No production credentials or network connections are used.
+          pg createdb -h localhost -U postgres agro_erp_db
+          pg pg_restore --no-owner --no-acl -h localhost -U postgres \
+             -d agro_erp_db .tmp-v2/legacy_before.dump
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/agro_erp_db" \
+          AGROERP_V2_MIGRATION_ONCE="APPLY_V2_PG17_OPERATIONS_20261130_VERIFIED_BACKUP" \
+             python -m scripts.migrate_v2_operations
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/agro_erp_db" \
+          AGROERP_V2_MIGRATION_ONCE="APPLY_V2_PG17_OPERATIONS_20261130_VERIFIED_BACKUP" \
+             python -m scripts.migrate_v2_operations
+          DATABASE_URL="postgresql://postgres:$PGPASSWORD@localhost:5432/agro_erp_db" \
+             python scripts/v2_migration_preflight.py > .tmp-v2/runner-after.json
+          python - <<'PY'
+          import json
+          report = json.load(open(".tmp-v2/runner-after.json"))
+          assert report["v2_schema"] == "present", report
+          assert report["plans_unique_constraint"], report
+          assert report["plans"] == 1 and report["legacy_treatment_lines"] == 1
+          PY
+          echo "PASS: idempotent one-time Python migrator on named disposable PG17 target."
