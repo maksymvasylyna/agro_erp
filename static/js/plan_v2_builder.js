@@ -68,6 +68,7 @@
     }
     const row = materialTemplate.content.firstElementChild.cloneNode(true);
     row.dataset.materialKey = material.material_key;
+    if (material.id) row.dataset.materialId = String(material.id);
     row.querySelector("[data-material-name]").textContent = material.name || material.material_key;
     row.querySelector("[data-material-type]").textContent =
       material.material_key.startsWith("seed:") ? "Насіння" : "Продукти";
@@ -93,6 +94,7 @@
       return;
     }
     const op = opTemplate.content.firstElementChild.cloneNode(true);
+    if (initial?.id) op.dataset.operationId = String(initial.id);
     if (initial?.treatment_type_id) {
       op.querySelector("[data-operation-type]").value = String(initial.treatment_type_id);
     }
@@ -131,8 +133,10 @@
 
   function collect() {
     return allOperations().map(op => ({
+      ...(op.dataset.operationId ? {id: Number(op.dataset.operationId)} : {}),
       treatment_type_id: Number(op.querySelector("[data-operation-type]").value),
       materials: Array.from(op.querySelectorAll("[data-v2-material]")).map(row => ({
+        ...(row.dataset.materialId ? {id: Number(row.dataset.materialId)} : {}),
         material_key: row.dataset.materialKey,
         rate: row.querySelector("[data-material-rate]").value,
       })),
