@@ -35,11 +35,7 @@
         </button>
       </form>
     {% elif stage == 'ready' and not season.is_closed %}
-      <form action="{{ url_for('v2_builder.return_to_draft', plan_id=plan.id) }}" method="post" class="d-inline">
-        {{ action_form.hidden_tag() }}
-        <input type="hidden" name="season_id" value="{{ season.id }}">
-        <button type="submit" class="btn btn-outline-secondary">Повернути до чернеток</button>
-      </form>
+      <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.field_builder', field_id=plan.field_id) }}">Редагувати</a>
       {% if erp_is_admin %}
         <form action="{{ url_for('v2_builder.approve', plan_id=plan.id) }}" method="post" class="d-inline">
           {{ action_form.hidden_tag() }}

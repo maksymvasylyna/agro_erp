@@ -166,7 +166,11 @@ class V2BuilderTests(unittest.TestCase):
         response = self.save(self.valid())
         self.assertEqual(response.status_code, 302, response.get_data(as_text=True))
         plan = Plan.query.one()
-        self.assertEqual(plan.status, "чернетка_v2")
+        self.assertEqual(plan.status, "готовий_v2")
+        self.assertTrue(response.location.endswith("/v2/plans/ready"))
+        self.assertNotIn("TEST-V2-101", self.client.get("/v2/plans/").get_data(as_text=True))
+        self.assertIn("TEST-V2-102", self.client.get("/v2/plans/").get_data(as_text=True))
+        self.assertIn("TEST-V2-101", self.client.get("/v2/plans/ready").get_data(as_text=True))
         self.assertEqual(plan.season_id, self.ids["season"])
         self.assertFalse(plan.is_approved)
         self.assertEqual(Treatment.query.count(), 0)
@@ -297,6 +301,7 @@ class V2BuilderTests(unittest.TestCase):
         db.session.add(Plan(field_id=self.ids["legacy_field"],
                             season_id=season.id, status="готовий"))
         db.session.commit()
+        self.assertNotIn("TEST-V2-102", self.client.get("/v2/plans/").get_data(as_text=True))
         self.assertEqual(
             self.client.get(self.endpoint(self.ids["legacy_field"])).status_code, 409
         )

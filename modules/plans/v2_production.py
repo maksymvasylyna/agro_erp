@@ -69,6 +69,19 @@ def activate_if_enabled(app):
             if "uq_plans_season_field" not in plan_uniques:
                 raise RuntimeError("V2 production plan uniqueness is missing.")
 
+    # Compatibility repair: only complete, unapproved V2 drafts from the
+    # previous save workflow; never modify legacy or approved plans.
+    with app.app_context():
+        with db.engine.begin() as connection:
+            repaired = connection.execute(text("""
+                UPDATE public.plans p SET status = 'готовий_v2'
+                WHERE p.status = 'чернетка_v2' AND p.is_approved IS FALSE
+                  AND EXISTS (SELECT 1 FROM public.plan_operations o WHERE o.plan_id = p.id)
+                  AND NOT EXISTS (SELECT 1 FROM public.treatments t WHERE t.plan_id = p.id)
+            """)).rowcount
+            if repaired:
+                app.logger.warning("AgroERP V2 saved drafts moved to ready: %s", repaired)
+
     # Keep V2 models out of create_app()/create_all(): physical schema has
     # already been audited above. Older planning modules are untouched.
     from modules.plans.operation_models import PlanOperation, PlanMaterial  # noqa: F401
