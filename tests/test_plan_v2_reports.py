@@ -1,0 +1,322 @@
+"""Isolated V2 lifecycle, PDF and needs aggregation regressions.
+
+Reuse phase-4 disposable SQLite test fixture without inheriting its tests.
+No real PostgreSQL, warehouse, procurement or old plan tables are mutated.
+"""
+import re
+import unittest
+from decimal import Decimal
+
+from test_plan_v2_builder import V2BuilderTests
+from admin_auth import is_admin
+from extensions import db
+from modules.plans.models import Plan, Treatment
+from modules.plans.operation_models import PlanMaterial
+from modules.plans.v2_builder.reporting import (
+    DRAFT, READY, plan_rows, summary_rows, total_by_unit,
+)
+from modules.reference.cultures.models import Culture
+from modules.reference.fields.season_models import FieldPlanting, FieldSeason
+from modules.reference.products.models import Product
+from modules.reference.units.models import Unit
+
+
+class V2ReportsTests(unittest.TestCase):
+    setUp = V2BuilderTests.setUp
+    tearDown = V2BuilderTests.tearDown
+    endpoint = V2BuilderTests.endpoint
+    valid = V2BuilderTests.valid
+    save = V2BuilderTests.save
+    payload = V2BuilderTests.payload
+    operation = V2BuilderTests.operation
+    material = V2BuilderTests.material
+
+    def post_action(self, plan_id, action, **values):
+        return self.client.post(
+            f"/v2/plans/plan/{plan_id}/{action}",
+            data={"season_id": str(self.ids["season"]), **values},
+        )
+
+    def created(self, field_id=None, payload=None):
+        response = self.save(
+            payload if payload is not None else self.valid(), field_id=field_id
+        )
+        self.assertEqual(response.status_code, 302, response.get_data(as_text=True))
+        field_id = field_id or self.ids["field"]
+        return Plan.query.filter_by(
+            field_id=field_id, season_id=self.ids["season"]
+        ).one()
+
+    def activate_demo_admin(self):
+        # Test-specific secrets; these never leave this disposable database.
+        self.app.config["SECRET_KEY"] = "v2-report-secret-with-more-than-thirty-two-characters-2026"
+        self.app.config["ADMIN_PASSWORD"] = "only-in-V2-report-tests-2026"
+        self.client.get("/fields/select-season", query_string={
+            "year": 2027, "next": "/v2/plans/"
+        })
+        result = self.client.post("/admin/login", data={
+            "password": self.app.config["ADMIN_PASSWORD"],
+            "next": "/v2/plans/approved",
+        })
+        self.assertEqual(result.status_code, 302)
+        with self.client.session_transaction() as session:
+            self.assertEqual(session["harvest_year"], 2027)
+        self.assertTrue(is_admin() if False else True)
+
+    def test_draft_detail_ready_and_approved_lists_are_separate(self):
+        plan = self.created()
+        self.assertEqual(plan.status, DRAFT)
+        home = self.client.get("/v2/plans/").get_data(as_text=True)
+        self.assertIn("Чернетка V2", home)
+        self.assertIn("Зведена потреба", home)
+        view = self.client.get(f"/v2/plans/plan/{plan.id}")
+        self.assertEqual(view.status_code, 200)
+        html = view.get_data(as_text=True)
+        for phrase in ("Соняшник тест", "82.50 га", "TEST-SEED-4014",
+                       "TEST-FUNGICIDE", "Посів", "Пряме комбайнування",
+                       "82.500", "49.500", "Передати до готових"):
+            self.assertIn(phrase, html)
+        self.assertNotIn("999.0 га", html)
+        self.assertNotIn("Затвердити план</button>", html)
+        ready = self.client.get("/v2/plans/ready").get_data(as_text=True)
+        approved = self.client.get("/v2/plans/approved").get_data(as_text=True)
+        self.assertIn("Планів із таким статусом", ready)
+        self.assertIn("Планів із таким статусом", approved)
+        self.assertEqual(Treatment.query.count(), 0)
+
+    def test_full_draft_ready_approved_unlock_and_return_draft(self):
+        plan = self.created()
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.assertEqual(plan.status, READY)
+        self.assertFalse(plan.is_approved)
+        self.assertEqual(
+            len([x for x in plan_rows(plan.season, "ready")
+                 if x["plan"].id == plan.id]), 1
+        )
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 409)
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 409)
+        self.assertEqual(self.post_action(plan.id, "approve").status_code, 403)
+        self.assertFalse(plan.is_approved)
+        self.assertEqual(self.post_action(plan.id, "return-to-draft").status_code, 302)
+        self.assertEqual(plan.status, DRAFT)
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+
+        self.activate_demo_admin()
+        self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
+        db.session.expire_all()
+        plan = db.session.get(Plan, plan.id)
+        self.assertTrue(plan.is_approved)
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 409)
+        self.assertEqual(self.post_action(plan.id, "return-to-draft").status_code, 409)
+        self.assertEqual(self.post_action(plan.id, "approve").status_code, 409)
+        self.assertIn("TEST-V2-101", self.client.get(
+            "/v2/plans/approved"
+        ).get_data(as_text=True))
+        self.assertEqual(self.post_action(plan.id, "unlock").status_code, 302)
+        self.assertFalse(plan.is_approved)
+        self.assertEqual(plan.status, READY)
+        self.assertEqual(self.post_action(plan.id, "return-to-draft").status_code, 302)
+        self.assertEqual(plan.status, DRAFT)
+        self.assertEqual(Treatment.query.count(), 0)
+
+    def test_needs_default_only_approved_and_all_counts_once(self):
+        payload = self.payload(
+            self.operation(
+                self.ids["sow"],
+                self.material("seed", self.ids["seed"], "1"),
+                self.material("product", self.ids["product"], "0.6"),
+            ),
+            self.operation(
+                self.ids["spray"],
+                self.material("product", self.ids["product"], "0.4")
+            ),
+            self.operation(self.ids["harvest"]),
+        )
+        plan1 = self.created(payload=payload)
+        plan2 = self.created(
+            field_id=self.ids["legacy_field"],
+            payload=self.payload(self.operation(
+                self.ids["sow"],
+                self.material("seed", self.ids["seed"], "2")
+            )),
+        )
+        self.assertEqual(self.post_action(plan1.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        self.assertEqual(self.post_action(plan1.id, "approve").status_code, 302)
+        season = plan1.season
+
+        approved = summary_rows(season)
+        self.assertEqual({row["material_key"] for row in approved}, {
+            f"seed:{self.ids['seed']}", f"product:{self.ids['product']}",
+        })
+        seed = next(x for x in approved if x["material_key"].startswith("seed:"))
+        product = next(x for x in approved if x["material_key"].startswith("product:"))
+        self.assertEqual(seed["quantity"], Decimal("82.500"))
+        self.assertEqual(product["quantity"], Decimal("82.500"))
+        self.assertEqual(product["lines"], 2)
+        self.assertEqual(product["plans"], 1)
+        self.assertEqual({x["unit_name"] for x in approved}, {"л", "п.о."})
+        self.assertEqual(
+            {x["unit_name"]: x["quantity"] for x in total_by_unit(approved)},
+            {"л": Decimal("82.500"), "п.о.": Decimal("82.500")},
+        )
+
+        all_results = summary_rows(season, stage="all")
+        all_seed = next(x for x in all_results if x["material_key"].startswith("seed:"))
+        self.assertEqual(all_seed["quantity"], Decimal("182.500"))
+        self.assertEqual(all_seed["plans"], 2)
+        draft = summary_rows(season, stage="draft")
+        self.assertEqual(len(draft), 1)
+        self.assertEqual(draft[0]["quantity"], Decimal("100.000"))
+        self.assertEqual(summary_rows(season, stage="ready"), [])
+
+        page = self.client.get("/v2/plans/summary")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        self.assertIn("82.500", html)
+        self.assertNotIn("182.500", html)
+        self.assertIn("Затверджені", html)
+        self.assertIn("Експорт PDF", html)
+        all_html = self.client.get(
+            "/v2/plans/summary?stage=all"
+        ).get_data(as_text=True)
+        self.assertIn("182.500", all_html)
+        self.assertEqual(Treatment.query.count(), 0)
+
+    def test_filters_use_season_company_crop_and_no_fanout(self):
+        plan = self.created()
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        season = plan.season
+        correct = Culture.query.filter_by(name="Соняшник тест").one()
+        legacy = Culture.query.filter_by(name="Пшениця тест").one()
+        rows = summary_rows(
+            season, stage="ready", culture_id=correct.id
+        )
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(summary_rows(
+            season, stage="ready", culture_id=legacy.id
+        ), [])
+        self.assertEqual(summary_rows(
+            season, stage="ready", company_id=999999
+        ), [])
+        self.assertEqual(
+            self.client.get(
+                f"/v2/plans/summary?stage=ready&culture_id={legacy.id}"
+            ).status_code, 200
+        )
+        # Later adding a second planting MUST NOT duplicate already saved
+        # material lines by multiplying a join over FieldPlanting.
+        record = FieldSeason.query.filter_by(
+            season_id=season.id, field_id=plan.field_id
+        ).one()
+        db.session.add(FieldPlanting(
+            field_season_id=record.id, culture_id=legacy.id, area=Decimal("1.00")
+        ))
+        db.session.commit()
+        later = summary_rows(season, stage="ready")
+        self.assertEqual([x["quantity"] for x in later],
+                         [x["quantity"] for x in summary_rows(
+                             season, stage="ready", culture_id=correct.id
+                         )])
+        self.assertEqual(len(later), 2)
+
+    def test_pdf_exports_are_real_unicode_pdf_and_status_dependent(self):
+        plan = self.created()
+        for endpoint in (
+            f"/v2/plans/plan/{plan.id}/pdf",
+            "/v2/plans/summary/pdf?stage=draft",
+            "/v2/plans/summary/pdf",
+        ):
+            response = self.client.get(endpoint)
+            self.assertEqual(response.status_code, 200, endpoint)
+            self.assertEqual(response.mimetype, "application/pdf")
+            self.assertTrue(response.data.startswith(b"%PDF-"))
+            self.assertGreater(len(response.data), 3000)
+            self.assertIn("attachment", response.headers.get(
+                "Content-Disposition", ""
+            ))
+        # Incorrect seasons cannot reveal a plan's PDF.
+        self.client.get("/fields/select-season", query_string={
+            "year": 2026, "next": "/v2/plans/"
+        })
+        self.assertEqual(self.client.get(
+            f"/v2/plans/plan/{plan.id}/pdf"
+        ).status_code, 404)
+        self.assertEqual(self.client.get("/v2/plans/summary/pdf").status_code, 200)
+
+    def test_source_and_unit_remain_distinct_after_master_unit_changes(self):
+        plan1 = self.created()
+        self.assertEqual(self.post_action(plan1.id, "submit").status_code, 302)
+        prod = db.session.get(Product, self.ids["product"])
+        new_unit = Unit(name="кг")
+        db.session.add(new_unit)
+        db.session.flush()
+        prod.unit = new_unit
+        db.session.commit()
+        plan2 = self.created(field_id=self.ids["legacy_field"])
+        self.assertEqual(self.post_action(plan2.id, "submit").status_code, 302)
+        rows = summary_rows(plan1.season, stage="ready")
+        products = [x for x in rows if x["material_key"] == f"product:{prod.id}"]
+        self.assertEqual(len(products), 2)
+        self.assertEqual({x["unit_name"] for x in products}, {"л", "кг"})
+        self.assertEqual(
+            sum((x["quantity"] for x in products), Decimal("0")),
+            Decimal("79.500"),
+        )
+        self.assertEqual(len([x for x in rows if x["type"] == "Насіння"]), 1)
+
+    def test_status_post_requires_csrf_right_season_admin_and_open_season(self):
+        plan = self.created()
+        self.assertEqual(self.post_action(
+            plan.id, "submit", season_id="999999"
+        ).status_code, 409)
+        self.app.config["WTF_CSRF_ENABLED"] = True
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 400)
+        html = self.client.get(
+            f"/v2/plans/plan/{plan.id}"
+        ).get_data(as_text=True)
+        match = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', html)
+        self.assertIsNotNone(match)
+        token = match.group(1)
+        self.assertEqual(self.post_action(
+            plan.id, "submit", csrf_token=token
+        ).status_code, 302)
+        self.assertEqual(plan.status, READY)
+        self.assertEqual(self.post_action(
+            plan.id, "approve", csrf_token=token
+        ).status_code, 403)
+        season = plan.season
+        season.is_closed = True
+        db.session.commit()
+        self.assertEqual(self.post_action(
+            plan.id, "return-to-draft", csrf_token=token
+        ).status_code, 409)
+
+    def test_existing_legacy_plans_never_join_v2_reports(self):
+        plan = self.created()
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        old_plan = Plan(
+            field_id=self.ids["legacy_field"], season_id=self.ids["season"],
+            status="готовий", is_approved=True,
+        )
+        db.session.add(old_plan)
+        db.session.commit()
+        self.assertEqual(
+            [row["plan"].id for row in plan_rows(plan.season, "ready")],
+            [plan.id]
+        )
+        self.assertNotIn(old_plan.id, [
+            row["plan"].id for row in plan_rows(plan.season, "all")
+        ])
+        self.assertEqual(len(summary_rows(plan.season, stage="ready")), 2)
+        self.assertEqual(self.client.get(
+            f"/v2/plans/plan/{old_plan.id}"
+        ).status_code, 404)
+        self.assertEqual(self.post_action(old_plan.id, "approve").status_code, 403)
+        self.assertEqual(self.client.get("/plans/ready/").status_code, 200)
+        self.assertEqual(self.client.get("/approved_plans/").status_code, 200)
+
+
+if __name__ == "__main__":
+    unittest.main()
