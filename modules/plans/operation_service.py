@@ -167,3 +167,125 @@ def reorder_operations(*, plan_id, ordered_operation_ids):
         by_id[operation_id].position = position
     db.session.flush()
     return [by_id[key] for key in ordered_operation_ids]
+
+
+
+def replace_plan_operations(*, plan_id, operations):
+    """Validate and save a grouped plan, preserving stable operation/TMC IDs.
+
+    IDs submitted by a client are NEVER trusted without checking membership
+    in the plan and in their original operation. New entries omit `id`.
+    Every source, rate, field area and unit is re-validated before any writes.
+    All changes share caller's transaction: on error the route MUST rollback.
+
+    Existing rows move to temporary unique positions before reordering, so
+    SQLite and PostgreSQL unique constraints cannot clash mid-update.
+    """
+    plan = _editable_plan(plan_id)
+    if not isinstance(operations, list) or not 1 <= len(operations) <= MAX_OPERATIONS:
+        raise OperationValidationError(
+            "План має містити від 1 до 300 технологічних операцій."
+        )
+    hectares = _hectares(plan)
+    old_ops = list(plan.operations)
+    by_id = {operation.id: operation for operation in old_ops}
+    old_materials = {
+        operation.id: {material.id: material for material in operation.materials}
+        for operation in old_ops
+    }
+
+    prepared = []
+    used_op_ids = set()
+    for position, raw in enumerate(operations, start=1):
+        if not isinstance(raw, dict):
+            raise OperationValidationError("Некоректний опис технологічної операції.")
+        type_id = raw.get("treatment_type_id")
+        if type(type_id) is not int or type_id < 1:
+            raise OperationValidationError("Оберіть вид обробітку з довідника.")
+        if db.session.get(TreatmentType, type_id) is None:
+            raise OperationValidationError("Невідомий вид обробітку.")
+
+        op_id = raw.get("id")
+        if op_id is not None:
+            if type(op_id) is not int or op_id not in by_id or op_id in used_op_ids:
+                raise OperationValidationError("Операція не належить цьому плану.")
+            used_op_ids.add(op_id)
+        material_payload = raw.get("materials")
+        if not isinstance(material_payload, list):
+            raise OperationValidationError("Некоректний перелік ТМЦ операції.")
+        lines = _prepare_materials(material_payload, hectares)
+        used_material_ids = set()
+        material_pairs = []
+        for info, line in zip(material_payload, lines):
+            material_id = info.get("id")
+            if material_id is not None:
+                if (op_id is None or type(material_id) is not int
+                        or material_id not in old_materials[op_id]
+                        or material_id in used_material_ids):
+                    raise OperationValidationError(
+                        "Рядок ТМЦ не належить вибраній операції."
+                    )
+                used_material_ids.add(material_id)
+            material_pairs.append((material_id, line))
+        prepared.append((position, type_id, op_id, material_pairs))
+
+    # Every business/authorization/source check has completed. From here
+    # any failure is rolled back as one transaction by the caller.
+    op_temp_start = max([0, len(old_ops), len(prepared)] +
+                        [o.position for o in old_ops]) + 1
+    for offset, operation in enumerate(old_ops):
+        operation.position = op_temp_start + offset
+        # Shift all original material positions out of the target 1..N range.
+        rows = list(operation.materials)
+        mat_temp_start = max([0, len(rows)] + [r.position for r in rows]) + 1
+        for material_offset, material in enumerate(rows):
+            material.position = mat_temp_start + material_offset
+    db.session.flush()
+
+    for operation in old_ops:
+        if operation.id not in used_op_ids:
+            db.session.delete(operation)
+        else:
+            keep_ids = {
+                material_id
+                for _, _, row_op_id, pairs in prepared
+                if row_op_id == operation.id
+                for material_id, _ in pairs
+                if material_id is not None
+            }
+            for material in list(operation.materials):
+                if material.id not in keep_ids:
+                    db.session.delete(material)
+    db.session.flush()
+
+    result = []
+    for position, type_id, op_id, pairs in prepared:
+        if op_id is None:
+            operation = PlanOperation(
+                plan_id=plan.id, treatment_type_id=type_id, position=position
+            )
+            db.session.add(operation)
+        else:
+            operation = by_id[op_id]
+            operation.position = position
+            operation.treatment_type_id = type_id
+        for material_position, (material_id, line) in enumerate(pairs, start=1):
+            if material_id is None:
+                line.position = material_position
+                operation.materials.append(line)
+            else:
+                old = old_materials[op_id][material_id]
+                old_source_key = old.material_key
+                old.position = material_position
+                old.seed_id = line.seed_id
+                old.product_id = line.product_id
+                old.unit_id = line.unit_id
+                old.rate = line.rate
+                old.quantity = line.quantity
+                # Retain original audit labels for unchanged source ID.
+                if old_source_key != line.material_key:
+                    old.material_name_snapshot = line.material_name_snapshot
+                    old.unit_name_snapshot = line.unit_name_snapshot
+        result.append(operation)
+    db.session.flush()
+    return result

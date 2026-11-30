@@ -1,11 +1,13 @@
 {# Reusable Bootstrap picker: include this file wherever a material selector is needed.
    It emits agroerp:material-selected; the server MUST validate the typed key
    and canonical unit before persisting a future plan line (phase 4). #}
-{% macro material_picker(picker_id='agroerp-material-picker') %}
+{% macro material_picker(picker_id='agroerp-material-picker', show_trigger=True) %}
+{% if show_trigger %}
 <button type="button" class="btn btn-outline-primary"
         data-bs-toggle="modal" data-bs-target="#{{ picker_id }}">
   🔎 Вибрати ТМЦ
 </button>
+{% endif %}
 <div class="modal fade" id="{{ picker_id }}" tabindex="-1"
      aria-labelledby="{{ picker_id }}-title" aria-hidden="true"
      data-material-picker

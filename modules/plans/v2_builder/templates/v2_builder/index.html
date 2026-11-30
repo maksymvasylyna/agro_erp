@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Технологічні плани V2 — тест{% endblock %}
+{% block header %}🌱 Конструктор планів V2{% endblock %}
+
+{% block content %}
+  <nav class="d-flex gap-2 mb-3">
+    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">← Головне меню</a>
+    <a class="btn btn-outline-secondary" href="{{ url_for('materials.picker_demo') }}">
+      🔎 Перевірити пошук ТМЦ
+    </a>
+  </nav>
+  <div class="alert alert-warning">
+    <strong>Ізольований тестовий конструктор.</strong>
+    Усі поля та ТМЦ — демонстраційні. Це окрема SQLite, не робоча
+    PostgreSQL; зміни в основні плани не передаються.
+  </div>
+  <p><strong>Сезон:</strong> {{ active_year }}.
+    Для тестування оберіть поле зі списку та створіть або змініть план.</p>
+  <div class="table-responsive">
+    <table class="table table-hover table-bordered align-middle">
+      <thead class="table-light">
+        <tr><th>Підприємство</th><th>Поле</th><th>Культура</th>
+            <th class="text-end">Площа, га</th><th>План</th><th>Дія</th></tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          {% set plan = plans.get(row.field_id) %}
+          <tr>
+            <td>{{ row.company.name }}</td>
+            <td class="fw-semibold">{{ row.field.name }}</td>
+            <td>{{ row.plantings[0].culture.name }}</td>
+            <td class="text-end">{{ row.area }}</td>
+            <td>
+              {% if not plan %}
+                Не створено
+              {% elif plan.status == 'чернетка_v2' %}
+                Чернетка V2
+              {% else %}
+                Старий формат
+              {% endif %}
+            </td>
+            <td>
+              {% if not plan or (plan.status == 'чернетка_v2' and not plan.is_approved) %}
+                <a class="btn btn-sm btn-primary" href="{{ url_for('v2_builder.field_builder', field_id=row.field_id) }}">
+                  {{ "Редагувати" if plan else "Створити план" }}
+                </a>
+              {% else %}
+                <span class="text-muted small">Не змінюється в V2</span>
+              {% endif %}
+            </td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-muted text-center">У цьому сезоні немає доступних полів.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}
