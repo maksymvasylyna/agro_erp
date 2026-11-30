@@ -5,6 +5,7 @@ from wtforms.validators import DataRequired, Length, Optional, NumberRange, Vali
 
 from modules.reference.shared_crud import normalize_reference_name
 from modules.reference.units.models import Unit
+from modules.reference.categories.models import Category
 from wtforms_sqlalchemy.fields import QuerySelectField
 import unicodedata
 
@@ -43,10 +44,10 @@ class SeedForm(FlaskForm):
         filters=[normalize_reference_name],
         validators=[DataRequired(), Length(max=160), latin_cultivar_name],
     )
-    crop = StringField(
-        "Культура",
-        filters=[normalize_reference_name],
-        validators=[DataRequired(), Length(max=80)],
+    category = QuerySelectField(
+        "Категорія", query_factory=lambda: Category.query.filter(Category.name.ilike("Насіння %")).order_by(Category.name).all(),
+        get_label="name", allow_blank=True, blank_text="— Оберіть категорію —",
+        validators=[DataRequired()],
     )
     kind = SelectField(
         "Тип",

@@ -44,3 +44,13 @@ def ensure_schema():
              WHERE s.packaging_unit_id IS NULL
                AND s.packaging = u.name
         """))
+
+        # Shared dictionary: BIGINT matches the existing PostgreSQL categories PK.
+        from .category_mapping import CROP_TO_CATEGORY
+        conn.execute(text("ALTER TABLE public.seeds ADD COLUMN IF NOT EXISTS category_id BIGINT"))
+        if not conn.execute(text("""SELECT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='seeds_category_id_fkey' AND conrelid='public.seeds'::regclass)""")).scalar_one():
+            conn.execute(text("ALTER TABLE public.seeds ADD CONSTRAINT seeds_category_id_fkey FOREIGN KEY (category_id) REFERENCES public.categories(id) ON DELETE RESTRICT"))
+        conn.execute(text("CREATE INDEX IF NOT EXISTS ix_seeds_category_id ON public.seeds(category_id)"))
+        for crop, category in CROP_TO_CATEGORY.items():
+            conn.execute(text("""INSERT INTO public.categories (name) SELECT :category WHERE NOT EXISTS (SELECT 1 FROM public.categories WHERE lower(name)=lower(:category)) AND EXISTS (SELECT 1 FROM public.seeds WHERE crop=:crop AND category_id IS NULL)"""), {"crop": crop, "category": category})
+            conn.execute(text("""UPDATE public.seeds SET category_id=(SELECT min(id) FROM public.categories WHERE lower(name)=lower(:category)) WHERE crop=:crop AND category_id IS NULL"""), {"crop": crop, "category": category})

@@ -1,13 +1,13 @@
 {% extends 'reference/_index_base.html' %}
 
-{% block title_text %}Категорії продуктів{% endblock %}
-{% block header_text %}Категорії продуктів{% endblock %}
+{% block title_text %}Категорії ТМЦ{% endblock %}
+{% block header_text %}Категорії ТМЦ{% endblock %}
 
 {% block before_table %}
   <p class="text-muted small mb-3">
-    Категорії використовуються у довіднику продуктів.
+    Категорії використовуються у довідниках продуктів та насіння.
     Нові категорії автоматично доступні під час створення або редагування продукту.
-    Категорії, до яких прив'язані продукти, не можна видаляти.
+    Категорії, до яких прив'язані продукти або насіння, не можна видаляти.
   </p>
 {% endblock %}
 
@@ -28,7 +28,7 @@
 {% block table_headers %}
   <th>ID</th>
   <th>Назва категорії</th>
-  <th>Продуктів</th>
+  <th>Продуктів</th><th>Насіння</th>
   <th>Дії</th>
 {% endblock %}
 
@@ -38,15 +38,15 @@
     <tr>
       <td>{{ category.id }}</td>
       <td class="text-start fw-semibold">{{ category.name }}</td>
-      <td>{{ number_of_products }}</td>
+      <td>{{ number_of_products }}</td><td>{{ seed_counts.get(category.id, 0) }}</td>
       <td>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <a href="{{ url_for('categories.edit', id=category.id) }}"
              class="btn btn-sm btn-primary"
              aria-label="Редагувати категорію {{ category.name }}">Редагувати</a>
-          {% if number_of_products %}
+          {% if number_of_products or seed_counts.get(category.id, 0) %}
             <button type="button" class="btn btn-sm btn-outline-danger" disabled
-                    title="Категорія використовується продуктами">Видалити</button>
+                    title="Категорія використовується ТМЦ">Видалити</button>
           {% else %}
             <form method="post" action="{{ url_for('categories.delete', id=category.id) }}"
                   onsubmit="return confirm('Видалити категорію «{{ category.name }}»?');">
@@ -58,6 +58,6 @@
       </td>
     </tr>
   {% else %}
-    <tr><td colspan="4" class="text-muted">Категорій за вибраним запитом немає.</td></tr>
+    <tr><td colspan="5" class="text-muted">Категорій за вибраним запитом немає.</td></tr>
   {% endfor %}
 {% endblock %}

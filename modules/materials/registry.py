@@ -70,8 +70,8 @@ def material_registry():
             Seed.name.label("name"),
             Seed.packaging_unit_id.label("unit_id"),
             Unit.name.label("unit_name"),
-            cast(literal(None), Integer).label("category_id"),
-            Seed.crop.label("category_name"),
+            Seed.category_id.label("category_id"),
+            Category.name.label("category_name"),
             Manufacturer.name.label("manufacturer_name"),
             Seed.manufacturer_id.label("manufacturer_id"),
             cast(literal(None), Integer).label("group_id"),
@@ -87,6 +87,7 @@ def material_registry():
         )
         .select_from(Seed)
         .outerjoin(Unit, Seed.packaging_unit_id == Unit.id)
+        .outerjoin(Category, Seed.category_id == Category.id)
         .outerjoin(Manufacturer, Seed.manufacturer_id == Manufacturer.id)
     )
     return union_all(products, seeds).subquery("material_registry")

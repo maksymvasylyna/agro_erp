@@ -123,11 +123,20 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             name="LG-TEST-ARCHIVE", crop="Ріпак озимий", kind="Гібрид",
             maturity="середньостиглий", manufacturer_id=manufacturer.id, is_archived=True,
         )
+        from modules.reference.categories.models import Category
+        self.corn_category = Category(name="Насіння кукурудзи")
+        self.wheat_category = Category(name="Насіння пшениці")
+        self.rape_category = Category(name="Насіння ріпаку озимого")
+        self.hybrid.category = self.corn_category
+        self.variety.category = self.wheat_category
+        self.archived.category = self.rape_category
         db.session.add_all([self.hybrid, self.variety, self.archived])
         db.session.commit()
 
     def tearDown(self):
         Seed.query.filter(Seed.manufacturer_id == self.manufacturer_id).delete(synchronize_session=False)
+        from modules.reference.categories.models import Category
+        Category.query.filter(Category.id.in_([self.corn_category.id, self.wheat_category.id, self.rape_category.id])).delete(synchronize_session=False)
         Unit.query.filter(Unit.id == self.unit_id).delete(synchronize_session=False)
         Manufacturer.query.filter_by(id=self.manufacturer_id).delete(synchronize_session=False)
         db.session.commit()
@@ -149,7 +158,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             # Exactly six planning columns plus a separate actions column.
             header = re.search(r'<thead class="text-center">(.*?)</thead>', page, re.S).group(1)
             self.assertEqual(7, header.count("<th"))
-            for label in ("Сорт / гібрид", "Культура", "Тип", "ФАО", "Стиглість", "Одиниці виміру", "Дії"):
+            for label in ("Сорт / гібрид", "Категорія", "Тип", "ФАО", "Стиглість", "Одиниці виміру", "Дії"):
                 self.assertIn(label, header)
             for label in ("Виробник", "Технологія", "Особливості", "Джерело"):
                 self.assertNotIn(f"<th>{label}</th>", header)
@@ -183,7 +192,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             self.assertIn("LG-TEST-500", edit.get_data(as_text=True))
 
             content = edit.get_data(as_text=True)
-            for field in ("name", "crop", "kind", "fao", "maturity", "packaging_unit"):
+            for field in ("name", "category", "kind", "fao", "maturity", "packaging_unit"):
                 self.assertIn(f'name="{field}"', content)
             self.assertIn('href="/units"', content)
             self.assertIn("TEST-SEED-PACK-UNIT", content)
@@ -200,7 +209,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
             old_source = self.hybrid.source_url
             response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
                 "name": "LG-TEST-500",
-                "crop": "Кукурудза на зерно",
+                "category": str(self.corn_category.id),
                 "kind": "Гібрид",
                 "fao": "290",
                 "maturity": "середньостиглий",
@@ -222,7 +231,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
         with self.app.test_client() as client:
             response = client.post("/seeds/create", data={
                 "name": "LG-TEST-NEW",
-                "crop": "Ріпак озимий",
+                "category": str(self.rape_category.id),
                 "kind": "Гібрид",
                 "fao": "",
                 "maturity": "середньоранній",
@@ -275,7 +284,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
         with self.app.test_client() as client:
             response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
                 "name": "LG-TEST-500",
-                "crop": "Кукурудза на зерно",
+                "category": str(self.corn_category.id),
                 "kind": "Гібрид",
                 "fao": "290",
                 "maturity": "середньоранній",
@@ -297,7 +306,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
         with self.app.test_client() as client:
             response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
                 "name": "ЛГ31305",
-                "crop": "Кукурудза на зерно",
+                "category": str(self.corn_category.id),
                 "kind": "Гібрид",
                 "fao": "290",
                 "maturity": "середньоранній",
@@ -313,7 +322,7 @@ class LimagrainSeedDirectoryTests(unittest.TestCase):
         with self.app.test_client() as client:
             response = client.post(f"/seeds/{self.hybrid.id}/edit", data={
                 "name": "LG31305",
-                "crop": "Кукурудза на зерно",
+                "category": str(self.corn_category.id),
                 "kind": "Гібрид",
                 "fao": "290",
                 "maturity": "середньоранній",

@@ -12,6 +12,7 @@ class Seed(db.Model):
     name = db.Column(db.String(160), nullable=False)
     manufacturer_id = db.Column(db.Integer, db.ForeignKey("manufacturers.id"), nullable=False, index=True)
     culture_id = db.Column(db.Integer, db.ForeignKey("cultures.id"), nullable=True, index=True)
+    category_id = db.Column(db.BigInteger().with_variant(db.Integer, "sqlite"), db.ForeignKey("categories.id", ondelete="RESTRICT"), nullable=True, index=True)
     crop = db.Column(db.String(80), nullable=False, index=True)
     kind = db.Column(db.String(20), nullable=False, default="Гібрид")
     crop_use = db.Column(db.String(80), nullable=True)
@@ -37,6 +38,7 @@ class Seed(db.Model):
     is_archived = db.Column(db.Boolean, nullable=False, default=False, server_default="false")
 
     manufacturer = db.relationship("Manufacturer", backref="seed_varieties")
+    category = db.relationship("Category")
     culture = db.relationship("Culture", backref="seed_varieties")
     packaging_unit = db.relationship("Unit", backref="seed_packaging_entries")
 
