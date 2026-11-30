@@ -42,14 +42,20 @@
           <input type="hidden" name="season_id" value="{{ season.id }}">
           <button type="submit" class="btn btn-success">Затвердити план</button>
         </form>
+        <form action="{{ url_for('v2_builder.delete_plan', plan_id=plan.id) }}" method="post" class="d-inline"
+              onsubmit="return confirm('Видалити план разом з усіма операціями та матеріалами?');">
+          {{ action_form.hidden_tag() }}
+          <input type="hidden" name="season_id" value="{{ season.id }}">
+          <button type="submit" class="btn btn-outline-danger">Видалити план</button>
+        </form>
       {% else %}
-        <span class="small text-muted">Затвердження доступне після входу адміністратора.</span>
+        <span class="small text-muted">Затвердження та видалення доступні після <a href="{{ url_for('admin_auth.login', next=request.path) }}">входу адміністратора</a>.</span>
       {% endif %}
     {% elif stage == 'approved' and not season.is_closed and erp_is_admin %}
       <form action="{{ url_for('v2_builder.unlock', plan_id=plan.id) }}" method="post" class="d-inline">
         {{ action_form.hidden_tag() }}
         <input type="hidden" name="season_id" value="{{ season.id }}">
-        <button type="submit" class="btn btn-outline-warning">Розблокувати план</button>
+        <button type="submit" class="btn btn-outline-warning">Скасувати затвердження</button>
       </form>
     {% endif %}
   </div>
