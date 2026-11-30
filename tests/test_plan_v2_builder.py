@@ -214,9 +214,9 @@ class V2BuilderTests(unittest.TestCase):
             [x.treatment_type_id for x in plan.operations],
             [self.ids["harvest"], self.ids["spray"], self.ids["sow"]],
         )
-        self.assertTrue(set(original_operation_ids).isdisjoint(
-            {x.id for x in plan.operations}
-        ))
+        # Reordering retains stable operation IDs for future machinery links.
+        self.assertEqual(plan.operations[0].id, original_operation_ids[1])
+        self.assertEqual(plan.operations[2].id, original_operation_ids[0])
         self.assertEqual(PlanMaterial.query.count(), 2)
         self.assertEqual(plan.operations[1].materials[0].quantity, Decimal("103.125"))
         self.assertEqual(plan.operations[2].materials[0].quantity, Decimal("123.750"))
@@ -304,7 +304,7 @@ class V2BuilderTests(unittest.TestCase):
         self.assertEqual(self.save(self.valid()).status_code, 400)
         self.assertEqual(Plan.query.count(), 0)
         html = self.client.get(self.endpoint()).get_data(as_text=True)
-        match = re.search(r'name="csrf_token" value="([^"]+)"', html)
+        match = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', html)
         self.assertIsNotNone(match)
         response = self.save(self.valid(), csrf_token=match.group(1))
         self.assertEqual(response.status_code, 302)
