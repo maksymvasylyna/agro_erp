@@ -31,13 +31,17 @@
     {{ progress(ns.total,ns.ready,ns.approved) }}
     <div class="d-flex flex-wrap gap-3 small mt-2">{% if stage == 'ready' %}<span><span style="color:var(--erp-gold)">●</span> Готові</span>{% endif %}<span><span style="color:var(--erp-navy)">●</span> Затверджені</span><span><span style="color:#aab3be">●</span> {{ 'Не затверджені' if stage == 'approved' else 'Не створені' }}</span></div>
   </section>
-  {% if can_act and stage == 'ready' %}
-  <form method="post" action="{{ url_for('v2_builder.ready_bulk_action') }}" id="ready-bulk" class="d-flex flex-wrap gap-2 align-items-center mb-3">
+  {% if can_act %}
+  <form method="post" action="{{ url_for('v2_builder.approved_bulk_action' if stage == 'approved' else 'v2_builder.ready_bulk_action') }}" id="ready-bulk" class="d-flex flex-wrap gap-2 align-items-center mb-3">
     {{ action_form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}">
     <label class="form-check mb-0"><input class="form-check-input" type="checkbox" id="ready-select-all" disabled> Обрати всі відфільтровані</label>
     <strong class="me-auto" id="ready-selected" aria-live="polite">Обрано: 0</strong>
+    {% if stage == 'approved' %}
+    <button type="submit" name="action" value="unlock" class="btn btn-primary" disabled data-bulk-action>Дозволити редагування обраних</button>
+    {% else %}
     <button type="submit" name="action" value="approve" class="btn btn-primary" disabled data-bulk-action>Затвердити обрані</button>
     <button type="submit" name="action" value="delete" class="btn btn-outline-danger" disabled data-bulk-action>Видалити обрані</button>
+    {% endif %}
   </form>
   {% elif season.is_closed %}
   <p class="small text-muted">Сезон закритий для змін.</p>
@@ -57,14 +61,14 @@
         <div class="mt-2">{{ progress(group.fields|length,ready,approved) }}</div>
       </summary>
       <div class="px-3 pb-3">
-        <p data-no-ready class="text-muted small mb-0" {% if group.items %}hidden{% endif %}>{{ 'Затверджених' if stage == 'approved' else 'Готових' }} планів немає.</p>
-        <div class="table-responsive" data-ready-table {% if not group.items %}hidden{% endif %}>
+        <p data-no-ready class="text-muted small mb-0" {% if group.entries %}hidden{% endif %}>{{ 'Затверджених' if stage == 'approved' else 'Готових' }} планів немає.</p>
+        <div class="table-responsive" data-ready-table {% if not group.entries %}hidden{% endif %}>
           <table class="table erp-reference-table table-hover table-bordered align-middle mb-0">
-            <thead><tr>{% if can_act and stage == 'ready' %}<th>Вибір</th>{% endif %}<th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th><th>Дії</th></tr></thead>
+            <thead><tr>{% if can_act %}<th>Вибір</th>{% endif %}<th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th><th>Дії</th></tr></thead>
             <tbody>
-            {% for item in group.items %}
+            {% for item in group.entries %}
             <tr data-ready-row data-field-id="{{ item.record.field_id }}">
-              {% if can_act and stage == 'ready' %}<td><input class="form-check-input" type="checkbox" form="ready-bulk" name="plan_ids" value="{{ item.plan.id }}" aria-label="Обрати поле {{ item.record.field.name }}"></td>{% endif %}
+              {% if can_act %}<td><input class="form-check-input" type="checkbox" form="ready-bulk" name="plan_ids" value="{{ item.plan.id }}" aria-label="Обрати поле {{ item.record.field.name }}"></td>{% endif %}
               <td class="fw-semibold">{{ item.record.field.name }}</td><td>{{ item.culture }}</td><td class="text-end">{{ item.record.area|v2_number }}</td>
               <td><div class="d-flex flex-wrap gap-1">
                 <a class="btn btn-sm btn-outline-primary" href="{{ url_for('v2_builder.plan_view', plan_id=item.plan.id) }}">Відкрити</a>
@@ -97,4 +101,4 @@
   {% endif %}
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/v2_ready_dashboard.js', v='2') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/v2_ready_dashboard.js', v='3') }}" defer></script>{% endblock %}

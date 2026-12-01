@@ -332,7 +332,7 @@ def _render_status_dashboard(stage):
             "id": f"{record.cluster_id}-{record.company_id}",
             "cluster_id": record.cluster_id, "cluster": record.cluster.name,
             "company_id": record.company_id, "company": record.company.name,
-            "fields": [], "items": []})
+            "fields": [], "entries": []})
         plan = plans.get(record.field_id)
         cultures = sorted({(p.culture_id, p.culture.name) for p in record.plantings})
         state = ("approved" if plan.is_approved else "ready") if plan else "none"
@@ -341,7 +341,7 @@ def _render_status_dashboard(stage):
             "cultures": [{"id": key, "name": name} for key, name in cultures],
         })
         if state == stage:
-            group["items"].append({"plan": plan, "record": record,
+            group["entries"].append({"plan": plan, "record": record,
                                    "culture": ", ".join(name for _, name in cultures) or "—"})
     field_ids = {record.field_id for record in records}
     return render_template(
@@ -392,6 +392,35 @@ def ready_bulk_action():
 @v2_bp.get("/approved")
 def approved_list():
     return _render_status_dashboard("approved")
+
+
+@v2_bp.post("/approved/bulk")
+def approved_bulk_action():
+    _verify_transition(admin=True)
+    if request.form.get("action") != "unlock":
+        abort(400, description="Невідома масова дія.")
+    raw = request.form.getlist("plan_ids")
+    if not raw or len(raw) > 5000:
+        abort(400, description="Оберіть затверджені плани.")
+    try:
+        ids = sorted({int(value) for value in raw})
+    except (TypeError, ValueError):
+        abort(400, description="Некоректний перелік планів.")
+    if ids[0] <= 0:
+        abort(400, description="Некоректний перелік планів.")
+    # Lock in deterministic order; validate every plan before any mutation.
+    plans = [_existing_v2_for_action(plan_id) for plan_id in ids]
+    if any(p.status != READY or not p.is_approved for p in plans):
+        abort(409, description="Один або декілька планів не затверджені.")
+    try:
+        for plan in plans:
+            plan.is_approved = False
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        abort(409, description="Не вдалося розблокувати плани. Жоден план не змінено.")
+    flash(f"Дозволено редагування {len(ids)} планів. Плани повернено до готових.", "success")
+    return redirect(url_for("v2_builder.approved_list"))
 
 
 @v2_bp.get("/plan/<int:plan_id>")

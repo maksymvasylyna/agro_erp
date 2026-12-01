@@ -78,7 +78,10 @@
     all.addEventListener("change",()=>{boxes().forEach(b=>b.checked=all.checked);totals();});
     bulk.addEventListener("submit",e=>{
       const n=boxes().filter(b=>b.checked).length;
-      if (!n || (e.submitter?.value==="delete" && !window.confirm("Видалити обрані плани ("+n+") разом із операціями та матеріалами?"))) e.preventDefault();
+      const action = e.submitter?.value;
+      if (!n ||
+          (action==="delete" && !window.confirm("Видалити обрані плани ("+n+") разом із операціями та матеріалами?")) ||
+          (action==="unlock" && !window.confirm("Дозволити редагування обраних планів ("+n+")? Вони повернуться до готових."))) e.preventDefault();
     });
   }
   refresh();
