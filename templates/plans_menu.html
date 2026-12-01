@@ -1,0 +1,24 @@
+{% macro plan_tile(kind, label, description, href) -%}
+<a class="erp-home-tile" href="{{ href }}" aria-label="{{ label }}">
+  <svg class="erp-home-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+    {% if kind == 'constructor' %}
+      <rect x="6" y="6" width="29" height="36" rx="3"/><path d="M13 15h15m-15 8h10m-10 8h7"/><path class="home-gold" d="m25 33 13-15 6 5-13 15-8 2 2-7Zm11-12 6 5"/>
+    {% elif kind == 'ready' %}
+      <rect x="7" y="7" width="33" height="36" rx="4"/><rect x="17" y="3" width="13" height="8" rx="3" fill="var(--home-card)"/><path d="M26 19h7m-7 9h7m-7 9h7"/><path class="home-gold" d="m13 18 3 3 6-6m-9 13 3 3 6-6m-9 13 3 3 6-6"/>
+    {% elif kind == 'approved' %}
+      <path d="M28 42H10a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h18l9 9v9M28 4v9h9M13 17h12M13 24h11M13 31h8"/><circle class="home-gold" cx="34" cy="33" r="11"/><path class="home-gold" d="m29 33 4 4 7-8"/>
+    {% elif kind == 'needs' %}
+      <rect x="5" y="5" width="38" height="38" rx="3"/><path d="M5 15h38M19 15v28M5 25h38M5 34h38"/><path class="home-gold" d="M25 20h12m-12 10h12m-12 9h12"/>
+    {% elif kind == 'single' %}
+      <path d="m5 18 19-9 19 9v20l-19 9-19-9V18Zm0 0 19 9 19-9M24 27v20"/><path class="home-gold" d="M24 20V4m-5 5 5-5 5 5"/>
+    {% elif kind == 'bulk' %}
+      <rect x="5" y="5" width="29" height="33" rx="3"/><path d="M12 14h15m-15 8h15m-15 8h9"/><rect x="15" y="15" width="28" height="29" rx="3" fill="var(--home-card)"/><path class="home-gold" d="M29 22v15m-7-7h14"/>
+    {% endif %}
+  </svg>
+  <h2>{{ label }}</h2>
+  <div class="erp-home-tile-bottom">
+    <p>{{ description }}</p>
+    <svg class="erp-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+  </div>
+</a>
+{%- endmacro %}

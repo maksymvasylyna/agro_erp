@@ -75,7 +75,7 @@ def _response(elements, filename):
     data = BytesIO()
     doc = SimpleDocTemplate(
         data, pagesize=landscape(A4), leftMargin=28, rightMargin=28,
-        topMargin=30, bottomMargin=30, title="AgroERP — технологічний план V2",
+        topMargin=30, bottomMargin=30, title="AgroERP — технологічне планування",
     )
     doc.build(elements)
     data.seek(0)
@@ -129,7 +129,7 @@ def plan_pdf(plan, label):
         ]))
         elements.append(_table(rows, [215, 115, 145, 85, 65, 90]))
         elements.append(Spacer(1, 13))
-    return _response(elements, f"AgroERP_V2_plan_{plan.id}_{plan.season.year}.pdf")
+    return _response(elements, f"AgroERP_plan_{plan.id}_{plan.season.year}.pdf")
 
 
 def summary_pdf(*, season, stage, rows, company=None, culture=None):
@@ -161,4 +161,4 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
             _p("—", styles["small"]),
         ])
     elements.append(_table(table_rows, [190, 110, 125, 66, 103, 92, 86]))
-    return _response(elements, f"AgroERP_V2_needs_{season.year}_{stage}.pdf")
+    return _response(elements, f"AgroERP_needs_{season.year}_{stage}.pdf")

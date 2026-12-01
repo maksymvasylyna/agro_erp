@@ -1,50 +1,24 @@
 {% extends 'base.html' %}
+{% from 'plans_menu.html' import plan_tile %}
+{% set modern = config.get('AGROERP_V2_PRODUCTION_ENABLED') or config.get('AGROERP_V2_PREVIEW') %}
 
 {% block title %}Плани{% endblock %}
-{% block header %}📋 Плани{% endblock %}
-
+{% block header %}Плани{% endblock %}
+{% block body_attributes %}{% if modern %} class="erp-home-page erp-plans-page"{% endif %}{% endblock %}
+{% block extra_head %}{% if modern %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css', v='2') }}">{% endif %}{% endblock %}
 {% block content %}
-<div class="d-flex justify-content-between mb-3">
-  <a href="/" class="btn btn-outline-secondary">🏠 На головну</a>
+<div class="erp-page-nav d-flex mb-3">
+  <a href="{{ url_for('index') }}" class="btn btn-outline-secondary erp-nav-button">До головного меню</a>
 </div>
-
 <p class="text-muted small">Плани відображаються лише для сезону {{ active_year or '—' }}.</p>
-{% if config.get('AGROERP_V2_PRODUCTION_ENABLED', False) %}
-<div class="container mt-4 mb-4">
-  <h5 class="mb-3">🌱 Виробничі плани — новий конструктор</h5>
-  <div class="row g-3">
-    <div class="col-md-6 col-lg-3">
-      <a href="{{ url_for('v2_builder.index') }}" class="text-decoration-none">
-        <div class="card shadow-sm border-success h-100">
-          <div class="card-body text-center"><h6 class="mb-0 text-success">✏️ Конструктор планів</h6></div>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-      <a href="{{ url_for('v2_builder.ready_list') }}" class="text-decoration-none">
-        <div class="card shadow-sm h-100">
-          <div class="card-body text-center"><h6 class="mb-0">✅ Готові V2</h6></div>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-      <a href="{{ url_for('v2_builder.approved_list') }}" class="text-decoration-none">
-        <div class="card shadow-sm h-100">
-          <div class="card-body text-center"><h6 class="mb-0">🗂️ Затверджені V2</h6></div>
-        </div>
-      </a>
-    </div>
-    <div class="col-md-6 col-lg-3">
-      <a href="{{ url_for('v2_builder.summary') }}" class="text-decoration-none">
-        <div class="card shadow-sm h-100">
-          <div class="card-body text-center"><h6 class="mb-0">📊 Зведення V2</h6></div>
-        </div>
-      </a>
-    </div>
-  </div>
-  <div class="text-muted small mt-2">Попередня версія планів залишається доступною нижче.</div>
-</div>
-{% endif %}
+{% if modern %}
+<nav class="erp-home-grid erp-plans-grid" aria-label="Розділи планування">
+  {{ plan_tile('constructor', 'Конструктор планів', 'Індивідуальні технології та шаблони.', url_for('v2_builder.index')) }}
+  {{ plan_tile('ready', 'Готові плани', 'Перевірка, редагування та затвердження.', url_for('v2_builder.ready_list')) }}
+  {{ plan_tile('approved', 'Затверджені плани', 'Перегляд затверджених технологій.', url_for('v2_builder.approved_list')) }}
+  {{ plan_tile('needs', 'Зведена потреба ТМЦ', 'Потреба в матеріалах з урахуванням фасування.', url_for('v2_builder.summary')) }}
+</nav>
+{% else %}
 <div class="container mt-4">
   <div class="row g-3">
 
@@ -91,4 +65,5 @@
 
   </div>
 </div>
+{% endif %}
 {% endblock %}

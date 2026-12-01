@@ -73,7 +73,7 @@ def require_v2_enabled():
         return None
     if (current_app.config.get("AGROERP_V2_PREVIEW") or
             current_app.config.get("AGROERP_V2_PRODUCTION_ENABLED")):
-        abort(503, description="V2 database does not match the authorized mode.")
+        abort(503, description="База даних планування не відповідає дозволеному режиму.")
     abort(404)
 
 

@@ -637,6 +637,43 @@ class V2ReportsTests(unittest.TestCase):
             plan.id, "return-to-draft", csrf_token=token
         ).status_code, 409)
 
+    def test_main_planning_hub_and_retired_legacy_routes(self):
+        # Test the production retirement switch on disposable SQLite while
+        # the separately gated preview blueprint serves modern pages.
+        plan = self.created()
+        self.app.config["AGROERP_V2_PRODUCTION_ENABLED"] = True
+        html = self.client.get("/plans/").get_data(as_text=True)
+        self.assertEqual(html.count('class="erp-home-tile"'), 4)
+        self.assertEqual(html.count('class="erp-home-icon"'), 4)
+        for path in ("/v2/plans/", "/v2/plans/ready", "/v2/plans/approved", "/v2/plans/summary"):
+            self.assertIn(f'href="{path}"', html)
+        for path in ("/new_plans/", "/plans/ready/", "/approved_plans/", "/plans/summary/"):
+            self.assertNotIn(f'href="{path}"', html)
+        self.assertNotIn(" V2", html)
+        for old, new in (("/new_plans/", "/v2/plans/"),
+                         ("/plans/ready/", "/v2/plans/ready"),
+                         ("/approved_plans/", "/v2/plans/approved"),
+                         ("/plans/summary/", "/v2/plans/summary")):
+            result = self.client.get(old)
+            self.assertEqual(result.status_code, 302)
+            self.assertTrue(result.location.endswith(new))
+        self.activate_demo_admin()
+        count = Plan.query.count()
+        self.assertEqual(self.client.post(f"/plans/ready/delete/{plan.id}").status_code, 410)
+        self.assertEqual(self.client.post(f"/new_plans/create/{self.ids['legacy_field']}").status_code, 410)
+        self.assertEqual(self.client.post("/plans/ready/bulk_approve").status_code, 410)
+        self.assertEqual(Plan.query.count(), count)
+        for path in ("/v2/plans/", "/v2/plans/select/single", "/v2/plans/select/bulk",
+                     "/v2/plans/ready", "/v2/plans/approved", "/v2/plans/summary",
+                     f"/v2/plans/plan/{plan.id}", self.endpoint()):
+            result = self.client.get(path)
+            self.assertEqual(result.status_code, 200, path)
+            title = re.search(r"<title>(.*?)</title>", result.get_data(as_text=True), re.S)
+            self.assertIsNotNone(title)
+            self.assertNotIn(" V2", title.group(1))
+        self.assertEqual(self.client.get("/v2/plans/").get_data(as_text=True).count('class="erp-home-tile"'), 2)
+        self.assertNotIn("V2", self.client.get("/v2/plans/summary/pdf").headers["Content-Disposition"])
+
     def test_existing_legacy_plans_never_join_v2_reports(self):
         plan = self.created()
         self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)

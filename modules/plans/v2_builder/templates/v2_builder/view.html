@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}План V2 №{{ plan.id }} — {{ label.field }}{% endblock %}
-{% block header %}🌱 План поля {{ label.field }}{% endblock %}
+{% block title %}План №{{ plan.id }} — {{ label.field }}{% endblock %}
+{% block header %}План поля {{ label.field }}{% endblock %}
 {% block content %}
   <nav class="d-flex gap-2 flex-wrap mb-3">
     <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← Усі поля</a>
@@ -11,7 +11,7 @@
   </nav>
   {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning small">
-    Тестова копія V2. Плани та підсумки не передаються в робочу базу AgroERP.
+    Тестова копія. Плани та підсумки не передаються в робочу базу AgroERP.
   </div>
   {% endif %}
   <div class="row g-2 mb-3">
