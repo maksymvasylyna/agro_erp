@@ -5,6 +5,7 @@ on:
     paths:
       - "modules/plans/v2_builder/**"
       - "static/js/v2_ready_dashboard.js"
+      - "tests/test_v2_ready_dashboard.js"
       - "tests/test_plan_v2_reports.py"
       - "wsgi_v2_preview.py"
       - ".github/workflows/planning-v2-reports-tests.yml"
@@ -12,6 +13,8 @@ on:
     branches: [main]
     paths:
       - "modules/plans/v2_builder/**"
+      - "static/js/v2_ready_dashboard.js"
+      - "tests/test_v2_ready_dashboard.js"
       - "tests/test_plan_v2_reports.py"
       - ".github/workflows/planning-v2-reports-tests.yml"
   workflow_dispatch:
@@ -31,7 +34,9 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements.txt
       - name: Validate dashboard JavaScript
-        run: node --check static/js/v2_ready_dashboard.js
+        run: |
+          node --check static/js/v2_ready_dashboard.js
+          node tests/test_v2_ready_dashboard.js
       - name: Test V2 transitions, PDF, aggregation, source/units, legacy separation
         env:
           DATABASE_URL: "sqlite:///:memory:"

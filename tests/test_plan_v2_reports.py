@@ -253,6 +253,67 @@ class V2ReportsTests(unittest.TestCase):
         self.assertNotIn("data-ready-row", html)
         self.assertEqual(Plan.query.count(), 2)
 
+    def test_both_dashboards_have_nested_collapsed_clusters_and_company_progress(self):
+        from html.parser import HTMLParser
+        from modules.reference.clusters.models import Cluster
+        from modules.reference.companies.models import Company
+
+        # Move one existing seasonal field into a second cluster/company.
+        record = FieldSeason.query.filter_by(field_id=self.ids["legacy_field"],
+                                             season_id=self.ids["season"]).one()
+        other_cluster = Cluster(name="ZZ TEST кластер")
+        other_company = Company(name="ZZ TEST господарство", cluster=other_cluster)
+        db.session.add_all([other_cluster, other_company])
+        db.session.flush()
+        record.cluster_id = other_cluster.id
+        record.company_id = other_company.id
+        db.session.commit()
+        p1 = self.created()
+        p2 = self.created(field_id=self.ids["legacy_field"])
+        for plan in (p1, p2):
+            self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        self.assertEqual(self.post_action(p1.id, "approve").status_code, 302)
+
+        class Hierarchy(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.clusters = []
+                self.companies = []
+                self.rows = []
+            def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                if tag == "details":
+                    kind = ("cluster" if "data-ready-cluster" in a else
+                            "company" if "data-ready-company" in a else "other")
+                    self.stack.append((kind, a))
+                    if kind == "cluster":
+                        self.clusters.append(a)
+                    elif kind == "company":
+                        self.companies.append((self.stack[-2][1], a))
+                if tag == "tr" and "data-ready-row" in a:
+                    self.rows.append((self.stack[-1][0], a["data-field-id"]))
+            def handle_endtag(self, tag):
+                if tag == "details":
+                    self.stack.pop()
+
+        for stage, field_id in (("ready", self.ids["legacy_field"]),
+                                ("approved", self.ids["field"])):
+            html = self.client.get(f"/v2/plans/{stage}").get_data(as_text=True)
+            parsed = Hierarchy()
+            parsed.feed(html)
+            self.assertEqual(len(parsed.clusters), 2)
+            self.assertEqual(len(parsed.companies), 2)
+            self.assertTrue(all("open" not in a for a in parsed.clusters))
+            for parent, child in parsed.companies:
+                self.assertNotIn("open", child)
+                self.assertEqual(parent["data-cluster"], child["data-cluster"])
+            self.assertEqual(parsed.rows, [("company", str(field_id))])
+            self.assertEqual(html.count("data-cluster-progress"), 2)
+            self.assertEqual(html.count("data-cluster-company-count"), 2)
+            self.assertIn("2 / " + ("2" if stage == "ready" else "1"), html)
+
     def test_approved_bulk_unlock_is_atomic_admin_season_and_csrf_protected(self):
         bulk = "/v2/plans/approved/bulk"
         p1 = self.created()

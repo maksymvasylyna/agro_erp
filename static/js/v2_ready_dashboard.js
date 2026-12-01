@@ -67,7 +67,13 @@
       g.el.querySelector("[data-no-ready]").hidden=!!n;
       g.el.querySelector("[data-ready-table]").hidden=!n;
     });
-    clusters.forEach(c=>c.hidden=![...c.querySelectorAll("[data-ready-company]")].some(g=>!g.classList.contains("d-none")));
+    clusters.forEach(c=>{
+      const list = visible.filter(f=>f.group.cluster===c.dataset.cluster);
+      const companyCount = new Set(list.map(f=>f.group.company)).size;
+      c.classList.toggle("d-none", !list.length);
+      c.querySelector("[data-cluster-company-count]").textContent = companyCount;
+      progress(c.querySelector("[data-cluster-progress]"),list);
+    });
     document.getElementById("ready-empty").hidden=!!visible.length;
     progress(document.getElementById("ready-overall"),visible);
     totals();
