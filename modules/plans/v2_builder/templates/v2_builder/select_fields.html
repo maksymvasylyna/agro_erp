@@ -1,27 +1,56 @@
 {% extends "base.html" %}
-{% block title %}Вибір полів V2{% endblock %}
-{% block header %}{{ 'Плани за шаблоном' if mode == 'bulk' else 'План по полю' }}{% endblock %}
+{% from "base.html" import erp_navigation %}
+{% block title %}Вибір полів за шаблоном V2{% endblock %}
+{% block header %}Створення планів за шаблоном{% endblock %}
 {% block content %}
-<nav class="d-flex gap-2 mb-3"><a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← Нові плани</a><a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a><a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a></nav>
-<p>Сезон {{ active_year }}. Доступні лише поля без плану. {% if mode == 'bulk' %}Оберіть потрібні поля. Перше поле автоматично визначить культуру шаблону.{% endif %}</p>
-<div class="row g-2 mb-3">
-{% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
-<div class="col-md-4"><label class="form-label" for="v2-filter-{{ key }}">{{ label }}</label><select id="v2-filter-{{ key }}" class="form-select"><option value="">Усі</option></select></div>
-{% endfor %}
+{{ erp_navigation(url_for('v2_builder.index'), url_for('index')) }}
+<p class="text-muted small">Сезон {{ active_year }}. Розгорніть підприємство та оберіть поля без технологічного плану. Перше поле автоматично визначить культуру шаблону.</p>
+<div class="erp-reference-page">
+  <div class="row g-3 mb-4">
+    {% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
+    <div class="col-md-4">
+      <label class="form-label" for="v2-filter-{{ key }}">{{ label }}</label>
+      <select id="v2-filter-{{ key }}" class="form-select"><option value="">Усі</option></select>
+    </div>
+    {% endfor %}
+  </div>
+  <form method="post" action="{{ url_for('v2_builder.bulk_select') }}" id="v2-selection" data-mode="bulk">
+    {{ form.hidden_tag() }}
+    <input type="hidden" name="season_id" value="{{ season.id }}">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2">
+      <label class="form-check mb-0"><input class="form-check-input" type="checkbox" id="v2-select-all" disabled> Обрати всі відфільтровані</label>
+      <strong id="v2-selection-total" style="color:var(--erp-navy)" aria-live="polite">0 полів · 0.00 га</strong>
+    </div>
+    <p id="v2-selection-hint" class="small text-muted" aria-live="polite"></p>
+    <div class="d-grid gap-2 mb-3">
+      {% for group in rows|groupby('company_id')|sort(attribute='list.0.company.name') %}
+      <details class="card erp-form-card" data-company-group>
+        <summary class="px-3 py-3 fw-semibold text-break" style="color:var(--erp-navy)">
+          <span class="ms-1">{{ group.list[0].company.name }}</span>
+          <span class="float-end text-muted small fw-normal ms-3" data-company-count>{{ group.list|length }} полів</span>
+        </summary>
+        <div class="table-responsive px-3 pb-3">
+          <table class="table erp-reference-table table-hover table-bordered align-middle mb-0">
+            <thead><tr><th>Вибір</th><th>Кластер</th><th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th></tr></thead>
+            <tbody>
+            {% for row in group.list %}
+            <tr data-select-row data-cluster="{{ row.cluster_id }}" data-cluster-name="{{ row.cluster.name }}" data-company="{{ row.company_id }}" data-company-name="{{ row.company.name }}" data-culture="{{ row.plantings[0].culture_id }}" data-culture-name="{{ row.plantings[0].culture.name }}" data-area="{{ row.area }}">
+              <td><input class="form-check-input" type="checkbox" name="field_ids" value="{{ row.field_id }}" {% if season.is_closed %}disabled{% endif %} aria-label="{{ row.field.name }}"></td>
+              <td>{{ row.cluster.name }}</td><td class="fw-semibold">{{ row.field.name }}</td><td>{{ row.plantings[0].culture.name }}</td><td class="text-end">{{ row.area|v2_number }}</td>
+            </tr>
+            {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {% endfor %}
+      <p id="v2-bulk-empty" class="alert alert-light border mb-0" {% if rows %}hidden{% endif %}>Доступних полів за обраними фільтрами немає.</p>
+    </div>
+    {% if not season.is_closed %}
+    <div class="text-end"><button class="btn btn-success" id="v2-continue" disabled>Продовжити до шаблону</button></div>
+    {% endif %}
+  </form>
 </div>
-<form method="post" action="{{ url_for('v2_builder.bulk_select') }}" id="v2-selection" data-mode="{{ mode }}">
-{{ form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}">
-{% if mode == 'bulk' %}<div class="d-flex gap-3 mb-2"><label><input type="checkbox" id="v2-select-all" disabled> Обрати всі відфільтровані</label><strong id="v2-selection-total">0 полів · 0.00 га</strong></div><p id="v2-selection-hint" class="small text-muted" aria-live="polite"></p>{% endif %}
-<div class="table-responsive"><table class="table table-hover table-bordered"><thead><tr>{% if mode == 'bulk' %}<th>Вибір</th>{% endif %}<th>Кластер</th><th>Підприємство</th><th>Поле</th><th>Культура</th><th>Площа, га</th>{% if mode == 'single' %}<th>Дія</th>{% endif %}</tr></thead><tbody>
-{% for row in rows %}
-<tr data-select-row data-cluster="{{ row.cluster_id }}" data-cluster-name="{{ row.cluster.name }}" data-company="{{ row.company_id }}" data-company-name="{{ row.company.name }}" data-culture="{{ row.plantings[0].culture_id }}" data-culture-name="{{ row.plantings[0].culture.name }}" data-area="{{ row.area }}">
-{% if mode == 'bulk' %}<td><input type="checkbox" name="field_ids" value="{{ row.field_id }}" {% if season.is_closed %}disabled{% endif %} aria-label="{{ row.field.name }}"></td>{% endif %}
-<td>{{ row.cluster.name }}</td><td>{{ row.company.name }}</td><td>{{ row.field.name }}</td><td>{{ row.plantings[0].culture.name }}</td><td>{{ row.area|v2_number }}</td>{% if mode == 'single' %}<td>{% if not season.is_closed %}<a class="btn btn-sm btn-primary" href="{{ url_for('v2_builder.field_builder', field_id=row.field_id) }}">Створити план</a>{% endif %}</td>{% endif %}
-</tr>
-{% else %}<tr><td colspan="7">Доступних полів немає.</td></tr>{% endfor %}
-</tbody></table></div>
-{% if mode == 'bulk' and not season.is_closed %}<button class="btn btn-success" id="v2-continue" disabled>Продовжити до шаблону</button>{% endif %}
-</form>
-<noscript><p>Для фільтрації та масового вибору потрібен JavaScript.</p></noscript>
+<noscript><p class="small text-muted">Підприємства можна розгортати без JavaScript; для фільтрації та масового вибору він потрібен.</p></noscript>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/v2_field_selection.js', v='2') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/v2_field_selection.js', v='4') }}" defer></script>{% endblock %}

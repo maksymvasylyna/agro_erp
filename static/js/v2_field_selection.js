@@ -8,8 +8,8 @@
   const all = document.getElementById("v2-select-all");
   const next = document.getElementById("v2-continue");
   const hint = document.getElementById("v2-selection-hint");
-  const groups = bulk ? [] : [...form.querySelectorAll("[data-company-group]")];
-  const empty = document.getElementById("v2-single-empty");
+  const groups = [...form.querySelectorAll("[data-company-group]")];
+  const empty = document.getElementById(bulk ? "v2-bulk-empty" : "v2-single-empty");
   const matches = (r, ks) => ks.every(k => !controls[k].value || r.dataset[k] === controls[k].value);
   const input = r => r.querySelector("input");
   const eligible = () => rows.filter(r => !r.hidden && !input(r).disabled);
@@ -44,16 +44,14 @@
         if (i.disabled) i.checked = false;
       }
     });
-    if (!bulk) {
-      groups.forEach(group => {
-        const count = [...group.querySelectorAll("[data-select-row]")].filter(r => !r.hidden).length;
-        group.hidden = count === 0;
-        // Bootstrap .card sets display:flex; explicitly hide filtered groups.
-        group.classList.toggle("d-none", count === 0);
-        group.querySelector("[data-company-count]").textContent = count + " полів";
-      });
-      if (empty) empty.hidden = rows.some(r => !r.hidden);
-    }
+    groups.forEach(group => {
+      const count = [...group.querySelectorAll("[data-select-row]")].filter(r => !r.hidden).length;
+      group.hidden = count === 0;
+      // Bootstrap .card sets display:flex; explicitly hide filtered groups.
+      group.classList.toggle("d-none", count === 0);
+      group.querySelector("[data-company-count]").textContent = count + " полів";
+    });
+    if (empty) empty.hidden = rows.some(r => !r.hidden);
     totals();
   }
   keys.forEach(k => controls[k].addEventListener("change", () => {
