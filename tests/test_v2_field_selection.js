@@ -18,7 +18,7 @@ function setup(closed=false,mode="bulk") {
       querySelector(){return count;}});
   });
   const els={"v2-selection":element({dataset:{mode},querySelectorAll(selector){return selector==="[data-company-group]"?groups:rows;}}),
-    "v2-single-empty":element(),
+    "v2-single-empty":element(),"v2-bulk-empty":element(),
     "v2-filter-cluster":select(),"v2-filter-company":select(),"v2-filter-culture":select(),
     "v2-select-all":element(),"v2-selection-total":element(),"v2-selection-hint":element()};
   if(!closed) els["v2-continue"]=element();
@@ -56,4 +56,22 @@ assert.ok(single.groups[2].hidden&&single.groups[2].classes.has("d-none"));
 single.els["v2-filter-culture"].value="";single.els["v2-filter-culture"].fire("change");
 assert.ok(single.groups.every(g=>!g.hidden&&!g.classes.has("d-none")));
 assert.equal(single.groups[1].count.textContent,"2 полів");
-console.log("PASS: initial checkboxes, automatic crop, select all, reset and closed-season guard");
+const bulk = setup();
+assert.ok(bulk.groups.every(g=>!g.open&&!g.hidden));
+assert.equal(bulk.groups[1].count.textContent,"2 полів");
+bulk.groups[0].open=true;
+cb(bulk.rows[0]).checked=true;cb(bulk.rows[0]).fire("change");
+assert.equal(bulk.els["v2-filter-culture"].value,"1");
+assert.ok(bulk.groups[2].hidden&&bulk.groups[2].classes.has("d-none"));
+assert.equal(bulk.groups[1].count.textContent,"1 полів");
+bulk.els["v2-select-all"].checked=true;bulk.els["v2-select-all"].fire("change");
+assert.equal(bulk.els["v2-selection-total"].textContent,"2 полів · 30.00 га");
+// A matching enterprise remains selectable even while collapsed.
+assert.equal(bulk.groups[1].open,false);
+assert.equal(cb(bulk.rows[1]).checked,true);
+bulk.groups[0].open=false;bulk.groups[1].open=true;
+assert.equal(cb(bulk.rows[0]).checked,true);
+bulk.els["v2-filter-culture"].value="";bulk.els["v2-filter-culture"].fire("change");
+assert.ok(bulk.groups.every(g=>!g.hidden&&!g.classes.has("d-none")));
+assert.ok(bulk.rows.every(r=>!cb(r).checked));
+console.log("PASS: collapsed company groups, cross-company select all, automatic crop, reset and closed-season guard");

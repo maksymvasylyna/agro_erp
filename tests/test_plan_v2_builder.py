@@ -158,7 +158,7 @@ class V2BuilderTests(unittest.TestCase):
         for path in ("/v2/plans/ready", "/v2/plans/approved", "/v2/plans/summary"):
             self.assertNotIn(f'href="{path}"', html)
 
-    def test_single_selection_groups_fields_and_preserves_bulk_screen(self):
+    def test_single_and_bulk_selection_group_fields_with_standard_navigation(self):
         page = self.client.get("/v2/plans/select/single")
         self.assertEqual(page.status_code, 200)
         html = page.get_data(as_text=True)
@@ -177,8 +177,21 @@ class V2BuilderTests(unittest.TestCase):
         for field in (self.ids["field"], self.ids["legacy_field"]):
             self.assertIn(f'href="/v2/plans/field/{field}"', html)
         bulk = self.client.get("/v2/plans/select/bulk").get_data(as_text=True)
-        self.assertNotIn("data-company-group", bulk)
-        self.assertIn('name="field_ids"', bulk)
+        bulk_groups = re.findall(r'<details[^>]*data-company-group[^>]*>', bulk)
+        self.assertEqual(len(bulk_groups), 1)
+        self.assertNotIn(" open", bulk_groups[0])
+        self.assertIn("TEST V2 господарство", bulk)
+        self.assertIn("2 полів", bulk)
+        self.assertEqual(bulk.count('name="field_ids"'), 2)
+        bulk_nav = re.search(r'<nav class="erp-page-nav[^>]*>(.*?)</nav>', bulk, re.S)
+        self.assertIsNotNone(bulk_nav)
+        self.assertEqual(re.findall(r'href="([^"]+)"', bulk_nav.group(1)), ["/v2/plans/", "/"])
+        self.assertNotIn('href="/v2/plans/summary"', bulk)
+        for key in ("cluster", "company", "culture"):
+            self.assertIn(f'id="v2-filter-{key}"', bulk)
+        self.assertIn('id="v2-select-all"', bulk)
+        self.assertIn('id="v2-selection-total"', bulk)
+        self.assertIn('action="/v2/plans/bulk/select"', bulk)
 
     def test_new_editor_lists_actual_season_crop_and_reuses_picker(self):
         home = self.client.get("/v2/plans/").get_data(as_text=True)
