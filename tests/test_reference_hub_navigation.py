@@ -33,6 +33,27 @@ class ReferenceHubNavigationTests(unittest.TestCase):
             self.assertEqual(html.count('class="card h-100 border-0 tile-card position-relative"'), 14)
             self.assertEqual(html.count('class="stretched-link"'), 14)
 
+    def test_home_redesign_preserves_all_six_links_and_season_controls(self):
+        from flask import url_for
+        endpoints = ["structure.index", "plans.hub", "purchases.index",
+                     "reference.index", "requests.index", "warehouse.index"]
+        with self.app.test_request_context():
+            links = [url_for(endpoint) for endpoint in endpoints]
+        with self.app.test_client() as client:
+            page = client.get("/")
+            self.assertEqual(page.status_code, 200)
+            html = page.get_data(as_text=True)
+            self.assertIn('class="erp-home-page"', html)
+            self.assertIn("css/home.css", html)
+            self.assertIn('id="global-season-select"', html)
+            self.assertIn("Agribusiness Needs &amp; Network Assistant", html)
+            self.assertEqual(html.count('class="erp-home-tile"'), 6)
+            for link in links:
+                self.assertIn(f'href="{link}"', html)
+            reference = client.get("/reference").get_data(as_text=True)
+            self.assertNotIn('class="erp-home-page"', reference)
+            self.assertNotIn("css/home.css", reference)
+
     def test_all_existing_reference_links_are_kept(self):
         with self.app.test_request_context():
             # Calculate exact paths from blueprint routes instead of assuming

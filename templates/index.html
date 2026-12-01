@@ -1,86 +1,59 @@
 {% extends 'base.html' %}
 {% from 'base.html' import erp_season_controls with context %}
 
-{% block title %}Головна{% endblock %}
-{% block header %}🏠 Agribusiness Needs & Network Assistant{% endblock %}
+{% macro home_icon(kind) -%}
+<svg class="erp-home-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% if kind == 'fields' %}
+  <path d="M4 32c12-9 25-9 40-1M5 40c10-11 24-14 39-9M18 44c7-11 16-14 26-13M31 44c3-6 8-10 13-13"/>
+  <path class="home-gold" d="M24 26V11m0 10C14 21 10 15 10 9c9 0 14 4 14 12Zm0 0C34 21 38 15 38 9c-9 0-14 4-14 12ZM24 11c-5-4-5-8 0-11 5 3 5 7 0 11Z" transform="translate(0 2)"/>
+{% elif kind == 'plans' %}
+  <rect x="9" y="9" width="30" height="35" rx="4"/><rect x="17" y="5" width="14" height="8" rx="3" fill="var(--home-card)"/><path d="M25 22h8m-8 10h8"/><path class="home-gold" d="m15 21 3 3 5-6m-8 13 3 3 5-6"/>
+{% elif kind == 'purchase' %}
+  <path d="M4 9h6l6 23h23l5-17H12"/><path class="home-gold" d="M16 20h25"/><circle cx="19" cy="40" r="3"/><circle cx="35" cy="40" r="3"/>
+{% elif kind == 'reference' %}
+  <path d="M42 7H12a7 7 0 0 0 0 14h30m-3-14v14M42 21H12a7 7 0 0 0 0 14h30m-3-14v14M42 35H12a5 5 0 0 0 0 10h30m-3-10v10"/><path class="home-gold" d="M23 23v17l5-4 5 4V23"/>
+{% elif kind == 'requests' %}
+  <path d="M30 41H10a4 4 0 0 1-4-4V8a4 4 0 0 1 4-4h18l9 9v9M28 4v9h9M13 17h15M13 24h13M13 31h9"/><circle class="home-gold" cx="35" cy="34" r="11"/><path class="home-gold" d="m30 34 4 4 7-8"/>
+{% elif kind == 'warehouse' %}
+  <path d="M4 43V17L24 5l20 12v26M4 43h40"/><path class="home-gold" d="M12 32h12v11H12Zm12 0h12v11H24Zm-6-11h12v11H18Zm0 11v4m12-4v4m-6-15v4"/>
+{% endif %}
+</svg>
+{%- endmacro %}
 
+{% block title %}Головна · AgroERP{% endblock %}
+{% block body_attributes %} class="erp-home-page"{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">{% endblock %}
+{% block header %}Головна{% endblock %}
 {% block topbar_left %}
+  <div class="erp-home-brand">
+    <svg viewBox="0 0 32 40" aria-hidden="true" focusable="false" class="erp-home-mark" fill="currentColor">
+      <path d="M16 2c-8 6-8 12 0 18 8-6 8-12 0-18ZM3 12c0 10 4 15 12 16C15 18 11 14 3 12Zm26 0c-8 2-12 6-12 16 8-1 12-6 12-16ZM3 24c0 9 5 14 12 15V28C9 28 6 26 3 24Zm26 0c-3 2-6 4-12 4v11c7-1 12-6 12-15Z"/>
+    </svg>
+    <span class="erp-home-wordmark">AgroERP</span>
+    <span class="erp-home-tagline">Agribusiness Needs &amp; Network Assistant</span>
+  </div>
   {{ erp_season_controls(seasons, active_year, url_for('fields.select_season'), none, url_for('index')) }}
 {% endblock %}
 
 {% block content %}
-<div class="row row-cols-1 row-cols-md-2 g-4">
-
-  <!-- 1. Структура посівних площ -->
-  <div class="col">
-    <div class="card h-100 border-0 tile-card position-relative">
-      <div class="card-body p-4">
-        <div class="tile-emoji mb-2">🌾</div>
-        <h5 class="card-title mb-1">Структура посівних площ</h5>
-        <div class="tile-subtle small">Поля, культури, площі та розподіл.</div>
-      </div>
-      <a class="stretched-link" href="{{ url_for('structure.index') }}" aria-label="Відкрити розділ Структура посівних площ"></a>
-    </div>
-  </div>
-
-  <!-- 2. Плани -->
-  <div class="col">
-    <div class="card h-100 border-0 tile-card position-relative">
-      <div class="card-body p-4">
-        <div class="tile-emoji mb-2">📋</div>
-        <h5 class="card-title mb-1">Плани</h5>
-        <div class="tile-subtle small">Нові, готові, затверджені; PDF-експорт.</div>
-      </div>
-      <a class="stretched-link" href="{{ url_for('plans.hub') }}" aria-label="Відкрити розділ Плани"></a>
-    </div>
-  </div>
-
-  <!-- 3. Закупівля -->
-  <div class="col">
-    <div class="card h-100 border-0 tile-card position-relative">
-      <div class="card-body p-4">
-        <div class="tile-emoji mb-2">🛒</div>
-        <h5 class="card-title mb-1">Закупівля</h5>
-        <div class="tile-subtle small">Зведена потреба, узгодження, контроль.</div>
-      </div>
-      <a class="stretched-link" href="{{ url_for('purchases.index') }}" aria-label="Відкрити розділ Закупівля"></a>
-    </div>
-  </div>
-
-  <!-- 4. Довідники -->
-  <div class="col">
-    <div class="card h-100 border-0 tile-card position-relative">
-      <div class="card-body p-4">
-        <div class="tile-emoji mb-2">📚</div>
-        <h5 class="card-title mb-1">Довідники</h5>
-        <div class="tile-subtle small">Культури, продукти, одиниці, компанії…</div>
-      </div>
-      <a class="stretched-link" href="{{ url_for('reference.index') }}" aria-label="Відкрити розділ Довідники"></a>
-    </div>
-  </div>
-
-  <!-- 5. Заявки -->
-  <div class="col">
-    <div class="card h-100 border-0 tile-card position-relative">
-      <div class="card-body p-4">
-        <div class="tile-emoji mb-2">🧩</div>
-        <h5 class="card-title mb-1">Заявки</h5>
-        <div class="tile-subtle small">Закупівля · Відвантаження · Повернення</div>
-      </div>
-      <!-- ведемо прямо на форму заявки, яка вже існує у needs -->
-      <a class="stretched-link" href="{{ url_for('requests.index') }}" aria-label="Відкрити розділ Заявки"></a>
-    </div>
-  </div>
-  <div class="col">
-    <div class="card h-100 border-0 tile-card position-relative">
-      <div class="card-body p-4">
-        <div class="tile-emoji mb-2">🏬</div>
-        <h5 class="card-title mb-1">Склад</h5>
-        <div class="tile-subtle small">Закупівля · Відвантаження · Повернення</div>
-      </div>
-      <a class="stretched-link" href="{{ url_for('warehouse.index') }}" aria-label="Відкрити Центральний склад"></a>
-    </div>
-  </div>
-
-</div>
+  {% set tiles = [
+    ('fields', 'Структура посівних площ', 'Поля, культури, площі та розподіл.', 'structure.index'),
+    ('plans', 'Плани', 'Нові, готові, затверджені; PDF-експорт.', 'plans.hub'),
+    ('purchase', 'Закупівля', 'Зведена потреба, узгодження, контроль.', 'purchases.index'),
+    ('reference', 'Довідники', 'Культури, продукти, одиниці, компанії.', 'reference.index'),
+    ('requests', 'Заявки', 'Закупівля · Відвантаження · Повернення', 'requests.index'),
+    ('warehouse', 'Склад', 'Закупівля · Відвантаження · Повернення', 'warehouse.index')
+  ] %}
+  <nav class="erp-home-grid" aria-label="Розділи AgroERP">
+    {% for kind, label, description, endpoint in tiles %}
+      <a class="erp-home-tile" href="{{ url_for(endpoint) }}" aria-label="Відкрити розділ {{ label }}">
+        {{ home_icon(kind) }}
+        <h2>{{ label }}</h2>
+        <div class="erp-home-tile-bottom">
+          <p>{{ description }}</p>
+          <svg class="erp-home-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12h15m-6-6 6 6-6 6"/></svg>
+        </div>
+      </a>
+    {% endfor %}
+  </nav>
 {% endblock %}
