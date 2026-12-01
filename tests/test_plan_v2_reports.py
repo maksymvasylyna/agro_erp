@@ -172,6 +172,45 @@ class V2ReportsTests(unittest.TestCase):
         self.assertIn("TEST-V2-101", self.client.get("/v2/plans/select/single").get_data(as_text=True))
         self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
 
+    def test_ready_dashboard_progress_and_atomic_bulk_actions(self):
+        url = "/v2/plans/ready"
+        bulk = url + "/bulk"
+        data = {"season_id": str(self.ids["season"])}
+        empty = self.client.get(url).get_data(as_text=True)
+        self.assertIn("2 / 0", empty)
+        self.assertIn("Готових планів немає.", empty)
+        self.assertIn("data-ready-company", empty)
+        self.assertNotIn("data-ready-row", empty)
+        p1 = self.created()
+        p2 = self.created(field_id=self.ids["legacy_field"])
+        self.assertEqual(self.post_action(p1.id, "submit").status_code, 302)
+        self.assertEqual(self.post_action(p2.id, "submit").status_code, 302)
+        ids = [str(p1.id), str(p2.id)]
+        self.assertEqual(self.client.post(bulk, data={**data,"plan_ids":ids,"action":"approve"}).status_code,403)
+        self.activate_demo_admin()
+        html = self.client.get(url).get_data(as_text=True)
+        self.assertIn("2 / 2", html)
+        self.assertEqual(html.count("data-ready-row"),2)
+        self.assertIn('action="/v2/plans/ready/bulk"',html)
+        self.assertIn('form="ready-bulk"',html)
+        self.assertEqual(self.client.post(bulk,data={**data,"plan_ids":[ids[0],"999999"],"action":"approve"}).status_code,404)
+        self.assertFalse(p1.is_approved)
+        self.assertEqual(self.client.post(bulk,data={**data,"plan_ids":ids,"action":"approve"}).status_code,302)
+        self.assertTrue(p1.is_approved and p2.is_approved)
+        html = self.client.get(url).get_data(as_text=True)
+        self.assertIn("2 / 2",html)
+        self.assertIn("Затверджені: 2",html)
+        self.assertNotIn("data-ready-row",html)
+        self.assertEqual(self.post_action(p1.id,"unlock").status_code,302)
+        self.assertEqual(self.client.post(bulk,data={**data,"plan_ids":ids,"action":"delete"}).status_code,409)
+        self.assertEqual(Plan.query.count(),2)
+        self.assertEqual(self.post_action(p2.id,"unlock").status_code,302)
+        self.assertEqual(self.client.post(bulk,data={**data,"plan_ids":ids,"action":"delete"}).status_code,302)
+        self.assertEqual(Plan.query.count(),0)
+        self.assertEqual(PlanOperation.query.count(),0)
+        self.assertEqual(PlanMaterial.query.count(),0)
+        self.assertIn("2 / 0",self.client.get(url).get_data(as_text=True))
+
     def test_needs_default_only_approved_and_all_counts_once(self):
         payload = self.payload(
             self.operation(
