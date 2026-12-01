@@ -17,13 +17,20 @@ function setup(closed=false,mode="bulk") {
       querySelectorAll(){return rows.filter(r=>r.dataset.company===company);},
       querySelector(){return count;}});
   });
-  const els={"v2-selection":element({dataset:{mode},querySelectorAll(selector){return selector==="[data-company-group]"?groups:rows;}}),
+  const clusters = ["1","2"].map(cluster => {
+    const count = element(), classes = new Set();
+    return element({open:false,count,classes,
+      classList:{toggle(k,on){if(on)classes.add(k);else classes.delete(k);}},
+      querySelectorAll(){return rows.filter(r=>r.dataset.cluster===cluster);},
+      querySelector(){return count;}});
+  });
+  const els={"v2-selection":element({dataset:{mode},querySelectorAll(selector){return selector==="[data-company-group]"?groups:selector==="[data-cluster-group]"?clusters:rows;}}),
     "v2-single-empty":element(),"v2-bulk-empty":element(),
     "v2-filter-cluster":select(),"v2-filter-company":select(),"v2-filter-culture":select(),
     "v2-select-all":element(),"v2-selection-total":element(),"v2-selection-hint":element()};
   if(!closed) els["v2-continue"]=element();
   vm.runInNewContext(source,{document:{getElementById:id=>els[id]},Option:function(n,v){this.text=n;this.value=v;}});
-  return {rows,els,groups};
+  return {rows,els,groups,clusters};
 }
 let {rows,els}=setup();
 const cb=r=>r.querySelector("input");
@@ -74,4 +81,26 @@ assert.equal(cb(bulk.rows[0]).checked,true);
 bulk.els["v2-filter-culture"].value="";bulk.els["v2-filter-culture"].fire("change");
 assert.ok(bulk.groups.every(g=>!g.hidden&&!g.classes.has("d-none")));
 assert.ok(bulk.rows.every(r=>!cb(r).checked));
-console.log("PASS: collapsed company groups, cross-company select all, automatic crop, reset and closed-season guard");
+for (const mode of ["single","bulk"]) {
+  const s = setup(false,mode);
+  assert.ok(s.clusters.every(c=>!c.open&&!c.hidden));
+  assert.equal(s.clusters[0].count.textContent,"3 полів · 2 підпр.");
+  assert.equal(s.clusters[1].count.textContent,"1 полів · 1 підпр.");
+  s.clusters[0].open=true;
+  s.els["v2-filter-culture"].value="1";s.els["v2-filter-culture"].fire("change");
+  assert.equal(s.clusters[0].count.textContent,"2 полів · 2 підпр.");
+  assert.ok(s.clusters[1].hidden&&s.clusters[1].classes.has("d-none"));
+  assert.equal(s.clusters[0].open,true);
+  s.els["v2-filter-company"].value="2";s.els["v2-filter-company"].fire("change");
+  assert.equal(s.clusters[0].count.textContent,"1 полів · 1 підпр.");
+  s.els["v2-filter-company"].value="";s.els["v2-filter-company"].fire("change");
+  s.els["v2-filter-culture"].value="2";s.els["v2-filter-culture"].fire("change");
+  assert.ok(!s.clusters[1].hidden);
+  if(mode==="bulk"){
+    s.els["v2-select-all"].checked=true;s.els["v2-select-all"].fire("change");
+    assert.equal(s.els["v2-selection-total"].textContent,"2 полів · 70.00 га");
+    assert.equal(s.clusters[1].open,false);
+    assert.ok(cb(s.rows[3]).checked);
+  }
+}
+console.log("PASS: nested collapsed groups, cluster filters, cross-cluster select all, crop, reset and closed-season guard");

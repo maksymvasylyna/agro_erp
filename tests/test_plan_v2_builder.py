@@ -158,6 +158,60 @@ class V2BuilderTests(unittest.TestCase):
         for path in ("/v2/plans/ready", "/v2/plans/approved", "/v2/plans/summary"):
             self.assertNotIn(f'href="{path}"', html)
 
+    def test_constructor_clusters_are_collapsed_ordered_and_season_specific(self):
+        from html.parser import HTMLParser
+        record = FieldSeason.query.filter_by(field_id=self.ids["legacy_field"],
+                                             season_id=self.ids["season"]).one()
+        # New ID, but name sorts before the existing TEST V2 cluster.
+        cluster = Cluster(name="AAA TEST кластер")
+        company = Company(name="AAA TEST господарство", cluster=cluster)
+        db.session.add_all([cluster, company])
+        db.session.flush()
+        record.cluster_id = cluster.id
+        record.company_id = company.id
+        db.session.commit()
+
+        class Groups(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.stack = []
+                self.clusters = []
+                self.companies = []
+                self.rows = []
+            def handle_starttag(self, tag, attrs):
+                a = dict(attrs)
+                if tag == "details":
+                    self.stack.append(a)
+                    if "data-cluster-group" in a:
+                        self.clusters.append(a)
+                    elif "data-company-group" in a:
+                        self.companies.append((self.stack[-2], a))
+                if tag == "tr" and "data-select-row" in a:
+                    self.rows.append((self.stack[-2]["data-cluster"], a["data-cluster"]))
+            def handle_endtag(self, tag):
+                if tag == "details":
+                    self.stack.pop()
+
+        for mode in ("single", "bulk"):
+            html = self.client.get(f"/v2/plans/select/{mode}").get_data(as_text=True)
+            parsed = Groups()
+            parsed.feed(html)
+            self.assertEqual(len(parsed.clusters), 2)
+            self.assertEqual(parsed.clusters[0]["data-cluster"], str(cluster.id))
+            self.assertEqual(len(parsed.companies), 2)
+            self.assertTrue(all("open" not in a for a in parsed.clusters))
+            self.assertTrue(all("open" not in a for _, a in parsed.companies))
+            self.assertTrue(all(parent == child for parent, child in parsed.rows))
+            self.assertEqual(len(parsed.rows), 2)
+            self.assertEqual(html.count("data-cluster-count"), 2)
+            self.assertEqual(html.count("1 полів · 1 підпр."), 2)
+            self.assertLess(html.index("AAA TEST кластер"), html.index("TEST V2 кластер"))
+        self.assertEqual(self.save(self.valid()).status_code, 302)
+        for mode in ("single", "bulk"):
+            html = self.client.get(f"/v2/plans/select/{mode}").get_data(as_text=True)
+            self.assertNotIn("TEST-V2-101", html)
+            self.assertEqual(html.count("data-cluster-group"), 1)
+
     def test_single_and_bulk_selection_group_fields_with_standard_navigation(self):
         page = self.client.get("/v2/plans/select/single")
         self.assertEqual(page.status_code, 200)

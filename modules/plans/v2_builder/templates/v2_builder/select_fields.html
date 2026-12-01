@@ -4,7 +4,7 @@
 {% block header %}Створення планів за шаблоном{% endblock %}
 {% block content %}
 {{ erp_navigation(url_for('v2_builder.index'), url_for('index')) }}
-<p class="text-muted small">Сезон {{ active_year }}. Розгорніть підприємство та оберіть поля без технологічного плану. Перше поле автоматично визначить культуру шаблону.</p>
+<p class="text-muted small">Сезон {{ active_year }}. Розгорніть кластер, потім підприємство та оберіть поля без технологічного плану. Перше поле автоматично визначить культуру шаблону.</p>
 <div class="erp-reference-page">
   <div class="row g-3 mb-4">
     {% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
@@ -23,7 +23,14 @@
     </div>
     <p id="v2-selection-hint" class="small text-muted" aria-live="polite"></p>
     <div class="d-grid gap-2 mb-3">
-      {% for group in rows|groupby('company_id')|sort(attribute='list.0.company.name') %}
+      {% for cluster in rows|groupby('cluster_id')|sort(attribute='list.0.cluster.name', case_sensitive=false) %}
+      <details class="card erp-form-card" data-cluster-group data-cluster="{{ cluster.grouper }}">
+        <summary class="px-3 py-3 fw-semibold text-break" style="color:var(--erp-navy);border-left:3px solid var(--erp-gold);border-radius:inherit">
+          <span class="ms-1">{{ cluster.list[0].cluster.name }}</span>
+          <span class="float-end text-muted small fw-normal ms-3" data-cluster-count>{{ cluster.list|length }} полів · {{ cluster.list|map(attribute='company_id')|unique|list|length }} підпр.</span>
+        </summary>
+        <div class="d-grid gap-2 px-3 pb-3">
+        {% for group in cluster.list|groupby('company_id')|sort(attribute='list.0.company.name', case_sensitive=false) %}
       <details class="card erp-form-card" data-company-group>
         <summary class="px-3 py-3 fw-semibold text-break" style="color:var(--erp-navy)">
           <span class="ms-1">{{ group.list[0].company.name }}</span>
@@ -33,7 +40,7 @@
           <table class="table erp-reference-table table-hover table-bordered align-middle mb-0">
             <thead><tr><th>Вибір</th><th>Кластер</th><th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th></tr></thead>
             <tbody>
-            {% for row in group.list %}
+            {% for row in group.list|sort(attribute='field.name', case_sensitive=false) %}
             <tr data-select-row data-cluster="{{ row.cluster_id }}" data-cluster-name="{{ row.cluster.name }}" data-company="{{ row.company_id }}" data-company-name="{{ row.company.name }}" data-culture="{{ row.plantings[0].culture_id }}" data-culture-name="{{ row.plantings[0].culture.name }}" data-area="{{ row.area }}">
               <td><input class="form-check-input" type="checkbox" name="field_ids" value="{{ row.field_id }}" {% if season.is_closed %}disabled{% endif %} aria-label="{{ row.field.name }}"></td>
               <td>{{ row.cluster.name }}</td><td class="fw-semibold">{{ row.field.name }}</td><td>{{ row.plantings[0].culture.name }}</td><td class="text-end">{{ row.area|v2_number }}</td>
@@ -41,6 +48,9 @@
             {% endfor %}
             </tbody>
           </table>
+        </div>
+      </details>
+        {% endfor %}
         </div>
       </details>
       {% endfor %}
@@ -51,6 +61,6 @@
     {% endif %}
   </form>
 </div>
-<noscript><p class="small text-muted">Підприємства можна розгортати без JavaScript; для фільтрації та масового вибору він потрібен.</p></noscript>
+<noscript><p class="small text-muted">Кластери та підприємства можна розгортати без JavaScript; для фільтрації та масового вибору він потрібен.</p></noscript>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/v2_field_selection.js', v='4') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/v2_field_selection.js', v='5') }}" defer></script>{% endblock %}
