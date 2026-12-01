@@ -10,12 +10,20 @@ function setup(closed=false,mode="bulk") {
     const checkbox=element({disabled:true});
     return {dataset:{cluster,clusterName:"Cluster "+cluster,company,companyName:"Company "+company,culture,cultureName:"Crop "+culture,area},hidden:false,querySelector(){return checkbox;}};
   });
-  const els={"v2-selection":element({dataset:{mode},querySelectorAll(){return rows;}}),
+  const groups = ["1","2","3"].map(company => {
+    const count = element(), classes = new Set();
+    return element({open:false, count, classes,
+      classList:{toggle(k,on){if(on)classes.add(k);else classes.delete(k);}},
+      querySelectorAll(){return rows.filter(r=>r.dataset.company===company);},
+      querySelector(){return count;}});
+  });
+  const els={"v2-selection":element({dataset:{mode},querySelectorAll(selector){return selector==="[data-company-group]"?groups:rows;}}),
+    "v2-single-empty":element(),
     "v2-filter-cluster":select(),"v2-filter-company":select(),"v2-filter-culture":select(),
     "v2-select-all":element(),"v2-selection-total":element(),"v2-selection-hint":element()};
   if(!closed) els["v2-continue"]=element();
   vm.runInNewContext(source,{document:{getElementById:id=>els[id]},Option:function(n,v){this.text=n;this.value=v;}});
-  return {rows,els};
+  return {rows,els,groups};
 }
 let {rows,els}=setup();
 const cb=r=>r.querySelector("input");
@@ -37,5 +45,15 @@ els["v2-select-all"].checked=true;els["v2-select-all"].fire("change");
 assert.equal(els["v2-filter-culture"].value,"1");
 assert.equal(els["v2-selection-total"].textContent,"1 полів · 10.00 га");
 ({rows,els}=setup(true));assert.ok(rows.every(r=>cb(r).disabled));assert.equal(els["v2-select-all"].disabled,true);
-setup(false,"single");
+const single = setup(false,"single");
+assert.ok(single.groups.every(g=>!g.open&&!g.hidden));
+assert.equal(single.groups[1].count.textContent,"2 полів");
+single.groups[1].open=true;
+single.els["v2-filter-culture"].value="1";single.els["v2-filter-culture"].fire("change");
+assert.equal(single.groups[1].count.textContent,"1 полів");
+assert.equal(single.groups[1].open,true);
+assert.ok(single.groups[2].hidden&&single.groups[2].classes.has("d-none"));
+single.els["v2-filter-culture"].value="";single.els["v2-filter-culture"].fire("change");
+assert.ok(single.groups.every(g=>!g.hidden&&!g.classes.has("d-none")));
+assert.equal(single.groups[1].count.textContent,"2 полів");
 console.log("PASS: initial checkboxes, automatic crop, select all, reset and closed-season guard");

@@ -153,7 +153,9 @@ def select_fields(mode):
     if mode not in ("single", "bulk"):
         abort(404)
     season = current()
-    return render_template("v2_builder/select_fields.html", rows=_selection_rows(season),
+    template = ("v2_builder/select_single.html" if mode == "single"
+                else "v2_builder/select_fields.html")
+    return render_template(template, rows=_selection_rows(season),
                            mode=mode, form=SaveV2PlanForm(), **context())
 
 

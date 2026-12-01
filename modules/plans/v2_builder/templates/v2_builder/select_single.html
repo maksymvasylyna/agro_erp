@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "base.html" import erp_navigation %}
+{% block title %}Вибір поля V2{% endblock %}
+{% block header %}Створення плану по полю{% endblock %}
+{% block content %}
+{{ erp_navigation(url_for('v2_builder.index'), url_for('index')) }}
+<p class="text-muted small">Сезон {{ active_year }}. Розгорніть підприємство та оберіть поле без технологічного плану.</p>
+<div class="erp-reference-page">
+  <div class="row g-3 mb-4">
+    {% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
+    <div class="col-md-4">
+      <label class="form-label" for="v2-filter-{{ key }}">{{ label }}</label>
+      <select id="v2-filter-{{ key }}" class="form-select"><option value="">Усі</option></select>
+    </div>
+    {% endfor %}
+  </div>
+  <div id="v2-selection" data-mode="single" class="d-grid gap-2">
+    {% for group in rows|groupby('company_id')|sort(attribute='list.0.company.name') %}
+    <details class="card erp-form-card" data-company-group>
+      <summary class="px-3 py-3 fw-semibold text-break" style="color:var(--erp-navy)">
+        <span class="ms-1">{{ group.list[0].company.name }}</span>
+        <span class="float-end text-muted small fw-normal ms-3" data-company-count>{{ group.list|length }} полів</span>
+      </summary>
+      <div class="table-responsive px-3 pb-3">
+        <table class="table erp-reference-table table-hover table-bordered align-middle mb-0">
+          <thead><tr><th>Кластер</th><th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th><th>Дія</th></tr></thead>
+          <tbody>
+          {% for row in group.list %}
+          <tr data-select-row data-cluster="{{ row.cluster_id }}" data-cluster-name="{{ row.cluster.name }}" data-company="{{ row.company_id }}" data-company-name="{{ row.company.name }}" data-culture="{{ row.plantings[0].culture_id }}" data-culture-name="{{ row.plantings[0].culture.name }}" data-area="{{ row.area }}">
+            <td>{{ row.cluster.name }}</td><td class="fw-semibold">{{ row.field.name }}</td><td>{{ row.plantings[0].culture.name }}</td><td class="text-end">{{ row.area|v2_number }}</td>
+            <td>{% if not season.is_closed %}<a class="btn btn-sm btn-primary" href="{{ url_for('v2_builder.field_builder', field_id=row.field_id) }}">Створити план</a>{% else %}<span class="text-muted">Сезон закритий</span>{% endif %}</td>
+          </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </details>
+    {% endfor %}
+    <p id="v2-single-empty" class="alert alert-light border mb-0" {% if rows %}hidden{% endif %}>Доступних полів за обраними фільтрами немає.</p>
+  </div>
+</div>
+<noscript><p class="small text-muted">Підприємства можна розгортати без JavaScript; для фільтрації він потрібен.</p></noscript>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/v2_field_selection.js', v='3') }}" defer></script>{% endblock %}
