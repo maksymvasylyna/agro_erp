@@ -457,6 +457,16 @@ class V2ReportsTests(unittest.TestCase):
         self.assertNotIn("Кількість планів", html)
         self.assertNotIn("Рядків ТМЦ", html)
         self.assertNotIn("Довідковий звіт V2", html)
+        self.assertNotIn("Підсумки за одиницями виміру", html)
+        self.assertEqual(len(re.findall(r"<table\b", html)), 1)
+        from unittest.mock import patch
+        from reportlab.platypus import Paragraph, Table
+        from modules.plans.v2_builder.pdf import summary_pdf
+        with patch("modules.plans.v2_builder.pdf._response", side_effect=lambda elements, filename: elements):
+            elements = summary_pdf(season=first.season, stage="approved", rows=rows)
+        self.assertEqual(sum(isinstance(el, Table) for el in elements), 1)
+        self.assertFalse(any("Підсумки за одиницями виміру" in el.getPlainText()
+                             for el in elements if isinstance(el, Paragraph)))
         nav = re.search(r'<nav class="erp-page-nav[^>]*>(.*?)</nav>', html, re.S)
         self.assertIsNotNone(nav)
         self.assertEqual(re.findall(r'href="([^"]+)"', nav.group(1)), ["/plans/", "/"])

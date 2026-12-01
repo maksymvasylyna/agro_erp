@@ -66,18 +66,5 @@
       </tbody>
     </table>
   </div>
-  {% if totals %}
-    <div class="card erp-form-card p-3 mt-3">
-      <h2 class="h6" style="color:var(--erp-navy)">Підсумки за одиницями виміру</h2>
-      <div class="table-responsive">
-        <table class="table erp-reference-table table-sm align-middle mb-0">
-          <thead><tr><th>Од. виміру</th><th class="text-end">Розрахункова потреба</th><th class="text-end">До закупівлі</th></tr></thead>
-          <tbody>{% for total in totals %}
-          <tr><td>{{ total.unit_name }}</td><td class="text-end">{{ total.quantity|v2_number }}</td><td class="text-end fw-semibold">{{ purchase_totals[total.unit_id]|v2_pack }}</td></tr>
-          {% endfor %}</tbody>
-        </table>
-      </div>
-    </div>
-  {% endif %}
   </div>
 {% endblock %}
