@@ -1,6 +1,7 @@
 (() => {
   const root = document.getElementById("ready-dashboard");
   if (!root) return;
+  const approvedOnly = root.dataset.stage === "approved";
   const keys = ["cluster", "company", "culture"];
   const controls = Object.fromEntries(keys.map(k => [k, document.getElementById("ready-filter-" + k)]));
   const groups = [...root.querySelectorAll("[data-ready-company]")].map(el => ({
@@ -27,12 +28,16 @@
   function progress(el, list) {
     const total = list.length, ready = list.filter(f=>f.state==="ready").length, approved = list.filter(f=>f.state==="approved").length;
     const pct = n => total ? n/total*100 : 0;
-    el.querySelector("[data-progress-ratio]").textContent = total+" / "+(ready+approved);
-    el.querySelector("[data-progress-percent]").textContent = pct(ready+approved).toLocaleString("uk-UA",{maximumFractionDigits:1})+"%";
-    el.querySelector("[data-progress-ready]").style.width = pct(ready)+"%";
+    const completed = approvedOnly ? approved : ready+approved;
+    el.querySelector("[data-progress-ratio]").textContent = total+" / "+completed;
+    el.querySelector("[data-progress-percent]").textContent = pct(completed).toLocaleString("uk-UA",{maximumFractionDigits:1})+"%";
+    el.querySelector("[data-progress-ready]").style.width = (approvedOnly ? 0 : pct(ready))+"%";
     el.querySelector("[data-progress-approved]").style.width = pct(approved)+"%";
-    el.querySelector("[data-progress-detail]").textContent = "Готові: "+ready+" · Затверджені: "+approved;
-    el.querySelector("[data-progress-bar]").setAttribute("aria-label", "Готові "+ready+", затверджені "+approved+", всього "+total);
+    el.querySelector("[data-progress-detail]").textContent = approvedOnly ?
+      "Затверджені: "+approved+" · Не затверджені: "+(total-approved) :
+      "Готові: "+ready+" · Затверджені: "+approved;
+    el.querySelector("[data-progress-bar]").setAttribute("aria-label", approvedOnly ?
+      "Затверджені "+approved+", всього "+total : "Готові "+ready+", затверджені "+approved+", всього "+total);
   }
   const boxes = () => groups.flatMap(g=>g.rows).map(r=>r.querySelector('input[name="plan_ids"]')).filter(b=>b&&!b.disabled);
   function totals() {

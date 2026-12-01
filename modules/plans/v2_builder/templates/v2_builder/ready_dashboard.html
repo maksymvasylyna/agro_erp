@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "base.html" import erp_navigation %}
-{% block title %}Готові технологічні плани V2{% endblock %}
-{% block header %}Готові технологічні плани V2{% endblock %}
+{% block title %}{{ 'Затверджені' if stage == 'approved' else 'Готові' }} технологічні плани V2{% endblock %}
+{% block header %}{{ 'Затверджені' if stage == 'approved' else 'Готові' }} технологічні плани V2{% endblock %}
 {% block content %}
 {{ erp_navigation(url_for('plans.hub'), url_for('index')) }}
-<div class="erp-reference-page" id="ready-dashboard">
-  <p class="text-muted small">Сезон {{ active_year }}. Виконання: готові та затверджені плани V2 від загальної кількості полів поточного сезону. Показники враховують фільтри.</p>
+<div class="erp-reference-page" id="ready-dashboard" data-stage="{{ stage }}">
+  <p class="text-muted small">Сезон {{ active_year }}. {% if stage == 'approved' %}Виконання затвердження: затверджені плани V2 від загальної кількості полів поточного сезону.{% else %}Виконання: готові та затверджені плани V2 від загальної кількості полів поточного сезону.{% endif %} Показники враховують фільтри.</p>
   <div class="row g-3 mb-3">
     {% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
     <div class="col-md-4"><label for="ready-filter-{{ key }}" class="form-label">{{ label }}</label><select class="form-select" id="ready-filter-{{ key }}"><option value="">Усі</option></select></div>
@@ -15,22 +15,23 @@
   {% set ns = namespace(total=0,ready=0,approved=0) %}
   {% for group in groups %}{% set ns.total = ns.total + group.fields|length %}{% set ns.ready = ns.ready + group.fields|selectattr('state','equalto','ready')|list|length %}{% set ns.approved = ns.approved + group.fields|selectattr('state','equalto','approved')|list|length %}{% endfor %}
   {% macro progress(total,ready,approved) %}
+  {% set completed = approved if stage == 'approved' else ready + approved %}
   <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
-    <span class="text-muted small">Всього / створено: <strong data-progress-ratio>{{ total }} / {{ ready + approved }}</strong></span>
-    <strong class="ms-auto" style="color:var(--erp-navy)" data-progress-percent>{{ (100*(ready+approved)/total)|round(1) if total else 0 }}%</strong>
+    <span class="text-muted small">Всього / {{ 'затверджено' if stage == 'approved' else 'створено' }}: <strong data-progress-ratio>{{ total }} / {{ completed }}</strong></span>
+    <strong class="ms-auto" style="color:var(--erp-navy)" data-progress-percent>{{ (100*completed/total)|round(1) if total else 0 }}%</strong>
   </div>
-  <div class="progress" style="height:9px;background:#e4e8ed" role="img" aria-label="Виконання планування" data-progress-bar>
-    <div class="progress-bar" style="background:var(--erp-gold);width:{{ 100*ready/total if total else 0 }}%" data-progress-ready></div>
+  <div class="progress" style="height:9px;background:#e4e8ed" role="img" aria-label="{{ 'Виконання затвердження' if stage == 'approved' else 'Виконання планування' }}" data-progress-bar>
+    <div class="progress-bar" style="background:var(--erp-gold);width:{{ 100*ready/total if total and stage == 'ready' else 0 }}%" data-progress-ready></div>
     <div class="progress-bar" style="background:var(--erp-navy);width:{{ 100*approved/total if total else 0 }}%" data-progress-approved></div>
   </div>
-  <div class="text-muted small mt-1" data-progress-detail>Готові: {{ ready }} · Затверджені: {{ approved }}</div>
+  <div class="text-muted small mt-1" data-progress-detail>{% if stage == 'approved' %}Затверджені: {{ approved }} · Не затверджені: {{ total - approved }}{% else %}Готові: {{ ready }} · Затверджені: {{ approved }}{% endif %}</div>
   {% endmacro %}
   <section class="card erp-form-card p-3 mb-3" id="ready-overall">
-    <strong style="color:var(--erp-navy)">Виконання планування</strong>
+    <strong style="color:var(--erp-navy)">{{ 'Виконання затвердження' if stage == 'approved' else 'Виконання планування' }}</strong>
     {{ progress(ns.total,ns.ready,ns.approved) }}
-    <div class="d-flex flex-wrap gap-3 small mt-2"><span><span style="color:var(--erp-gold)">●</span> Готові</span><span><span style="color:var(--erp-navy)">●</span> Затверджені</span><span><span style="color:#aab3be">●</span> Не створені</span></div>
+    <div class="d-flex flex-wrap gap-3 small mt-2">{% if stage == 'ready' %}<span><span style="color:var(--erp-gold)">●</span> Готові</span>{% endif %}<span><span style="color:var(--erp-navy)">●</span> Затверджені</span><span><span style="color:#aab3be">●</span> {{ 'Не затверджені' if stage == 'approved' else 'Не створені' }}</span></div>
   </section>
-  {% if can_act %}
+  {% if can_act and stage == 'ready' %}
   <form method="post" action="{{ url_for('v2_builder.ready_bulk_action') }}" id="ready-bulk" class="d-flex flex-wrap gap-2 align-items-center mb-3">
     {{ action_form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}">
     <label class="form-check mb-0"><input class="form-check-input" type="checkbox" id="ready-select-all" disabled> Обрати всі відфільтровані</label>
@@ -40,8 +41,8 @@
   </form>
   {% elif season.is_closed %}
   <p class="small text-muted">Сезон закритий для змін.</p>
-  {% else %}
-  <p class="small text-muted">Затвердження та видалення доступні після <a href="{{ url_for('admin_auth.login', next=request.path) }}">входу адміністратора</a>.</p>
+  {% elif not erp_is_admin %}
+  <p class="small text-muted">{{ 'Скасування затвердження' if stage == 'approved' else 'Затвердження та видалення' }} доступне після <a href="{{ url_for('admin_auth.login', next=request.path) }}">входу адміністратора</a>.</p>
   {% endif %}
   {% for cluster_groups in groups|groupby('cluster_id')|sort(attribute='list.0.cluster', case_sensitive=false) %}
   <section class="mb-3" data-ready-cluster>
@@ -56,22 +57,24 @@
         <div class="mt-2">{{ progress(group.fields|length,ready,approved) }}</div>
       </summary>
       <div class="px-3 pb-3">
-        <p data-no-ready class="text-muted small mb-0" {% if ready %}hidden{% endif %}>Готових планів немає.</p>
-        <div class="table-responsive" data-ready-table {% if not ready %}hidden{% endif %}>
+        <p data-no-ready class="text-muted small mb-0" {% if group.items %}hidden{% endif %}>{{ 'Затверджених' if stage == 'approved' else 'Готових' }} планів немає.</p>
+        <div class="table-responsive" data-ready-table {% if not group.items %}hidden{% endif %}>
           <table class="table erp-reference-table table-hover table-bordered align-middle mb-0">
-            <thead><tr>{% if can_act %}<th>Вибір</th>{% endif %}<th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th><th>Дії</th></tr></thead>
+            <thead><tr>{% if can_act and stage == 'ready' %}<th>Вибір</th>{% endif %}<th>Поле</th><th>Культура</th><th class="text-end">Площа, га</th><th>Дії</th></tr></thead>
             <tbody>
-            {% for item in group.ready %}
+            {% for item in group.items %}
             <tr data-ready-row data-field-id="{{ item.record.field_id }}">
-              {% if can_act %}<td><input class="form-check-input" type="checkbox" form="ready-bulk" name="plan_ids" value="{{ item.plan.id }}" aria-label="Обрати поле {{ item.record.field.name }}"></td>{% endif %}
+              {% if can_act and stage == 'ready' %}<td><input class="form-check-input" type="checkbox" form="ready-bulk" name="plan_ids" value="{{ item.plan.id }}" aria-label="Обрати поле {{ item.record.field.name }}"></td>{% endif %}
               <td class="fw-semibold">{{ item.record.field.name }}</td><td>{{ item.culture }}</td><td class="text-end">{{ item.record.area|v2_number }}</td>
               <td><div class="d-flex flex-wrap gap-1">
                 <a class="btn btn-sm btn-outline-primary" href="{{ url_for('v2_builder.plan_view', plan_id=item.plan.id) }}">Відкрити</a>
                 <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('v2_builder.export_plan_pdf', plan_id=item.plan.id) }}">PDF</a>
-                {% if not season.is_closed %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('v2_builder.field_builder', field_id=item.plan.field_id) }}">Редагувати</a>{% endif %}
-                {% if can_act %}
+                {% if not season.is_closed and stage == 'ready' %}<a class="btn btn-sm btn-outline-secondary" href="{{ url_for('v2_builder.field_builder', field_id=item.plan.field_id) }}">Редагувати</a>{% endif %}
+                {% if can_act and stage == 'ready' %}
                 <form method="post" action="{{ url_for('v2_builder.approve', plan_id=item.plan.id) }}">{{ action_form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}"><input type="hidden" name="from_list" value="1"><button class="btn btn-sm btn-outline-primary" type="submit">Затвердити</button></form>
                 <form method="post" action="{{ url_for('v2_builder.delete_plan', plan_id=item.plan.id) }}" onsubmit="return confirm('Видалити план разом з усіма операціями та матеріалами?');">{{ action_form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}"><button class="btn btn-sm btn-outline-danger" type="submit">Видалити</button></form>
+                {% elif can_act and stage == 'approved' %}
+                <form method="post" action="{{ url_for('v2_builder.unlock', plan_id=item.plan.id) }}">{{ action_form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}"><input type="hidden" name="from_list" value="1"><button class="btn btn-sm btn-outline-warning" type="submit">Скасувати затвердження</button></form>
                 {% endif %}
               </div></td>
             </tr>
@@ -86,12 +89,12 @@
   </section>
   {% endfor %}
   <p id="ready-empty" class="text-muted" {% if groups %}hidden{% endif %}>Підприємств за обраними фільтрами немає.</p>
-  {% if not ns.ready %}<p class="text-muted small">Планів із таким статусом у сезоні немає.</p>{% endif %}
+  {% if (stage == 'ready' and not ns.ready) or (stage == 'approved' and not ns.approved) %}<p class="text-muted small">Планів із таким статусом у сезоні немає.</p>{% endif %}
   {% if orphan_rows %}
-  <section class="alert alert-warning"><strong>Готові плани без структури поля на цей сезон (не включені до виконання)</strong>
+  <section class="alert alert-warning"><strong>{{ 'Затверджені' if stage == 'approved' else 'Готові' }} плани без структури поля на цей сезон (не включені до виконання)</strong>
     {% for item in orphan_rows %}<div><a href="{{ url_for('v2_builder.plan_view', plan_id=item.plan.id) }}">План №{{ item.plan.id }}</a></div>{% endfor %}
   </section>
   {% endif %}
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/v2_ready_dashboard.js', v='1') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/v2_ready_dashboard.js', v='2') }}" defer></script>{% endblock %}
