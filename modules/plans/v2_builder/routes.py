@@ -34,7 +34,6 @@ from modules.reference.cultures.models import Culture
 from modules.plans.v2_builder.reporting import (
     DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage, material_labels, format2, format_pack,
     plan_with_operations, season_plan_query, stage_label, summary_rows,
-    total_by_unit,
 )
 from modules.plans.v2_builder.pdf import plan_pdf, summary_pdf
 
@@ -557,9 +556,7 @@ def _v2_summary_content():
     )
     return {
         "season": season, "stage": stage,
-        "rows": rows, "totals": total_by_unit(rows),
-        "purchase_totals": {r["unit_id"]: r["quantity"] for r in
-                            total_by_unit(rows, quantity_key="purchase_quantity")},
+        "rows": rows,
         "company_id": company_id, "culture_id": culture_id,
         "companies": companies, "cultures": cultures,
     }

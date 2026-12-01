@@ -17,7 +17,7 @@ from reportlab.platypus import (
     KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
-from modules.plans.v2_builder.reporting import stage_label, plan_stage, total_by_unit, material_labels, format2, format_pack
+from modules.plans.v2_builder.reporting import stage_label, plan_stage, material_labels, format2, format_pack
 
 FONT = "AgroERP-V2-DejaVu"
 INK = colors.HexColor("#23364b")
@@ -161,13 +161,4 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
             _p("—", styles["small"]),
         ])
     elements.append(_table(table_rows, [190, 110, 125, 66, 103, 92, 86]))
-    elements.append(Spacer(1, 17))
-    elements.append(_p("Підсумки за одиницями виміру", styles["body"]))
-    rounded = {r["unit_id"]: r["quantity"] for r in
-               total_by_unit(rows, quantity_key="purchase_quantity")}
-    for total in total_by_unit(rows):
-        elements.append(_p(
-            f'{total["unit_name"]}: потреба {format2(total["quantity"])} · '
-            f'до закупівлі {format_pack(rounded[total["unit_id"]])}', styles["body"]
-        ))
     return _response(elements, f"AgroERP_V2_needs_{season.year}_{stage}.pdf")
