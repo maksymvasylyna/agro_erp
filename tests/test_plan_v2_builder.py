@@ -211,7 +211,7 @@ class V2BuilderTests(unittest.TestCase):
         self.assertEqual(response.status_code, 302, response.get_data(as_text=True))
         plan = Plan.query.one()
         self.assertEqual(plan.status, "готовий_v2")
-        self.assertTrue(response.location.endswith("/v2/plans/ready"))
+        self.assertTrue(response.location.endswith("/plans/"))
         self.assertNotIn("TEST-V2-101", self.client.get("/v2/plans/select/single").get_data(as_text=True))
         self.assertIn("TEST-V2-102", self.client.get("/v2/plans/select/single").get_data(as_text=True))
         self.assertIn("TEST-V2-101", self.client.get("/v2/plans/ready").get_data(as_text=True))
@@ -251,6 +251,7 @@ class V2BuilderTests(unittest.TestCase):
         self.assertEqual(Plan.query.count(), 0)
         result = self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(self.valid())})
         self.assertEqual(result.status_code, 302)
+        self.assertTrue(result.location.endswith("/plans/"))
         plans = Plan.query.order_by(Plan.field_id).all()
         self.assertEqual(len(plans), 2)
         self.assertEqual({p.operations[0].materials[0].quantity for p in plans}, {Decimal("82.500"), Decimal("50.000")})
@@ -278,7 +279,9 @@ class V2BuilderTests(unittest.TestCase):
         changed[0]["id"] = original_operation_ids[1]
         changed[2]["id"] = original_operation_ids[0]
         changed[2]["materials"][0]["id"] = original_seed_row_id
-        self.assertEqual(self.save(changed).status_code, 302)
+        response = self.save(changed)
+        self.assertEqual(response.status_code, 302)
+        self.assertTrue(response.location.endswith("/plans/"))
         db.session.expire_all()
         plan = Plan.query.one()
         self.assertEqual(len(plan.operations), 3)
