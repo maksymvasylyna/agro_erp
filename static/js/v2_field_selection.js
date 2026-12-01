@@ -9,6 +9,7 @@
   const next = document.getElementById("v2-continue");
   const hint = document.getElementById("v2-selection-hint");
   const groups = [...form.querySelectorAll("[data-company-group]")];
+  const clusters = [...form.querySelectorAll("[data-cluster-group]")];
   const empty = document.getElementById(bulk ? "v2-bulk-empty" : "v2-single-empty");
   const matches = (r, ks) => ks.every(k => !controls[k].value || r.dataset[k] === controls[k].value);
   const input = r => r.querySelector("input");
@@ -50,6 +51,13 @@
       // Bootstrap .card sets display:flex; explicitly hide filtered groups.
       group.classList.toggle("d-none", count === 0);
       group.querySelector("[data-company-count]").textContent = count + " полів";
+    });
+    clusters.forEach(cluster => {
+      const visible = [...cluster.querySelectorAll("[data-select-row]")].filter(r => !r.hidden);
+      const count = new Set(visible.map(r => r.dataset.company)).size;
+      cluster.hidden = !visible.length;
+      cluster.classList.toggle("d-none", !visible.length);
+      cluster.querySelector("[data-cluster-count]").textContent = visible.length + " полів · " + count + " підпр.";
     });
     if (empty) empty.hidden = rows.some(r => !r.hidden);
     totals();
