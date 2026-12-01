@@ -1,17 +1,10 @@
 {% extends "base.html" %}
+{% from "base.html" import erp_navigation %}
 {% block title %}Технологічні плани V2{% if config.get('AGROERP_V2_PREVIEW') %} — тест{% endif %}{% endblock %}
 {% block header %}🌱 Конструктор планів V2{% endblock %}
 
 {% block content %}
-  <nav class="d-flex gap-2 mb-3">
-    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">← Головне меню</a>
-    <a class="btn btn-outline-secondary" href="{{ url_for('materials.picker_demo') }}">
-      🔎 Пошук ТМЦ
-    </a>
-    <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.ready_list') }}">Готові плани</a>
-    <a class="btn btn-outline-success" href="{{ url_for('v2_builder.approved_list') }}">Затверджені</a>
-    <a class="btn btn-outline-primary" href="{{ url_for('v2_builder.summary') }}">Зведена потреба</a>
-  </nav>
+  {{ erp_navigation(url_for('plans.hub'), url_for('index')) }}
   {% if config.get('AGROERP_V2_PREVIEW') %}
   <div class="alert alert-warning">
     <strong>Ізольований тестовий конструктор.</strong>
