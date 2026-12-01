@@ -1,21 +1,13 @@
 {% extends "base.html" %}
+{% from "base.html" import erp_navigation %}
 {% block title %}Зведена потреба ТМЦ V2{% endblock %}
-{% block header %}📊 Зведена потреба в ТМЦ — V2{% endblock %}
+{% block header %}Зведена потреба в ТМЦ V2{% endblock %}
 
 {% block content %}
-  <nav class="d-flex flex-wrap gap-2 mb-3">
-    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.index') }}">← До планів</a>
-    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.ready_list') }}">Готові плани</a>
-    <a class="btn btn-outline-secondary" href="{{ url_for('v2_builder.approved_list') }}">Затверджені плани</a>
-    <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Головне меню</a>
-  </nav>
-  <div class="alert alert-info small">
-    {% if config.get('AGROERP_V2_PREVIEW') %}Тестова база V2. {% endif %}
-    За замовчуванням враховуються лише <strong>затверджені</strong>
-    плани сезону {{ active_year }}. Чернетки та готові незатверджені плани
-    можна переглянути окремо; вони не враховуються у зведенні затверджених планів.
-  </div>
-  <form method="get" class="row g-2 align-items-end mb-3" id="v2-summary-filters">
+  {{ erp_navigation(url_for('plans.hub'), url_for('index')) }}
+  <div class="erp-reference-page">
+  <p class="small text-muted">Сезон {{ active_year }}. За замовчуванням — затверджені плани.</p>
+  <form method="get" class="row g-3 align-items-end mb-3" id="v2-summary-filters">
     <div class="col-md-3">
       <label class="form-label" for="v2-stage">Стан планів</label>
       <select class="form-select" name="stage" id="v2-stage" onchange="this.form.submit()">
@@ -44,18 +36,18 @@
       </select>
     </div>
     <div class="col-md-3 d-flex gap-2">
-      <a href="{{ url_for('v2_builder.summary') }}" class="btn btn-outline-secondary">Скинути</a>
+      <a href="{{ url_for('v2_builder.summary') }}" class="btn btn-outline-secondary">Скинути фільтри</a>
       <a href="{{ url_for('v2_builder.export_summary_pdf', stage=stage, company_id=company_id or '', culture_id=culture_id or '') }}"
-         class="btn btn-outline-primary">⬇ Експорт PDF</a>
+         class="btn btn-outline-primary">Експорт PDF</a>
     </div>
   </form>
   <div class="table-responsive">
-    <table class="table table-hover table-bordered align-middle" id="v2-summary-table">
-      <thead class="table-light">
+    <table class="table erp-reference-table table-hover table-bordered align-middle mb-0" id="v2-summary-table">
+      <thead>
         <tr>
           <th>Найменування ТМЦ</th><th>Виробник</th><th>Категорія</th>
-          <th class="text-end">Потреба</th><th>Одиниця виміру</th>
-          <th class="text-end">Кількість планів</th><th class="text-end">Рядків ТМЦ</th>
+          <th>Од. виміру</th><th class="text-end">Розрахункова потреба</th>
+          <th class="text-end">Тара / фасування</th><th class="text-end">До закупівлі</th>
         </tr>
       </thead>
       <tbody>
@@ -63,10 +55,10 @@
           <tr>
             <td class="fw-semibold">{{ row.name }}</td>
             <td>{{ row.manufacturer_name }}</td><td>{{ row.category_name }}</td>
-            <td class="text-end">{{ row.quantity|v2_number }}</td>
             <td>{{ row.unit_name }}</td>
-            <td class="text-end">{{ row.plans }}</td>
-            <td class="text-end">{{ row.lines }}</td>
+            <td class="text-end">{{ row.quantity|v2_number }}</td>
+            <td class="text-end">{% if row.pack_size is not none %}{{ row.pack_size|v2_pack }}{% else %}<span class="text-muted">Не визначено</span>{% endif %}</td>
+            <td class="text-end fw-semibold" style="color:var(--erp-navy)">{{ row.purchase_quantity|v2_pack }}</td>
           </tr>
         {% else %}
           <tr><td colspan="7" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
@@ -75,21 +67,17 @@
     </table>
   </div>
   {% if totals %}
-    <div class="card mb-3">
-      <div class="card-body">
-        <h2 class="h6">Підсумки за одиницями виміру</h2>
-        {% for total in totals %}
-          <div><strong>{{ total.quantity|v2_number }}</strong> {{ total.unit_name }}</div>
-        {% endfor %}
-        <p class="small text-muted mb-0 mt-2">
-          Літри, кілограми й посівні одиниці не додаються до одного числа.
-          Одна й та сама ТМЦ повторно в межах операцій підсумовується коректно.
-        </p>
+    <div class="card erp-form-card p-3 mt-3">
+      <h2 class="h6" style="color:var(--erp-navy)">Підсумки за одиницями виміру</h2>
+      <div class="table-responsive">
+        <table class="table erp-reference-table table-sm align-middle mb-0">
+          <thead><tr><th>Од. виміру</th><th class="text-end">Розрахункова потреба</th><th class="text-end">До закупівлі</th></tr></thead>
+          <tbody>{% for total in totals %}
+          <tr><td>{{ total.unit_name }}</td><td class="text-end">{{ total.quantity|v2_number }}</td><td class="text-end fw-semibold">{{ purchase_totals[total.unit_id]|v2_pack }}</td></tr>
+          {% endfor %}</tbody>
+        </table>
       </div>
     </div>
   {% endif %}
-  <p class="small text-muted">
-    Довідковий звіт V2: він не формує заявки та не змінює
-    наявний закупівельний модуль AgroERP.
-  </p>
+  </div>
 {% endblock %}

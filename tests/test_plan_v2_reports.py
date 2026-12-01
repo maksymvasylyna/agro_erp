@@ -13,7 +13,7 @@ from extensions import db
 from modules.plans.models import Plan, Treatment
 from modules.plans.operation_models import PlanMaterial, PlanOperation
 from modules.plans.v2_builder.reporting import (
-    DRAFT, READY, plan_rows, summary_rows, total_by_unit,
+    DRAFT, READY, plan_rows, summary_rows, total_by_unit, packaging_size,
 )
 from modules.reference.cultures.models import Culture
 from modules.reference.fields.season_models import FieldPlanting, FieldSeason
@@ -420,6 +420,64 @@ class V2ReportsTests(unittest.TestCase):
         ).get_data(as_text=True)
         self.assertIn("182.50", all_html)
         self.assertEqual(Treatment.query.count(), 0)
+
+    def test_summary_packaging_rounds_aggregated_materials_and_keeps_plan_quantities(self):
+        product = db.session.get(Product, self.ids["product"])
+        product.container = "5 л"
+        db.session.commit()
+        first = self.created(payload=self.payload(
+            self.operation(self.ids["spray"], self.material("product", product.id, "0.6")),
+            self.operation(self.ids["spray"], self.material("product", product.id, "0.4")),
+            self.operation(self.ids["sow"], self.material("seed", self.ids["seed"], "1")),
+        ))
+        second = self.created(field_id=self.ids["legacy_field"], payload=self.payload(
+            self.operation(self.ids["spray"], self.material("product", product.id, "0.6")),
+        ))
+        for plan in (first, second):
+            self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        for plan in (first, second):
+            self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
+        rows = summary_rows(first.season)
+        prod = next(r for r in rows if r["material_key"] == f"product:{product.id}")
+        seed = next(r for r in rows if r["material_key"].startswith("seed:"))
+        self.assertEqual(prod["quantity"], Decimal("112.500"))
+        self.assertEqual(prod["pack_size"], Decimal("5"))
+        self.assertEqual(prod["purchase_quantity"], Decimal("115"))
+        self.assertEqual(seed["quantity"], Decimal("82.500"))
+        self.assertEqual(seed["purchase_quantity"], Decimal("83"))
+        self.assertEqual({r["unit_name"]:r["quantity"] for r in
+                          total_by_unit(rows, quantity_key="purchase_quantity")},
+                         {"л":Decimal("115"), "п.о.":Decimal("83")})
+        html = self.client.get("/v2/plans/summary").get_data(as_text=True)
+        self.assertIn("112.50", html)
+        self.assertIn("115.00", html)
+        self.assertIn("Тара / фасування", html)
+        self.assertIn("До закупівлі", html)
+        self.assertNotIn("Кількість планів", html)
+        self.assertNotIn("Рядків ТМЦ", html)
+        self.assertNotIn("Довідковий звіт V2", html)
+        nav = re.search(r'<nav class="erp-page-nav[^>]*>(.*?)</nav>', html, re.S)
+        self.assertIsNotNone(nav)
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav.group(1)), ["/plans/", "/"])
+        before = [(m.id,m.quantity,m.rate) for m in PlanMaterial.query.order_by(PlanMaterial.id)]
+        product.container = "0,12 л"
+        db.session.commit()
+        prod = next(r for r in summary_rows(first.season) if r["type"] == "Продукти")
+        self.assertEqual(prod["purchase_quantity"], Decimal("112.56"))
+        product.container = "5 кг"
+        db.session.commit()
+        rows = summary_rows(first.season)
+        prod = next(r for r in rows if r["type"] == "Продукти")
+        self.assertIsNone(prod["pack_size"])
+        self.assertIsNone(prod["purchase_quantity"])
+        self.assertIsNone(next(r["quantity"] for r in total_by_unit(rows, quantity_key="purchase_quantity") if r["unit_name"] == "л"))
+        self.assertIn("Не визначено", self.client.get("/v2/plans/summary").get_data(as_text=True))
+        self.assertEqual(self.client.get("/v2/plans/summary/pdf").status_code, 200)
+        self.assertEqual(before, [(m.id,m.quantity,m.rate) for m in PlanMaterial.query.order_by(PlanMaterial.id)])
+        for raw in (None, "", "0 л", "-1 л", "5/10 л", "5 кг", "10", "5 л + 10 л"):
+            self.assertIsNone(packaging_size(raw, "л"), raw)
+        self.assertEqual(packaging_size("0,12 кг", "кг"), Decimal("0.12"))
 
     def test_filters_use_season_company_crop_and_no_fanout(self):
         plan = self.created()

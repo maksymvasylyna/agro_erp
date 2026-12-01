@@ -17,7 +17,7 @@ from reportlab.platypus import (
     KeepTogether, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
-from modules.plans.v2_builder.reporting import stage_label, plan_stage, total_by_unit, material_labels, format2
+from modules.plans.v2_builder.reporting import stage_label, plan_stage, total_by_unit, material_labels, format2, format_pack
 
 FONT = "AgroERP-V2-DejaVu"
 INK = colors.HexColor("#23364b")
@@ -144,13 +144,14 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
         Spacer(1, 14),
     ]
     table_rows = [[_p(text, styles["header"]) for text in
-                   ("ТМЦ", "Виробник", "Категорія", "Кількість", "Одиниця", "Плани", "Рядки")]]
+                   ("ТМЦ", "Виробник", "Категорія", "Од. виміру", "Розрахункова потреба", "Тара / фасування", "До закупівлі")]]
     for row in rows:
         table_rows.append([
             _p(row["name"], styles["small"]), _p(row["manufacturer_name"], styles["small"]), _p(row["category_name"], styles["small"]),
-            _p(format2(row["quantity"]), styles["small"]),
             _p(row["unit_name"], styles["small"]),
-            _p(row["plans"], styles["small"]), _p(row["lines"], styles["small"]),
+            _p(format2(row["quantity"]), styles["small"]),
+            _p(format_pack(row["pack_size"]) if row["pack_size"] is not None else "Не визначено", styles["small"]),
+            _p(format_pack(row["purchase_quantity"]), styles["small"]),
         ])
     if len(table_rows) == 1:
         table_rows.append([
@@ -159,16 +160,14 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]),
         ])
-    elements.append(_table(table_rows, [210, 105, 145, 85, 70, 42, 45]))
+    elements.append(_table(table_rows, [190, 110, 125, 66, 103, 92, 86]))
     elements.append(Spacer(1, 17))
     elements.append(_p("Підсумки за одиницями виміру", styles["body"]))
+    rounded = {r["unit_id"]: r["quantity"] for r in
+               total_by_unit(rows, quantity_key="purchase_quantity")}
     for total in total_by_unit(rows):
         elements.append(_p(
-            f'{format2(total["quantity"])} {total["unit_name"]}', styles["body"]
+            f'{total["unit_name"]}: потреба {format2(total["quantity"])} · '
+            f'до закупівлі {format_pack(rounded[total["unit_id"]])}', styles["body"]
         ))
-    elements.append(Spacer(1, 9))
-    elements.append(_p(
-        "Сума для різних одиниць виміру не розраховується.",
-        styles["small"]
-    ))
     return _response(elements, f"AgroERP_V2_needs_{season.year}_{stage}.pdf")
