@@ -49,9 +49,19 @@
   <p class="small text-muted">{{ 'Скасування затвердження' if stage == 'approved' else 'Затвердження та видалення' }} доступне після <a href="{{ url_for('admin_auth.login', next=request.path) }}">входу адміністратора</a>.</p>
   {% endif %}
   {% for cluster_groups in groups|groupby('cluster_id')|sort(attribute='list.0.cluster', case_sensitive=false) %}
-  <section class="mb-3" data-ready-cluster>
-    <h5 class="mt-3 mb-2" style="color:var(--erp-navy)">{{ cluster_groups.list[0].cluster }}</h5>
-    <div class="d-grid gap-2">
+  {% set cluster_totals = namespace(total=0,ready=0,approved=0) %}
+  {% for group in cluster_groups.list %}
+    {% set cluster_totals.total = cluster_totals.total + group.fields|length %}
+    {% set cluster_totals.ready = cluster_totals.ready + group.fields|selectattr('state','equalto','ready')|list|length %}
+    {% set cluster_totals.approved = cluster_totals.approved + group.fields|selectattr('state','equalto','approved')|list|length %}
+  {% endfor %}
+  <details class="card erp-form-card mb-3" data-ready-cluster data-cluster="{{ cluster_groups.grouper }}">
+    <summary class="p-3" style="border-left:3px solid var(--erp-gold);border-radius:inherit">
+      <strong style="color:var(--erp-navy)">{{ cluster_groups.list[0].cluster }}</strong>
+      <span class="float-end small text-muted"><span data-cluster-company-count>{{ cluster_groups.list|length }}</span> · підприємства</span>
+      <div class="mt-2" data-cluster-progress>{{ progress(cluster_totals.total,cluster_totals.ready,cluster_totals.approved) }}</div>
+    </summary>
+    <div class="d-grid gap-2 px-3 pb-3">
     {% for group in cluster_groups.list %}
     {% set ready = group.fields|selectattr('state','equalto','ready')|list|length %}
     {% set approved = group.fields|selectattr('state','equalto','approved')|list|length %}
@@ -90,7 +100,7 @@
     </details>
     {% endfor %}
     </div>
-  </section>
+  </details>
   {% endfor %}
   <p id="ready-empty" class="text-muted" {% if groups %}hidden{% endif %}>Підприємств за обраними фільтрами немає.</p>
   {% if (stage == 'ready' and not ns.ready) or (stage == 'approved' and not ns.approved) %}<p class="text-muted small">Планів із таким статусом у сезоні немає.</p>{% endif %}
@@ -101,4 +111,4 @@
   {% endif %}
 </div>
 {% endblock %}
-{% block scripts %}<script src="{{ url_for('static', filename='js/v2_ready_dashboard.js', v='3') }}" defer></script>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/v2_ready_dashboard.js', v='4') }}" defer></script>{% endblock %}
