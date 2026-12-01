@@ -211,6 +211,91 @@ class V2ReportsTests(unittest.TestCase):
         self.assertEqual(PlanMaterial.query.count(),0)
         self.assertIn("2 / 0",self.client.get(url).get_data(as_text=True))
 
+    def test_approved_dashboard_groups_and_only_displays_approved_v2(self):
+        url = "/v2/plans/approved"
+        empty = self.client.get(url).get_data(as_text=True)
+        self.assertIn('data-stage="approved"', empty)
+        self.assertIn("2 / 0", empty)
+        self.assertIn("Затверджених планів немає.", empty)
+        self.assertNotIn("data-ready-row", empty)
+        p1 = self.created()
+        p2 = self.created(field_id=self.ids["legacy_field"])
+        self.assertEqual(self.post_action(p1.id, "submit").status_code, 302)
+        self.assertEqual(self.post_action(p2.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        self.assertEqual(self.post_action(p1.id, "approve").status_code, 302)
+        html = self.client.get(url).get_data(as_text=True)
+        self.assertIn("2 / 1", html)
+        self.assertIn("50.0%", html)
+        self.assertIn("Затверджені: 1 · Не затверджені: 1", html)
+        self.assertIn("data-ready-cluster", html)
+        self.assertIn("data-ready-company", html)
+        self.assertEqual(html.count("data-ready-row"), 1)
+        self.assertIn("TEST-V2-101", html)
+        self.assertNotIn("TEST-V2-102", html)
+        self.assertIn(f'/v2/plans/plan/{p1.id}/pdf', html)
+        self.assertIn(f'/v2/plans/plan/{p1.id}/unlock', html)
+        self.assertNotIn(f'/v2/plans/plan/{p1.id}/delete', html)
+        self.assertNotIn("Редагувати", html)
+        self.assertIn('id="ready-bulk"', html)
+        self.assertIn('action="/v2/plans/approved/bulk"', html)
+        self.assertEqual(html.count('name="plan_ids"'), 1)
+        self.assertIn("Дозволити редагування обраних", html)
+        self.assertNotIn('value="delete"', html)
+        nav = re.search(r'<nav class="erp-page-nav[^>]*>(.*?)</nav>', html, re.S)
+        self.assertIsNotNone(nav)
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav.group(1)), ["/plans/", "/"])
+        for key in ("cluster", "company", "culture"):
+            self.assertIn(f'id="ready-filter-{key}"', html)
+        self.assertEqual(self.post_action(p1.id, "unlock").status_code, 302)
+        html = self.client.get(url).get_data(as_text=True)
+        self.assertIn("2 / 0", html)
+        self.assertNotIn("data-ready-row", html)
+        self.assertEqual(Plan.query.count(), 2)
+
+    def test_approved_bulk_unlock_is_atomic_admin_season_and_csrf_protected(self):
+        bulk = "/v2/plans/approved/bulk"
+        p1 = self.created()
+        p2 = self.created(field_id=self.ids["legacy_field"])
+        for plan in (p1, p2):
+            self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        ids = [str(p1.id), str(p2.id)]
+        data = {"season_id": str(self.ids["season"]), "plan_ids": ids, "action": "unlock"}
+        self.assertEqual(self.client.post(bulk, data=data).status_code, 403)
+        self.activate_demo_admin()
+        for plan in (p1, p2):
+            self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
+        self.assertEqual(self.client.get(bulk).status_code, 405)
+        self.assertEqual(self.client.post(bulk, data={**data, "season_id": "999"}).status_code, 409)
+        self.assertEqual(self.client.post(bulk, data={**data, "action": "delete"}).status_code, 400)
+        self.assertEqual(self.client.post(bulk, data={**data, "plan_ids": [ids[0], "999999"]}).status_code, 404)
+        self.assertTrue(p1.is_approved and p2.is_approved)
+        self.assertEqual(self.post_action(p2.id, "unlock").status_code, 302)
+        self.assertEqual(self.client.post(bulk, data=data).status_code, 409)
+        self.assertTrue(p1.is_approved)
+        self.assertEqual(self.post_action(p2.id, "approve").status_code, 302)
+        self.app.config["WTF_CSRF_ENABLED"] = True
+        self.assertEqual(self.client.post(bulk, data=data).status_code, 400)
+        html = self.client.get("/v2/plans/approved").get_data(as_text=True)
+        token = re.search(r'name="csrf_token"[^>]*value="([^"]+)"', html).group(1)
+        p1.season.is_closed = True
+        db.session.commit()
+        self.assertEqual(self.client.post(bulk, data={**data, "csrf_token": token}).status_code, 409)
+        p1.season.is_closed = False
+        db.session.commit()
+        ops = PlanOperation.query.count()
+        materials = PlanMaterial.query.count()
+        result = self.client.post(bulk, data={**data, "csrf_token": token})
+        self.assertEqual(result.status_code, 302)
+        self.assertTrue(result.location.endswith("/v2/plans/approved"))
+        self.assertFalse(p1.is_approved or p2.is_approved)
+        self.assertEqual(p1.status, READY)
+        self.assertEqual(p2.status, READY)
+        self.assertEqual(PlanOperation.query.count(), ops)
+        self.assertEqual(PlanMaterial.query.count(), materials)
+        self.assertEqual(self.client.get(self.endpoint()).status_code, 200)
+        self.assertEqual(self.client.get(self.endpoint(self.ids["legacy_field"])).status_code, 200)
+
     def test_needs_default_only_approved_and_all_counts_once(self):
         payload = self.payload(
             self.operation(
