@@ -138,6 +138,26 @@ class V2BuilderTests(unittest.TestCase):
             **extra,
         })
 
+    def test_constructor_has_only_standard_back_and_home_navigation(self):
+        from flask import url_for
+        with self.app.test_request_context():
+            back = url_for("plans.hub")
+            home = url_for("index")
+            single = url_for("v2_builder.select_fields", mode="single")
+            bulk = url_for("v2_builder.select_fields", mode="bulk")
+        page = self.client.get("/v2/plans/")
+        self.assertEqual(page.status_code, 200)
+        html = page.get_data(as_text=True)
+        nav = re.search(r'<nav class="erp-page-nav[^>]*>(.*?)</nav>', html, re.S)
+        self.assertIsNotNone(nav)
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav.group(1)), [back, home])
+        self.assertIn("← Назад", nav.group(1))
+        self.assertIn("До головного меню", nav.group(1))
+        self.assertIn(f'href="{single}"', html)
+        self.assertIn(f'href="{bulk}"', html)
+        for path in ("/v2/plans/ready", "/v2/plans/approved", "/v2/plans/summary"):
+            self.assertNotIn(f'href="{path}"', html)
+
     def test_new_editor_lists_actual_season_crop_and_reuses_picker(self):
         home = self.client.get("/v2/plans/").get_data(as_text=True)
         self.assertIn("Створити кілька планів за шаблоном", home)
