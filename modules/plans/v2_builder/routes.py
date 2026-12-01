@@ -318,12 +318,71 @@ def _verify_transition(*, admin=False):
 @v2_bp.get("/ready")
 def ready_list():
     season = current()
+    records = (FieldSeason.query.options(
+        joinedload(FieldSeason.field), joinedload(FieldSeason.company),
+        joinedload(FieldSeason.cluster),
+        selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture))
+        .filter_by(season_id=season.id).all())
+    plans = {p.field_id: p for p in season_plan_query(season, "all").all()
+             if p.status == READY}
+    groups = {}
+    for record in sorted(records, key=lambda x: (
+            x.cluster.name.casefold(), x.cluster_id,
+            x.company.name.casefold(), x.company_id, x.field.name.casefold(), x.field_id)):
+        group = groups.setdefault((record.cluster_id, record.company_id), {
+            "id": f"{record.cluster_id}-{record.company_id}",
+            "cluster_id": record.cluster_id, "cluster": record.cluster.name,
+            "company_id": record.company_id, "company": record.company.name,
+            "fields": [], "ready": []})
+        plan = plans.get(record.field_id)
+        cultures = sorted({(p.culture_id, p.culture.name) for p in record.plantings})
+        state = ("approved" if plan.is_approved else "ready") if plan else "none"
+        group["fields"].append({
+            "id": record.field_id, "state": state,
+            "cultures": [{"id": key, "name": name} for key, name in cultures],
+        })
+        if state == "ready":
+            group["ready"].append({"plan": plan, "record": record,
+                                   "culture": ", ".join(name for _, name in cultures) or "—"})
+    field_ids = {record.field_id for record in records}
     return render_template(
-        "v2_builder/status_list.html",
-        title="Готові технологічні плани V2",
-        rows=plan_rows(season, "ready"),
-        stage="ready", action_form=SaveV2PlanForm(), **context(),
+        "v2_builder/ready_dashboard.html", groups=list(groups.values()),
+        orphan_rows=[item for item in plan_rows(season, "ready")
+                     if item["plan"].field_id not in field_ids],
+        action_form=SaveV2PlanForm(), **context(),
     )
+
+
+@v2_bp.post("/ready/bulk")
+def ready_bulk_action():
+    _verify_transition(admin=True)
+    action = request.form.get("action")
+    if action not in ("approve", "delete"):
+        abort(400, description="Невідома масова дія.")
+    raw = request.form.getlist("plan_ids")
+    try:
+        ids = sorted({int(value) for value in raw})
+    except (TypeError, ValueError):
+        abort(400, description="Некоректний перелік планів.")
+    if not ids or len(raw) > 5000 or ids[0] <= 0:
+        abort(400, description="Оберіть готові плани.")
+    # Lock in stable order and validate the complete selection before any write.
+    plans = [_existing_v2_for_action(plan_id) for plan_id in ids]
+    if any(p.status != READY or p.is_approved or
+           (action == "approve" and not p.operations) for p in plans):
+        abort(409, description="Один або декілька планів більше не доступні для цієї дії.")
+    try:
+        for plan in plans:
+            if action == "approve":
+                plan.is_approved = True
+            else:
+                db.session.delete(plan)
+        db.session.commit()
+    except IntegrityError:
+        db.session.rollback()
+        abort(409, description="Не вдалося виконати масову дію. Жоден план не змінено.")
+    flash(f"{'Затверджено' if action == 'approve' else 'Видалено'} планів: {len(ids)}.", "success")
+    return redirect(url_for("v2_builder.ready_list"))
 
 
 @v2_bp.get("/approved")
