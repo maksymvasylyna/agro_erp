@@ -226,7 +226,7 @@ def bulk_save():
         message = str(error) if not isinstance(error, IntegrityError) else "Конфлікт даних. Оновіть вибір полів."
         return _bulk_editor(season, ids, form, submitted, message)
     flash(f"Створено {len(ids)} готових технологічних планів.", "success")
-    return redirect(url_for("v2_builder.ready_list"))
+    return redirect(url_for("plans.hub"))
 
 
 @v2_bp.route("/field/<int:field_id>", methods=["GET", "POST"])
@@ -272,7 +272,7 @@ def field_builder(field_id):
             plan.status = READY
             db.session.commit()
             flash("Технологічний план збережено в готових.", "success")
-            return redirect(url_for("v2_builder.ready_list"))
+            return redirect(url_for("plans.hub"))
         except (OperationValidationError, IntegrityError, ValueError) as error:
             db.session.rollback()
             error_message = str(error) if not isinstance(error, IntegrityError) else (
