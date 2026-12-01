@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "base.html" import erp_navigation %}
-{% block title %}Зведена потреба ТМЦ V2{% endblock %}
-{% block header %}Зведена потреба в ТМЦ V2{% endblock %}
+{% block title %}Зведена потреба ТМЦ{% endblock %}
+{% block header %}Зведена потреба в ТМЦ{% endblock %}
 
 {% block content %}
   {{ erp_navigation(url_for('plans.hub'), url_for('index')) }}
@@ -14,7 +14,7 @@
         <option value="approved" {{ 'selected' if stage == 'approved' }}>Затверджені</option>
         <option value="ready" {{ 'selected' if stage == 'ready' }}>Готові (без затвердження)</option>
         <option value="draft" {{ 'selected' if stage == 'draft' }}>Чернетки</option>
-        <option value="all" {{ 'selected' if stage == 'all' }}>Усі V2 (для контролю)</option>
+        <option value="all" {{ 'selected' if stage == 'all' }}>Усі плани (для контролю)</option>
       </select>
     </div>
     <div class="col-md-3">

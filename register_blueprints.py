@@ -79,3 +79,35 @@ def register_blueprints(app):
     app.register_blueprint(warehouse_requests_bp)
 
     app.register_blueprint(summary_bp)
+
+
+    # Main production planning is now exclusively the new builder. Keep
+    # registered legacy blueprints for compatibility of imports/url_for,
+    # but intercept their HTTP routes before any old action can run.
+    # The isolated legacy test factory stays available for rollback checks.
+    from flask import abort, redirect, request, url_for
+
+    @app.before_request
+    def retire_legacy_planning():
+        if not app.config.get("AGROERP_V2_PRODUCTION_ENABLED"):
+            return None
+        destinations = {
+            "new_plans": "v2_builder.index",
+            "ready_plans": "v2_builder.ready_list",
+            "approved_plans": "v2_builder.approved_list",
+            "summary": "v2_builder.summary",
+        }
+        target = destinations.get(request.blueprint)
+        if target is None:
+            return None
+        if request.method in ("GET", "HEAD"):
+            # Old detail IDs/PDF routes are not reused for new plans.
+            # Redirect to the corresponding list instead.
+            filters = {}
+            if request.blueprint == "summary":
+                for key in ("company_id", "culture_id"):
+                    value = request.args.get(key, type=int)
+                    if value is not None and value > 0:
+                        filters[key] = value
+            return redirect(url_for(target, **filters), code=302)
+        abort(410, description="Попередню версію планування вимкнено. Відкрийте розділ «Плани».")

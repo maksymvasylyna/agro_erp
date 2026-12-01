@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "base.html" import erp_navigation %}
-{% block title %}{{ 'Затверджені' if stage == 'approved' else 'Готові' }} технологічні плани V2{% endblock %}
-{% block header %}{{ 'Затверджені' if stage == 'approved' else 'Готові' }} технологічні плани V2{% endblock %}
+{% block title %}{{ 'Затверджені' if stage == 'approved' else 'Готові' }} технологічні плани{% endblock %}
+{% block header %}{{ 'Затверджені' if stage == 'approved' else 'Готові' }} технологічні плани{% endblock %}
 {% block content %}
 {{ erp_navigation(url_for('plans.hub'), url_for('index')) }}
 <div class="erp-reference-page" id="ready-dashboard" data-stage="{{ stage }}">
-  <p class="text-muted small">Сезон {{ active_year }}. {% if stage == 'approved' %}Виконання затвердження: затверджені плани V2 від загальної кількості полів поточного сезону.{% else %}Виконання: готові та затверджені плани V2 від загальної кількості полів поточного сезону.{% endif %} Показники враховують фільтри.</p>
+  <p class="text-muted small">Сезон {{ active_year }}. {% if stage == 'approved' %}Виконання затвердження: затверджені плани від загальної кількості полів поточного сезону.{% else %}Виконання: готові та затверджені плани від загальної кількості полів поточного сезону.{% endif %} Показники враховують фільтри.</p>
   <div class="row g-3 mb-3">
     {% for key,label in [('cluster','Кластер'),('company','Підприємство'),('culture','Культура')] %}
     <div class="col-md-4"><label for="ready-filter-{{ key }}" class="form-label">{{ label }}</label><select class="form-select" id="ready-filter-{{ key }}"><option value="">Усі</option></select></div>

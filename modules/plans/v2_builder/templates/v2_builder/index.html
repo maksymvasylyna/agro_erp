@@ -1,7 +1,10 @@
 {% extends "base.html" %}
 {% from "base.html" import erp_navigation %}
-{% block title %}Технологічні плани V2{% if config.get('AGROERP_V2_PREVIEW') %} — тест{% endif %}{% endblock %}
-{% block header %}🌱 Конструктор планів V2{% endblock %}
+{% from "plans_menu.html" import plan_tile %}
+{% block body_attributes %} class="erp-home-page erp-plans-page"{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css', v='2') }}">{% endblock %}
+{% block title %}Технологічні плани{% if config.get('AGROERP_V2_PREVIEW') %} — тест{% endif %}{% endblock %}
+{% block header %}Конструктор планів{% endblock %}
 
 {% block content %}
   {{ erp_navigation(url_for('plans.hub'), url_for('index')) }}
@@ -16,9 +19,9 @@
   {% if season.is_closed %}
     <div class="alert alert-warning">Сезон закритий для створення планів.</div>
   {% else %}
-  <div class="row g-3">
-    <div class="col-md-6"><a class="card h-100 text-decoration-none border-success" href="{{ url_for('v2_builder.select_fields', mode='single') }}"><div class="card-body text-center"><h5>📍 Створити план по полю</h5><p class="text-muted mb-0">Індивідуальна технологія</p></div></a></div>
-    <div class="col-md-6"><a class="card h-100 text-decoration-none border-success" href="{{ url_for('v2_builder.select_fields', mode='bulk') }}"><div class="card-body text-center"><h5>📋 Створити кілька планів за шаблоном</h5><p class="text-muted mb-0">Одна технологія для полів однієї культури</p></div></a></div>
-  </div>
+  <nav class="erp-home-grid erp-plans-grid" aria-label="Режими планування">
+    {{ plan_tile('single', 'Створити план по полю', 'Індивідуальна технологія.', url_for('v2_builder.select_fields', mode='single')) }}
+    {{ plan_tile('bulk', 'Створити кілька планів за шаблоном', 'Одна технологія для полів однієї культури.', url_for('v2_builder.select_fields', mode='bulk')) }}
+  </nav>
   {% endif %}
 {% endblock %}
