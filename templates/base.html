@@ -34,8 +34,9 @@
   <title>{% block title %}AgroERP{% endblock %}</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/agro.css') }}">
+  {% block extra_head %}{% endblock %}
 </head>
-<body>
+<body{% block body_attributes %}{% endblock %}>
   <div class="container mt-4">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2" id="erp-topbar">
       <div class="d-flex flex-wrap align-items-center" id="erp-topbar-left">
