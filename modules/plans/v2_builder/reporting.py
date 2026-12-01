@@ -5,7 +5,8 @@ one requested harvest season and optional seasonal company/crop filters. The
 query never joins FieldPlanting directly to PlanMaterial, so multiple crop
 allocations cannot multiply material quantities.
 """
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, ROUND_HALF_UP, ROUND_CEILING, InvalidOperation
+import re
 from modules.materials.registry import resolve_material
 
 from sqlalchemy import and_, case, func
@@ -140,6 +141,49 @@ def plan_rows(season, stage="all"):
             for plan in plans]
 
 
+def packaging_size(raw, unit_name):
+    """Accept one positive explicit size in the row's canonical unit.
+
+    Multiple alternatives, descriptive text and different units must not be
+    guessed or converted. The existing product dictionary uses e.g. 0,12 кг.
+    """
+    if not raw or not unit_name:
+        return None
+    match = re.fullmatch(r"\s*([0-9]+(?:[.,][0-9]+)?)\s*(.*?)\s*", str(raw))
+    if not match or match.group(2).casefold() != unit_name.strip().casefold():
+        return None
+    try:
+        size = Decimal(match.group(1).replace(",", "."))
+    except InvalidOperation:
+        return None
+    return size if size.is_finite() and size > 0 else None
+
+
+def packaging_requirement(quantity, *, source, unit_id, unit_name, metadata, seed_packaging):
+    """Round after aggregation, in the same unit, using the current dictionary."""
+    if metadata.get("unit_id") != unit_id:
+        return {"pack_size": None, "purchase_quantity": None}
+    raw = seed_packaging if source == "seed" else metadata.get("container")
+    size = packaging_size(raw, unit_name)
+    # A sowing unit is itself one indivisible commercial unit. Do not infer
+    # a kilogram pack, or override an explicitly entered but ambiguous size.
+    if source == "seed" and not (raw or "").strip() and unit_name.strip().casefold() in (
+            "п.од.", "п.о.", "п. од.", "посівна одиниця"):
+        size = Decimal("1")
+    if size is None:
+        return {"pack_size": None, "purchase_quantity": None}
+    count = (quantity / size).to_integral_value(rounding=ROUND_CEILING)
+    return {"pack_size": size, "purchase_quantity": count * size}
+
+
+def format_pack(value):
+    """Preserve sub-unit packaging precision rather than hiding small packs."""
+    if value is None:
+        return "—"
+    value = Decimal(str(value))
+    return format(value, "f") if value.as_tuple().exponent < -2 else format2(value)
+
+
 def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
     """Aggregate one material once per operation, without area/crop join fanout.
 
@@ -154,6 +198,7 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
             PlanMaterial.product_id.label("product_id"),
             PlanMaterial.unit_id.label("unit_id"),
             func.max(Seed.name).label("seed_name"),
+            func.max(Seed.packaging).label("seed_packaging"),
             func.max(Product.name).label("product_name"),
             func.min(PlanMaterial.material_name_snapshot).label("snapshot_name"),
             func.max(Unit.name).label("unit_name"),
@@ -198,7 +243,13 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
         source = "seed" if item.seed_id is not None else "product"
         source_id = item.seed_id if source == "seed" else item.product_id
         metadata = resolve_material(f"{source}:{source_id}", include_archived=True) or {}
+        quantity = Decimal(str(item.quantity))
+        packaging = packaging_requirement(
+            quantity, source=source, unit_id=item.unit_id, unit_name=item.unit_name,
+            metadata=metadata, seed_packaging=item.seed_packaging,
+        )
         results.append({
+            **packaging,
             "category_name": metadata.get("category_name") or "—",
             "manufacturer_name": metadata.get("manufacturer_name") or "—",
             "material_key": f"{source}:{source_id}",
@@ -207,7 +258,7 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
                     or item.snapshot_name,
             "unit_id": item.unit_id,
             "unit_name": item.unit_name,
-            "quantity": Decimal(str(item.quantity)),
+            "quantity": quantity,
             "lines": item.lines,
             "plans": item.plans,
         })
@@ -215,12 +266,14 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
                                             row["unit_name"], row["material_key"]))
 
 
-def total_by_unit(rows):
-    """Meaningful totals only within the same canonical measurement unit."""
+def total_by_unit(rows, *, quantity_key="quantity"):
+    """Do not present a partial purchase sum as complete when a pack is unknown."""
     totals = {}
     for row in rows:
         key = (row["unit_id"], row["unit_name"])
-        totals[key] = totals.get(key, Decimal("0")) + row["quantity"]
+        previous = totals.get(key, Decimal("0"))
+        quantity = row[quantity_key]
+        totals[key] = None if previous is None or quantity is None else previous + quantity
     return [
         {"unit_id": key[0], "unit_name": key[1], "quantity": quantity}
         for key, quantity in sorted(totals.items(), key=lambda entry: entry[0][1])

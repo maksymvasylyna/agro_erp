@@ -32,7 +32,7 @@ from modules.reference.treatment_types.models import TreatmentType
 from modules.reference.companies.models import Company
 from modules.reference.cultures.models import Culture
 from modules.plans.v2_builder.reporting import (
-    DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage, material_labels, format2,
+    DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage, material_labels, format2, format_pack,
     plan_with_operations, season_plan_query, stage_label, summary_rows,
     total_by_unit,
 )
@@ -52,6 +52,11 @@ class SaveV2PlanForm(FlaskForm):
 @v2_bp.app_template_filter("v2_number")
 def v2_number(value):
     return format2(value)
+
+
+@v2_bp.app_template_filter("v2_pack")
+def v2_pack(value):
+    return format_pack(value)
 
 
 @v2_bp.before_request
@@ -553,6 +558,8 @@ def _v2_summary_content():
     return {
         "season": season, "stage": stage,
         "rows": rows, "totals": total_by_unit(rows),
+        "purchase_totals": {r["unit_id"]: r["quantity"] for r in
+                            total_by_unit(rows, quantity_key="purchase_quantity")},
         "company_id": company_id, "culture_id": culture_id,
         "companies": companies, "cultures": cultures,
     }
