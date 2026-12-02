@@ -12,7 +12,7 @@ os.environ["SECRET_KEY"] = "material-registry-test-only-2026"
 from app import create_app
 from extensions import db
 from modules.materials.registry import (
-    MATERIAL_SOURCES, list_materials, material_registry, resolve_material,
+    MATERIAL_SOURCES, list_materials, material_registry, resolve_material, resolve_materials,
 )
 from modules.reference.categories.models import Category
 from modules.reference.manufacturers.models import Manufacturer
@@ -85,6 +85,19 @@ class MaterialRegistryTests(unittest.TestCase):
         self.assertIsNone(resolve_material("seed:0"))
         self.assertIsNone(resolve_material("seed:1 OR 1=1"))
         self.assertIsNone(resolve_material("seed:-1"))
+
+    def test_batch_resolution_preserves_typed_identity_and_archive_rules(self):
+        product = f"product:{self.product.id}"
+        seed = f"seed:{self.seed.id}"
+        archived = f"seed:{self.archived_seed.id}"
+        keys = [product, seed, archived, seed, None, {}, "seed:0", "seed:999999"]
+        rows = resolve_materials(keys)
+        self.assertEqual(set(rows), {product, seed})
+        self.assertEqual(rows[product], resolve_material(product))
+        self.assertEqual(rows[seed], resolve_material(seed))
+        self.assertEqual(set(resolve_materials(keys, include_archived=True)),
+                         {product, seed, archived})
+        self.assertEqual(resolve_materials([]), {})
 
     def test_live_changes_are_visible_without_copy_or_reindex(self):
         key = f"seed:{self.seed.id}"
