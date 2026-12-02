@@ -228,7 +228,98 @@ def apply_revision():
 
 
 def apply_if_requested():
-    if os.getenv(ENV_NAME) != ENV_TOKEN:
+    if os.getenv(ENV_NAME) == ENV_TOKEN:
+        result = apply_revision()
+        print("AgroERP 2027 revision:", result, flush=True)
+    result = apply_area_patch_20261202()
+    if result is not None:
+        print("AgroERP 2027 December area revision:", result, flush=True)
+
+
+# Second source revision: exact delta is supplied only by the production
+# service environment, not committed to the repository.
+def apply_area_patch_20261202():
+    raw = os.getenv("AGROERP_2027_AREA_PATCH_20261202")
+    if not raw or raw == "0":
         return
-    result = apply_revision()
-    print("AgroERP 2027 revision:", result, flush=True)
+    if db.engine.dialect.name != "postgresql" or db.engine.url.database != "agro_erp_db":
+        raise RuntimeError("2027 area patch is restricted to the main PostgreSQL database")
+    patch = json.loads(raw)
+    key = "structure_2027_revision_2026_12_02"
+    expected_count = 544
+    expected_before, expected_after = Decimal("34142.59"), Decimal("34120.20")
+    if not isinstance(patch, list) or len(patch) != 9:
+        raise RuntimeError("Incorrect area patch cardinality")
+    delta = {}
+    for item in patch:
+        name, old, new = item
+        old, new = Decimal(old), Decimal(new)
+        if name in delta or not old.is_finite() or not new.is_finite() or min(old, new) <= 0 or old == new or old != old.quantize(Decimal("0.01")) or new != new.quantize(Decimal("0.01")):
+            raise RuntimeError("Invalid area patch")
+        delta[name] = (old, new)
+    if sum((new-old for old, new in delta.values()), Decimal("0")) != expected_after-expected_before:
+        raise RuntimeError("Incorrect total patch delta")
+    _, baseline = _revision()
+    if not set(delta).issubset(baseline):
+        raise RuntimeError("Unknown field in patch")
+    for name, (old, new) in delta.items():
+        if Decimal(baseline[name]["area"]) != old:
+            raise RuntimeError("Source baseline differs from patch")
+
+    with db.engine.begin() as conn:
+        conn.execute(text("SELECT pg_advisory_xact_lock(2027, 547)"))
+        if conn.execute(text("SELECT 1 FROM agroerp_structure_revisions WHERE operation_key=:key"), {"key":key}).first():
+            return {"already_applied": True}
+        if not conn.execute(text("SELECT 1 FROM agroerp_structure_revisions WHERE operation_key=:key"), {"key":OPERATION}).first():
+            raise RuntimeError("Prior revision not recorded")
+        season = conn.execute(text("SELECT id,is_closed FROM seasons WHERE year=2027 FOR UPDATE")).mappings().one()
+        if season["is_closed"]:
+            raise RuntimeError("2027 season closed")
+        sid = season["id"]
+        def records():
+            rows = conn.execute(text("""
+                SELECT fs.id AS record_id, fs.field_id, fs.area AS field_area,
+                       f.name AS field, c.name AS company, fp.id AS planting_id,
+                       fp.area AS planted_area, cu.name AS culture
+                FROM field_seasons fs JOIN fields f ON f.id=fs.field_id
+                JOIN companies c ON c.id=fs.company_id
+                JOIN field_plantings fp ON fp.field_season_id=fs.id
+                JOIN cultures cu ON cu.id=fp.culture_id
+                WHERE fs.season_id=:sid ORDER BY fs.id
+                FOR UPDATE OF fs, fp
+            """), {"sid":sid}).mappings().all()
+            result = {r["field"]:r for r in rows}
+            season_count = conn.execute(text("SELECT count(*) FROM field_seasons WHERE season_id=:sid"), {"sid":sid}).scalar_one()
+            if len(rows) != expected_count or len(result) != expected_count or season_count != expected_count or set(result) != set(baseline):
+                raise RuntimeError("2027 membership/planting count changed")
+            return result
+        def verify(rows, revised):
+            total = Decimal("0")
+            for name, source in baseline.items():
+                r = rows[name]
+                area = delta[name][1] if revised and name in delta else Decimal(source["area"])
+                if (r["company"] != source["company"] or
+                    r["culture"] != CULTURE_ALIASES.get(source["culture"],source["culture"]) or
+                    Decimal(str(r["field_area"])) != area or
+                    Decimal(str(r["planted_area"])) != area):
+                    raise RuntimeError("2027 source mismatch: "+name)
+                total += area
+            if total != (expected_after if revised else expected_before):
+                raise RuntimeError("2027 total mismatch")
+        before = records()
+        verify(before, False)
+        for name, (old, new) in delta.items():
+            r = before[name]
+            if conn.execute(text("SELECT count(*) FROM plans WHERE season_id=:sid AND field_id=:fid"), {"sid":sid,"fid":r["field_id"]}).scalar_one():
+                raise RuntimeError("Dependent plan exists: "+name)
+            a = conn.execute(text("UPDATE field_seasons SET area=:new WHERE id=:id AND season_id=:sid AND area=:old"), {"new":str(new),"old":str(old),"id":r["record_id"],"sid":sid})
+            b = conn.execute(text("UPDATE field_plantings SET area=:new WHERE id=:id AND field_season_id=:fs AND area=:old"), {"new":str(new),"old":str(old),"id":r["planting_id"],"fs":r["record_id"]})
+            if a.rowcount != 1 or b.rowcount != 1:
+                raise RuntimeError("Unexpected update cardinality")
+        verify(records(), True)
+        conn.execute(text("""
+            INSERT INTO agroerp_structure_revisions
+            (operation_key,season_year,before_count,after_count,before_area,after_area,details)
+            VALUES (:key,2027,544,544,:before,:after,:details)
+        """), {"key":key,"before":str(expected_before),"after":str(expected_after),"details":json.dumps([{"action":"area","field":name,"before":str(old),"after":str(new)} for name,(old,new) in sorted(delta.items())],ensure_ascii=False)})
+        return {"updated":9,"fields":544,"area_ha":str(expected_after)}
