@@ -76,3 +76,10 @@ if os.environ.get("AGROERP_NORMALIZE_LIMAGRAIN_NAMES_LATIN_ONCE") == (
 # migration the existing main WSGI retains legacy routes and adds V2 routes.
 from modules.plans.v2_production import activate_if_enabled
 activate_if_enabled(app)
+
+
+# One-time operator-approved assignment of units to existing seed categories.
+if os.environ.get("AGROERP_SEED_UNITS_ONCE") == "APPLY_SEED_CATEGORY_UNITS_20261202":
+    from modules.reference.seeds.unit_migration import run_once as assign_seed_units
+    with app.app_context():
+        app.logger.warning("AgroERP seed units: %s", assign_seed_units())
