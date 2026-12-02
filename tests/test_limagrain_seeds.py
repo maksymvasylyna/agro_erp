@@ -89,6 +89,31 @@ class LimagrainSeedCatalogTests(unittest.TestCase):
             validate_catalog(bad)
 
 
+class SeedUnitMigrationTests(unittest.TestCase):
+    def test_category_mapping_and_existing_units(self):
+        from modules.reference.seeds.unit_migration import build_updates
+        categories = ["Насіння кукурудзи", "Насіння соняшнику",
+                      "Насіння ріпаку озимого", "Насіння пшениці",
+                      "Насіння ячменю", "Насіння гороху", "Насіння сої"]
+        rows = [{"id": i, "category": category,
+                 "packaging_unit_id": 4 if i == 0 else None}
+                for i, category in enumerate(categories)]
+        changes, counts = build_updates(rows, {"п.од.": 4, "т": 1})
+        self.assertEqual(counts, {"п.од.": 3, "т": 3})
+        self.assertEqual({r["id"]: r["new_unit"] for r in changes},
+                         {1: 4, 2: 4, 3: 1, 4: 1, 5: 1})
+        self.assertTrue(all(r["old_unit"] is None for r in changes))
+        with self.assertRaises(ValueError):
+            build_updates(rows, {"т": 1})
+
+    def test_wrong_existing_unit_is_recorded_for_audit(self):
+        from modules.reference.seeds.unit_migration import build_updates
+        rows = [{"id": 8, "category": "Насіння гороху", "packaging_unit_id": 4}]
+        changes, counts = build_updates(rows, {"п.од.": 4, "т": 1})
+        self.assertEqual(changes, [{"id": 8, "old_unit": 4, "new_unit": 1}])
+        self.assertEqual(counts, {"т": 1})
+
+
 class LimagrainSeedDirectoryTests(unittest.TestCase):
     def setUp(self):
         self.app = create_app()
