@@ -7,7 +7,7 @@ allocations cannot multiply material quantities.
 """
 from decimal import Decimal, ROUND_HALF_UP, ROUND_CEILING, InvalidOperation
 import re
-from modules.materials.registry import resolve_material
+from modules.materials.registry import resolve_materials
 
 from sqlalchemy import and_, case, func
 from sqlalchemy.orm import joinedload, selectinload
@@ -238,11 +238,17 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
         .order_by(PlanMaterial.seed_id, PlanMaterial.product_id,
                   PlanMaterial.unit_id)
     )
+    aggregated = query.all()
+    def material_key(item):
+        return f"seed:{item.seed_id}" if item.seed_id is not None else f"product:{item.product_id}"
+    metadata_by_key = resolve_materials(
+        (material_key(item) for item in aggregated), include_archived=True
+    )
     results = []
-    for item in query.all():
+    for item in aggregated:
         source = "seed" if item.seed_id is not None else "product"
         source_id = item.seed_id if source == "seed" else item.product_id
-        metadata = resolve_material(f"{source}:{source_id}", include_archived=True) or {}
+        metadata = metadata_by_key.get(material_key(item), {})
         quantity = Decimal(str(item.quantity))
         packaging = packaging_requirement(
             quantity, source=source, unit_id=item.unit_id, unit_name=item.unit_name,

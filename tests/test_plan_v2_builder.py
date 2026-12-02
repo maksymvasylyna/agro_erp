@@ -326,6 +326,49 @@ class V2BuilderTests(unittest.TestCase):
         self.assertEqual(self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(self.valid())}).status_code, 409)
         self.assertEqual(Plan.query.count(), 2)
 
+    def test_bulk_template_100_fields_uses_bounded_selects(self):
+        from sqlalchemy import event
+        original = FieldSeason.query.filter_by(field_id=self.ids["field"],
+                                                season_id=self.ids["season"]).one()
+        records = [original]
+        for i in range(99):
+            field = Field(name=f"LOAD-{i:03}", cluster_id=original.cluster_id,
+                          company_id=original.company_id,
+                          culture_id=original.plantings[0].culture_id,
+                          area=10.0, is_active=True)
+            record = FieldSeason(field=field, season_id=original.season_id,
+                                 company_id=original.company_id,
+                                 cluster_id=original.cluster_id, area=Decimal("10.00"))
+            record.plantings.append(FieldPlanting(culture_id=original.plantings[0].culture_id,
+                                                  area=Decimal("10.00")))
+            db.session.add_all([field, record])
+            records.append(record)
+        db.session.commit()
+        ids = [str(record.field_id) for record in records]
+        data = {"field_ids": ids, "season_id": str(self.ids["season"])}
+        payload = self.valid()
+        forged = self.valid()
+        forged[0]["materials"][0]["id"] = 999
+        bad = self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(forged)})
+        self.assertEqual(bad.status_code, 200)
+        self.assertEqual(Plan.query.count(), 0)
+        selects = []
+        def count_selects(conn, cursor, statement, parameters, context, executemany):
+            if statement.lstrip().upper().startswith("SELECT"):
+                selects.append(statement)
+        event.listen(db.engine, "before_cursor_execute", count_selects)
+        try:
+            response = self.client.post("/v2/plans/bulk/save", data={**data, "payload": json.dumps(payload)})
+        finally:
+            event.remove(db.engine, "before_cursor_execute", count_selects)
+        self.assertEqual(response.status_code, 302)
+        self.assertLess(len(selects), 30, f"Unexpected per-field SELECTs: {len(selects)}")
+        self.assertEqual(Plan.query.count(), 100)
+        self.assertEqual(PlanOperation.query.count(), 200)
+        self.assertEqual(PlanMaterial.query.count(), 200)
+        self.assertEqual(Treatment.query.count(), 0)
+        print(f"100-field template: {len(selects)} SELECTs")
+
     def test_edit_moves_operation_order_and_replaces_rows_without_duplicates(self):
         self.save(self.valid())
         plan = Plan.query.one()

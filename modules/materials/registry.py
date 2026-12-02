@@ -13,7 +13,7 @@ Design:
   directory can be added as a third UNION branch without changing keys.
 - This module does not expose HTTP endpoints, modify models or alter planning.
 """
-from sqlalchemy import Integer, String, cast, literal, select, union_all
+from sqlalchemy import Integer, String, and_, or_, cast, literal, select, union_all
 
 from extensions import db
 from modules.reference.categories.models import Category
@@ -119,8 +119,7 @@ def list_materials(*, source=None, include_archived=False, limit=50, offset=0):
     return [dict(row._mapping) for row in db.session.execute(stmt)]
 
 
-def resolve_material(material_key, *, include_archived=False):
-    """Resolve a typed TMC key to its current source record (or None)."""
+def _parse_material_key(material_key):
     if not isinstance(material_key, str):
         return None
     source, separator, raw_id = material_key.partition(":")
@@ -128,11 +127,40 @@ def resolve_material(material_key, *, include_archived=False):
             not raw_id.isascii() or not raw_id.isdecimal() or
             raw_id.startswith("0") or len(raw_id) > 18):
         return None
+    return source, int(raw_id)
+
+
+def resolve_materials(material_keys, *, include_archived=False):
+    """Resolve distinct typed keys in bounded batches, without a persistent cache.
+
+    All entries are read from the current directory. Invalid/unknown keys
+    are absent, archived rows are excluded unless explicitly requested.
+    """
+    parsed = sorted({key for raw in material_keys
+                     if (key := _parse_material_key(raw)) is not None})
+    if not parsed:
+        return {}
     registry = material_registry()
-    stmt = select(registry).where(
-        registry.c.source == source, registry.c.source_id == int(raw_id)
-    )
-    if not include_archived:
-        stmt = stmt.where(registry.c.is_archived.is_(False))
-    row = db.session.execute(stmt).mappings().first()
-    return dict(row) if row else None
+    result = {}
+    # Stay below SQLite/PG parameter limits even for large caller payloads.
+    for offset in range(0, len(parsed), 400):
+        batch = parsed[offset:offset + 400]
+        conditions = []
+        for source in sorted(MATERIAL_SOURCES):
+            ids = [source_id for kind, source_id in batch if kind == source]
+            if ids:
+                conditions.append(and_(registry.c.source == source,
+                                       registry.c.source_id.in_(ids)))
+        stmt = select(registry).where(or_(*conditions))
+        if not include_archived:
+            stmt = stmt.where(registry.c.is_archived.is_(False))
+        for row in db.session.execute(stmt).mappings():
+            result[row["material_key"]] = dict(row)
+    return result
+
+
+def resolve_material(material_key, *, include_archived=False):
+    """Resolve one typed TMC key to its current source record (or None)."""
+    if _parse_material_key(material_key) is None:
+        return None
+    return resolve_materials([material_key], include_archived=include_archived).get(material_key)

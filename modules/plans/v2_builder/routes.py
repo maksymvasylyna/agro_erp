@@ -22,7 +22,7 @@ from extensions import db
 from modules.plans.models import Plan
 from modules.plans.operation_models import PlanOperation, PlanMaterial
 from modules.plans.operation_service import (
-    OperationValidationError, replace_plan_operations,
+    OperationValidationError, replace_plan_operations, create_plans_from_template,
 )
 from modules.plans.season import (
     context, current, validate_posted_season, writable,
@@ -190,7 +190,6 @@ def bulk_select():
     if not form.validate_on_submit():
         abort(400)
     ids = _bulk_ids(request.form.getlist("field_ids"))
-    _bulk_records(season, ids)
     # POST keeps large selections out of the URL; the editor posts the same IDs.
     return _bulk_editor(season, ids, form)
 
@@ -219,11 +218,8 @@ def bulk_save():
     submitted = None
     try:
         submitted = _parse_payload()
-        for row in rows:
-            plan = Plan(field_id=row.field_id, season_id=season.id, status=READY, is_approved=False)
-            db.session.add(plan)
-            db.session.flush()
-            replace_plan_operations(plan_id=plan.id, operations=submitted)
+        create_plans_from_template(season=season, records=rows,
+                                   operations=submitted, ready_status=READY)
         db.session.commit()
     except (OperationValidationError, IntegrityError, ValueError) as error:
         db.session.rollback()
@@ -313,6 +309,27 @@ def _existing_v2_for_action(plan_id):
     return plan
 
 
+def _existing_v2_batch_for_action(season, ids, *, load_operations=False):
+    """Lock all requested plans in ID order before any mutation.
+
+    Select-in loading avoids per-plan relationship queries while preserving
+    legacy-row rejection and ORM cascades on deletion.
+    """
+    options = [selectinload(Plan.treatments)]
+    if load_operations:
+        options.append(selectinload(Plan.operations).selectinload(PlanOperation.materials))
+    plans = (Plan.query.options(*options).filter(
+        Plan.season_id == season.id, Plan.id.in_(ids)
+    ).order_by(Plan.id).populate_existing().with_for_update().all())
+    if len(plans) != len(ids):
+        abort(404)
+    if any(p.status not in (DRAFT, READY) for p in plans):
+        abort(409, description="Це не план нового формату.")
+    if any(p.treatments for p in plans):
+        abort(409, description="План містить рядки старого формату.")
+    return plans
+
+
 def _verify_transition(*, admin=False):
     """POST, matching active open season, CSRF and admin when required."""
     from modules.plans.security import verify_plan_action
@@ -326,8 +343,8 @@ def _render_status_dashboard(stage):
         joinedload(FieldSeason.cluster),
         selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture))
         .filter_by(season_id=season.id).all())
-    plans = {p.field_id: p for p in season_plan_query(season, "all").all()
-             if p.status == READY}
+    plans = {p.field_id: p for p in season_plan_query(season, "all")
+             .filter(Plan.status == READY).all()}
     groups = {}
     for record in sorted(records, key=lambda x: (
             x.cluster.name.casefold(), x.cluster_id,
@@ -350,8 +367,9 @@ def _render_status_dashboard(stage):
     field_ids = {record.field_id for record in records}
     return render_template(
         "v2_builder/ready_dashboard.html", groups=list(groups.values()), stage=stage,
-        orphan_rows=[item for item in plan_rows(season, stage)
-                     if item["plan"].field_id not in field_ids],
+        orphan_rows=[{"plan": plan} for plan in sorted(
+            plans.values(), key=lambda p: (p.created_at.isoformat() if p.created_at else "", p.id), reverse=True)
+            if plan.field_id not in field_ids and plan_stage(plan) == stage],
         action_form=SaveV2PlanForm(), **context(),
     )
 
@@ -363,7 +381,7 @@ def ready_list():
 
 @v2_bp.post("/ready/bulk")
 def ready_bulk_action():
-    _verify_transition(admin=True)
+    season = _verify_transition(admin=True)
     action = request.form.get("action")
     if action not in ("approve", "delete"):
         abort(400, description="Невідома масова дія.")
@@ -375,7 +393,7 @@ def ready_bulk_action():
     if not ids or len(raw) > 5000 or ids[0] <= 0:
         abort(400, description="Оберіть готові плани.")
     # Lock in stable order and validate the complete selection before any write.
-    plans = [_existing_v2_for_action(plan_id) for plan_id in ids]
+    plans = _existing_v2_batch_for_action(season, ids, load_operations=True)
     if any(p.status != READY or p.is_approved or
            (action == "approve" and not p.operations) for p in plans):
         abort(409, description="Один або декілька планів більше не доступні для цієї дії.")
@@ -400,7 +418,7 @@ def approved_list():
 
 @v2_bp.post("/approved/bulk")
 def approved_bulk_action():
-    _verify_transition(admin=True)
+    season = _verify_transition(admin=True)
     if request.form.get("action") != "unlock":
         abort(400, description="Невідома масова дія.")
     raw = request.form.getlist("plan_ids")
@@ -413,7 +431,7 @@ def approved_bulk_action():
     if ids[0] <= 0:
         abort(400, description="Некоректний перелік планів.")
     # Lock in deterministic order; validate every plan before any mutation.
-    plans = [_existing_v2_for_action(plan_id) for plan_id in ids]
+    plans = _existing_v2_batch_for_action(season, ids)
     if any(p.status != READY or not p.is_approved for p in plans):
         abort(409, description="Один або декілька планів не затверджені.")
     try:

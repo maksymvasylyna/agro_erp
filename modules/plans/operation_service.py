@@ -7,7 +7,7 @@ legacy rows and new grouped operations.
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
 from extensions import db
-from modules.materials.registry import resolve_material
+from modules.materials.registry import resolve_material, resolve_materials
 from modules.plans.models import Plan
 from modules.plans.operation_models import PlanOperation, PlanMaterial
 from modules.reference.fields.season_models import FieldSeason
@@ -70,7 +70,7 @@ def _hectares(plan):
     )
 
 
-def _prepare_materials(items, hectares):
+def _prepare_materials(items, hectares, *, lookup=resolve_material):
     if not isinstance(items, (list, tuple)) or len(items) > MAX_LINES:
         raise OperationValidationError(
             f"Для однієї операції можна задати до {MAX_LINES} ТМЦ."
@@ -79,7 +79,7 @@ def _prepare_materials(items, hectares):
     for index, raw in enumerate(items, start=1):
         if not isinstance(raw, dict):
             raise OperationValidationError("Некоректний рядок ТМЦ.")
-        material = resolve_material(raw.get("material_key"))
+        material = lookup(raw.get("material_key"))
         if not material:
             raise OperationValidationError("ТМЦ не знайдена або архівована.")
         if not material["unit_id"] or not material["unit_name"]:
@@ -289,3 +289,69 @@ def replace_plan_operations(*, plan_id, operations):
         result.append(operation)
     db.session.flush()
     return result
+
+
+
+def create_plans_from_template(*, season, records, operations, ready_status):
+    """Create new plans from one validated template and locked seasonal rows.
+
+    The route owns the transaction and must lock all selected FieldSeason rows,
+    verify they are unplanned, and validate CSRF before calling. No existing
+    operation/material ID can be accepted in a new template. Directory lookups
+    are request-local, never cached across requests.
+    """
+    if season.is_closed or not records:
+        raise OperationValidationError("Сезон закритий або поля не обрано.")
+    if not isinstance(operations, list) or not 1 <= len(operations) <= MAX_OPERATIONS:
+        raise OperationValidationError("План має містити від 1 до 300 технологічних операцій.")
+    template = []
+    keys = []
+    types = set()
+    for position, raw in enumerate(operations, start=1):
+        if not isinstance(raw, dict) or raw.get("id") is not None:
+            raise OperationValidationError("Некоректний опис нової операції.")
+        type_id = raw.get("treatment_type_id")
+        if type(type_id) is not int or type_id < 1:
+            raise OperationValidationError("Оберіть вид обробітку з довідника.")
+        items = raw.get("materials")
+        if not isinstance(items, list) or len(items) > MAX_LINES:
+            raise OperationValidationError("Некоректний перелік ТМЦ операції.")
+        for item in items:
+            if not isinstance(item, dict) or item.get("id") is not None:
+                raise OperationValidationError("Некоректний новий рядок ТМЦ.")
+            keys.append(item.get("material_key"))
+        types.add(type_id)
+        template.append((position, type_id, items))
+    available_types = {row[0] for row in db.session.query(TreatmentType.id)
+                       .filter(TreatmentType.id.in_(types)).all()}
+    if types != available_types:
+        raise OperationValidationError("Невідомий вид обробітку.")
+    metadata = resolve_materials(keys)
+
+    def lookup(key):
+        return metadata.get(key) if isinstance(key, str) else None
+
+    if (any(record.season_id != season.id or len(record.plantings) != 1
+            for record in records) or
+            len({record.plantings[0].culture_id for record in records}) != 1 or
+            len({record.field_id for record in records}) != len(records)):
+        raise OperationValidationError("Оберіть різні поля однієї культури поточного сезону.")
+    areas = [_decimal(record.area, max_value=Decimal("10000000000"),
+                      precision=Decimal("0.01"), label="площа поля")
+             for record in records]
+    # Bound the number of pending ORM objects. All flushes are in the
+    # same transaction: any late validation/DB failure rolls everything back.
+    pending = 0
+    for record, hectares in zip(records, areas):
+        plan = Plan(field_id=record.field_id, season_id=season.id,
+                    status=ready_status, is_approved=False)
+        for position, type_id, items in template:
+            operation = PlanOperation(treatment_type_id=type_id, position=position)
+            operation.materials.extend(_prepare_materials(items, hectares, lookup=lookup))
+            plan.operations.append(operation)
+            pending += 1 + len(items)
+        db.session.add(plan)
+        pending += 1
+        if pending >= 2000:
+            db.session.flush()
+            pending = 0

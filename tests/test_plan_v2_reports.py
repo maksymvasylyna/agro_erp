@@ -489,6 +489,32 @@ class V2ReportsTests(unittest.TestCase):
             self.assertIsNone(packaging_size(raw, "л"), raw)
         self.assertEqual(packaging_size("0,12 кг", "кг"), Decimal("0.12"))
 
+    def test_summary_batches_material_metadata(self):
+        from sqlalchemy import event
+        base_product = db.session.get(Product, self.ids["product"])
+        products = [Product(name=f"LOAD-{i}", unit_id=base_product.unit_id,
+                            manufacturer_id=base_product.manufacturer_id,
+                            container="5 л", is_archived=False) for i in range(20)]
+        db.session.add_all(products)
+        db.session.commit()
+        plan = self.created(payload=self.payload(self.operation(
+            self.ids["spray"], *(self.material("product", product.id, "1")
+                                 for product in products))))
+        season = plan.season
+        selects = []
+        def count_selects(conn, cursor, statement, parameters, context, executemany):
+            if statement.lstrip().upper().startswith("SELECT"):
+                selects.append(statement)
+        event.listen(db.engine, "before_cursor_execute", count_selects)
+        try:
+            rows = summary_rows(season, stage="draft")
+        finally:
+            event.remove(db.engine, "before_cursor_execute", count_selects)
+        self.assertEqual(len(rows), 20)
+        self.assertTrue(all(row["purchase_quantity"] == Decimal("85") for row in rows))
+        self.assertLessEqual(len(selects), 3)
+        print(f"20-material summary: {len(selects)} SELECTs")
+
     def test_filters_use_season_company_crop_and_no_fanout(self):
         plan = self.created()
         self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
