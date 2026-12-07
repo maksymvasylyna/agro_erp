@@ -1,14 +1,13 @@
-"""Administrator session gate for AgroERP administrative actions.
+"""Mandatory AgroERP session gate using the existing administrator credential.
 
-Current scope is permanent field deletion. Future permissions for whole
-reference directories can reuse admin_required and is_admin.
+Future role-based access can reuse admin_required and is_admin.
 """
 import hashlib
 import hmac
 import threading
 import time
 from functools import wraps
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 from flask import Blueprint, abort, current_app, flash, redirect, render_template, request, session, url_for
 from flask_wtf import FlaskForm
@@ -73,12 +72,42 @@ def admin_required(view):
 
 
 def _safe_next(raw):
-    parsed = urlsplit(raw or "")
-    if (not raw or parsed.scheme or parsed.netloc or parsed.fragment
-            or not parsed.path.startswith("/") or parsed.path.startswith("//")
-            or "\\" in raw or "\x00" in raw):
-        return url_for("fields.index")
+    # Only local paths are accepted; never redirect back into auth itself.
+    fallback = url_for("index")
+    if not isinstance(raw, str) or not raw:
+        return fallback
+    try:
+        parsed = urlsplit(raw)
+        decoded_path = unquote(parsed.path)
+    except ValueError:
+        return fallback
+    if (parsed.scheme or parsed.netloc or parsed.fragment
+            or not decoded_path.startswith("/") or decoded_path.startswith("//")
+            or "\\" in raw or "\\" in decoded_path
+            or any(ord(ch) < 32 or ord(ch) == 127 for ch in raw + decoded_path)
+            or decoded_path.rstrip("/") in (url_for("admin_auth.login"), url_for("admin_auth.logout"))):
+        return fallback
     return raw
+
+
+@admin_bp.before_app_request
+def require_session():
+    """Gate all application routes, not merely the home-page navigation."""
+    if request.endpoint in (None, "static", "admin_auth.login"):
+        return None
+    if is_admin():
+        return None
+    if request.method in ("GET", "HEAD"):
+        target = request.full_path.rstrip("?")
+        return redirect(url_for("admin_auth.login", next=target))
+    abort(403, description="Для доступу до системи необхідна авторизація.")
+
+
+@admin_bp.after_app_request
+def prevent_private_cache(response):
+    if request.endpoint not in (None, "static"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 
 def _client_key():
@@ -142,5 +171,5 @@ def logout():
     if not AdminLogoutForm().validate_on_submit():
         abort(400, description="Недійсна форма виходу.")
     session.clear()
-    flash("Ви вийшли з режиму адміністратора.", "info")
-    return redirect(url_for("index"))
+    flash("Ви вийшли із системи.", "info")
+    return redirect(url_for("admin_auth.login"))
