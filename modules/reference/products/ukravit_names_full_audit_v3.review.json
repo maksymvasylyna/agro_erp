@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-14",
+  "manufacturer": "Ukravit",
+  "sku_total_expected": 155,
+  "products_total_expected": 590,
+  "operation_key": "ukravit_2026_full_name_audit_v3",
+  "source_catalog": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+  "revision": "Pass 1: 114 source category entries/111 Ukrainian trade names; pass 2: bilingual trade-name review",
+  "corrections": [
+    {
+      "uk": "Антисапа",
+      "old": "Antysapa",
+      "next": "Antisapa",
+      "url": "https://new-seeds.com.ua/ua/brand/%D1%83%D0%BA%D1%80%D0%B0%D0%B2%D1%96%D1%82",
+      "reason": "Двомовна товарна картка Ukravit: АНТИСАПА / ANTISAPA",
+      "ids": [
+        172
+      ],
+      "confidence": "retailer_bilingual"
+    },
+    {
+      "uk": "Галант",
+      "old": "Halant",
+      "next": "Galant",
+      "url": "https://new-seeds.com.ua/ua/galant-ukravit.html",
+      "reason": "Двомовна товарна картка Ukravit: ГАЛАНТ / GALANT",
+      "ids": [
+        178
+      ],
+      "confidence": "retailer_bilingual"
+    },
+    {
+      "uk": "Генезис",
+      "old": "Genesis",
+      "next": "Genezis",
+      "url": "https://agromax.com.ua/en/catalog/protection/herbicides?page=3",
+      "reason": "Англомовний каталог AgroMax (Genezis SL), незалежна двомовна картка New Seeds підтверджує GENEZIS",
+      "ids": [
+        179,
+        180,
+        181
+      ],
+      "confidence": "two_independent_trade_catalogs"
+    },
+    {
+      "uk": "Командир",
+      "old": "Komandyr",
+      "next": "Komandir",
+      "url": "https://adam.ua/en/products/p/komandir",
+      "reason": "Англомовний каталог ADAM (Komandir), незалежна двомовна картка New Seeds (KOMANDIR)",
+      "ids": [
+        201
+      ],
+      "confidence": "two_independent_trade_catalogs"
+    },
+    {
+      "uk": "Фундазим",
+      "old": "Fundazym",
+      "next": "Fundazim",
+      "url": "https://new-seeds.com.ua/ua/fundazim-ukravit.html",
+      "reason": "Двомовна торгова назва FUNDAZIM; підтверджується іншими продавцями",
+      "ids": [
+        273
+      ],
+      "confidence": "two_independent_trade_catalogs"
+    },
+    {
+      "uk": "Цілитель",
+      "old": "Tsilytel",
+      "next": "Tsilitel",
+      "url": "https://new-seeds.com.ua/ua/sredstva-zaschity-rasteniy/fungicidi/funhitsydy-ukravit.html",
+      "reason": "Двомовна торгова назва ЦІЛИТЕЛЬ / TSILITEL",
+      "ids": [
+        274,
+        275
+      ],
+      "confidence": "retailer_bilingual"
+    },
+    {
+      "uk": "Інгрес",
+      "old": "Inhres",
+      "next": "Ingres",
+      "url": "https://www.ukravit.md/index.php/folio/krupnaya-fasovka/ph/229-ingres",
+      "reason": "Офіційний експортний сайт виробника Ukravit.Moldova: Ingres",
+      "ids": [
+        309,
+        310
+      ],
+      "confidence": "manufacturer_export"
+    }
+  ]
+}
