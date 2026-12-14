@@ -1,5 +1,6 @@
 """Separate fertilizer and biostimulant catalogs; no changes to existing Product IDs."""
 from extensions import db
+from sqlalchemy.orm import declared_attr
 
 BIG_ID = db.BigInteger().with_variant(db.Integer, "sqlite")
 
@@ -17,9 +18,17 @@ class _NutritionFields:
     source_url = db.Column(db.Text, nullable=True)
     source_note = db.Column(db.Text, nullable=True)
     is_archived = db.Column(db.Boolean, nullable=False, default=False, server_default="false")
-    manufacturer = db.relationship("Manufacturer")
-    category = db.relationship("Category")
-    unit = db.relationship("Unit")
+    @declared_attr
+    def manufacturer(cls):
+        return db.relationship("Manufacturer")
+
+    @declared_attr
+    def category(cls):
+        return db.relationship("Category")
+
+    @declared_attr
+    def unit(cls):
+        return db.relationship("Unit")
 
     @property
     def functional_labels(self):
