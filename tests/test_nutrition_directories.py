@@ -23,7 +23,7 @@ from modules.reference.manufacturers.models import Manufacturer
 from modules.reference.units.models import Unit
 from modules.plans.v2_builder.reporting import summary_rows
 
-from test_plan_v2_builder import V2BuilderTests
+import test_plan_v2_builder as v2_fixture
 
 
 class NutritionCatalogTests(unittest.TestCase):
@@ -153,12 +153,12 @@ class NutritionCatalogTests(unittest.TestCase):
 
 
 class NutritionPlanningTests(unittest.TestCase):
-    setUp = V2BuilderTests.setUp
-    tearDown = V2BuilderTests.tearDown
-    endpoint = V2BuilderTests.endpoint
-    save = V2BuilderTests.save
-    operation = V2BuilderTests.operation
-    material = V2BuilderTests.material
+    setUp = v2_fixture.V2BuilderTests.setUp
+    tearDown = v2_fixture.V2BuilderTests.tearDown
+    endpoint = v2_fixture.V2BuilderTests.endpoint
+    save = v2_fixture.V2BuilderTests.save
+    operation = v2_fixture.V2BuilderTests.operation
+    material = v2_fixture.V2BuilderTests.material
 
     def test_four_sources_save_and_aggregate_without_cross_join(self):
         self.app.config.update(
