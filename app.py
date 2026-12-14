@@ -68,6 +68,22 @@ def create_app():
         import_report = import_syngenta_if_requested()
         if import_report.get("status") not in ("not_requested", "already_imported"):
             app.logger.warning("Syngenta products catalog: %s", import_report)
+        # Explicit one-time Ukravit import. Inert without TWO dedicated flags;
+        # never performs a destructive replacement of the Syngenta directory.
+        if (os.getenv("AGROERP_IMPORT_UKRAVIT_2026_ONCE")
+                == "IMPORT_UKRAVIT_155_PACK_VARIANTS_2026"):
+            import json
+            from modules.reference.products.import_ukravit import (
+                SOURCE as ukravit_source, apply as apply_ukravit,
+            )
+            try:
+                ukravit_payload = json.loads(
+                    ukravit_source.read_text(encoding="utf-8"))
+                ukravit_result = apply_ukravit(ukravit_payload)
+                app.logger.warning("Ukravit guarded import: %s", ukravit_result)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Ukravit guarded import FAILED; transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
