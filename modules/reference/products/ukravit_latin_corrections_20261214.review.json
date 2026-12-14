@@ -1,0 +1,187 @@
+{
+  "date": "2026-12-14",
+  "manufacturer": "Ukravit",
+  "base_total": 590,
+  "manufacturer_skus": 155,
+  "previous_rename_audit": "products_latin_names_20261214_v1",
+  "source": "Review of Ukravit source, bilingual seller catalogue and Georgian registration product labels",
+  "status": "reviewed_brand_names_plus_labeled_provisional",
+  "corrections": [
+    {
+      "original_uk": "Антигусінь",
+      "current_name": "Antyhusin",
+      "new_name": "Antigusin",
+      "reason": "Публічний каталог реєстру Грузії — Ukravit",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Гарт",
+      "current_name": "Hart",
+      "new_name": "Gart",
+      "reason": "Експортне паковання Ukravit та реєстр Грузії",
+      "source_url": "https://ukravit.ge/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Гліфовіт",
+      "current_name": "Glyphovit",
+      "new_name": "Gliphovit",
+      "reason": "Публічний каталог реєстру Грузії — Ukravit",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Гліфовіт Екстра",
+      "current_name": "Glyphovit Extra",
+      "new_name": "Gliphovit Extra",
+      "reason": "Уніфікація базової торгової назви Gliphovit з маркером Extra",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Квін Стар Макс",
+      "current_name": "Queen Star Max",
+      "new_name": "Quin Star Max",
+      "reason": "Публічний каталог реєстру Грузії — Ukravit",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "АЦ Люкс Ліквід",
+      "current_name": "AC Lux Liquid",
+      "new_name": "AC Lux Likvid",
+      "reason": "Публічний каталог реєстру Грузії — Ukravit",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Клайнер",
+      "current_name": "Klainer",
+      "new_name": "Kleiner",
+      "reason": "Публічний каталог реєстру Грузії — Ukravit",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc-ukraine-geo-ukravit-ltd/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Феномен",
+      "current_name": "Fenomen",
+      "new_name": "Phenomen",
+      "reason": "Експортний каталог Ukravit у Грузії",
+      "source_url": "https://pesticidy.ge/en/producers/ukravit-science-park-llc-ukraine-geo-ukravit-ltd/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Ультрасил Дуо",
+      "current_name": "Ultrasyl Duo",
+      "new_name": "Ultrasil Duo",
+      "reason": "Двомовний товарний каталог Ukravit, відповідність ULTRASIL DUO",
+      "source_url": "https://new-seeds.com.ua/ua/brand/%D1%83%D0%BA%D1%80%D0%B0%D0%B2%D1%96%D1%82?p=4",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Антисапа Ліквід",
+      "current_name": "Antysapa Liquid",
+      "new_name": "Antisapa Likvid",
+      "reason": "Двомовний товарний каталог Ukravit, ANTISAPA LIKVID",
+      "source_url": "https://new-seeds.com.ua/ua/brand/%D1%83%D0%BA%D1%80%D0%B0%D0%B2%D1%96%D1%82?p=4",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Флагман",
+      "current_name": "Flahman",
+      "new_name": "Flagman",
+      "reason": "Двомовний товарний каталог Ukravit, FLAGMAN",
+      "source_url": "https://new-seeds.com.ua/ua/brand/%D1%83%D0%BA%D1%80%D0%B0%D0%B2%D1%96%D1%82?p=4",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Варяг",
+      "current_name": "Variah",
+      "new_name": "Varyag",
+      "reason": "Англомовний каталог дистриб'ютора, бренд Ukravit Varyag",
+      "source_url": "https://adam.ua/en/products/p/varyag",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Варяг Тріо",
+      "current_name": "Variah Trio",
+      "new_name": "Varyag Trio",
+      "reason": "Узгодження назви з Varyag; Trio незмінне",
+      "source_url": "https://adam.ua/en/products/p/varyag",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Генезис",
+      "current_name": "Henezys",
+      "new_name": "Genesis",
+      "reason": "Загальновживане латинське написання назви; НЕ з офіційного англомовного каталогу",
+      "source_url": "https://www.ukravit.ua/genezis/",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Голдікс",
+      "current_name": "Holdiks",
+      "new_name": "Goldix",
+      "reason": "Англомовна картка Goldix Ukravit",
+      "source_url": "https://agronom.info/en/p/herbicides-desiccants-goldix-cs-metamitron-700-gl-20266.html",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Аякс",
+      "current_name": "Aiaks",
+      "new_name": "Ajax",
+      "reason": "Уніфікація стандартного міжнародного написання назви, потребує підтвердження етикеткою",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "provisional"
+    },
+    {
+      "original_uk": "Віталон Експерт",
+      "current_name": "Vitalon Ekspert",
+      "new_name": "Vitalon Expert",
+      "reason": "Англійський компонент Expert; без зміни базового Vitalon",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Дезарал Екстра",
+      "current_name": "Dezaral Ekstra",
+      "new_name": "Dezaral Extra",
+      "reason": "Уніфікація поширеного міжнародного маркера Extra",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Десикант Макс",
+      "current_name": "Desykant Maks",
+      "new_name": "Desykant Max",
+      "reason": "Уніфікація міжнародного маркера Max",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Захисник Екстра",
+      "current_name": "Zakhysnyk Ekstra",
+      "new_name": "Zakhysnyk Extra",
+      "reason": "Уніфікація міжнародного маркера Extra",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Паскаль",
+      "current_name": "Paskal",
+      "new_name": "Pascal",
+      "reason": "Поширена міжнародна форма написання імені; потребує підтвердження етикеткою",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "provisional"
+    },
+    {
+      "original_uk": "Тізер",
+      "current_name": "Tizer",
+      "new_name": "Teaser",
+      "reason": "Імовірне фірмове англійське написання; потребує підтвердження етикеткою",
+      "source_url": "https://www.ukravit.ua/media/catalog/Catalog2026.pdf",
+      "confidence": "provisional"
+    }
+  ]
+}

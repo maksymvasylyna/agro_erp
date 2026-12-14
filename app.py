@@ -158,6 +158,22 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Latin product rename FAILED, transaction rolled back")
+        # 2026 Ukravit Latin trade-name corrections, 19 reviewed names.
+        # Updates only products.name by existing ID; retains old values in audit.
+        if (os.getenv("AGROERP_UKRAVIT_LATIN_REVIEW_ONCE")
+                == "CORRECT_27_UKRAVIT_SKUS_20261214"):
+            import json
+            from modules.reference.products.normalize_ukravit_latin_review import (
+                SOURCE as ukravit_latin_source, apply as apply_ukravit_latin,
+            )
+            try:
+                spelling_payload = json.loads(
+                    ukravit_latin_source.read_text(encoding="utf-8"))
+                spelling_report = apply_ukravit_latin(spelling_payload)
+                app.logger.warning("Ukravit Latin spelling review: %s", spelling_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Ukravit Latin spelling correction aborted")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
