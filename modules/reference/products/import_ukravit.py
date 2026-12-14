@@ -65,7 +65,8 @@ def validate(payload):
         for component in str(row.get("composition", "")).split(";"):
             if not COMPOSITION.fullmatch(component.strip()):
                 # Non-chemical additives can lack concentrations; flag, not invent.
-                if "концентрацію не наведено" not in component and "кількісний склад у каталозі не вказаний" not in component:\n                    errors.append(f"row {i}: unparseable composition: {component[:65]}")
+                if "концентрацію не наведено" not in component and "кількісний склад у каталозі не вказаний" not in component:
+                    errors.append(f"row {i}: unparseable composition: {component[:65]}")
     return errors
 
 
