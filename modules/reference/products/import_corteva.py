@@ -90,7 +90,7 @@ def apply(payload):
     if errors:
         raise RuntimeError("Import blocked by validation: " + "; ".join(errors[:20]))
     rows = payload["products"]
-    if len(rows) != 54 or len({r["name"].casefold() for r in rows}) != 47:
+    if len(rows) != 58 or len({r["name"].casefold() for r in rows}) != 50:
         raise RuntimeError("Corteva source cardinality mismatch")
     if db.engine.dialect.name != "postgresql":
         raise RuntimeError("Production import requires PostgreSQL")
