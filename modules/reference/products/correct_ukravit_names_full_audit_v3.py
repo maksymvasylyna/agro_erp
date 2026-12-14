@@ -11,7 +11,7 @@ from sqlalchemy import text
 from extensions import db
 
 SOURCE = Path(__file__).with_name("ukravit_names_full_audit_v3.review.json")
-APPROVAL_GATE = "APPROVE_UKRAVIT_7_NAMES_12_SKUS_AUDIT_V3"
+APPROVAL_GATE = "APPROVE_UKRAVIT_7_NAMES_11_SKUS_AUDIT_V3"
 OPERATION = "ukravit_2026_full_name_audit_v3"
 
 def apply(manifest):
