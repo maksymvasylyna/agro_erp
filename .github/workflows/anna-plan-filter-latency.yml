@@ -1,0 +1,38 @@
+name: AnnA plan filters — mobile performance regression
+
+on:
+  pull_request:
+    paths:
+      - "static/js/v2_field_selection.js"
+      - "static/js/material_picker.js"
+      - "tests/test_v2_field_selection.js"
+      - "tests/test_material_picker_latency.js"
+      - "modules/plans/v2_builder/templates/v2_builder/select_single.html"
+      - "modules/plans/v2_builder/templates/v2_builder/select_fields.html"
+      - "modules/plans/v2_builder/templates/v2_builder/editor.html"
+      - ".github/workflows/anna-plan-filter-latency.yml"
+  push:
+    branches: ["fix/anna-plan-filter-latency-20261214"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  filter-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Validate browser JavaScript syntax
+        run: |
+          node --check static/js/v2_field_selection.js
+          node --check static/js/material_picker.js
+          node --check tests/test_material_picker_latency.js
+      - name: Exercise cluster-company-culture filtering and bulk selection
+        run: node tests/test_v2_field_selection.js
+      - name: Check results/facets parallelism and cancellation
+        run: node tests/test_material_picker_latency.js
