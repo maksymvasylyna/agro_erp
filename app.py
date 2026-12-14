@@ -189,6 +189,19 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Ukravit trade spelling review v2 aborted")
+        # Correct OCR mistake: official Ukravit "Асгард", not "Астард".
+        # Two-key gated, two SKU IDs only, audited with previous spelling.
+        if (os.getenv("AGROERP_UKRAVIT_ASGARD_ONCE")
+                == "CORRECT_ASGARD_2_SKUS_20261214"):
+            from modules.reference.products.fix_ukravit_asgard_20261214 import (
+                apply as correct_ukravit_asgard,
+            )
+            try:
+                asgard_report = correct_ukravit_asgard()
+                app.logger.warning("Ukravit Asgard source correction: %s", asgard_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Ukravit Asgard correction aborted")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
