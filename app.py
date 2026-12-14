@@ -129,6 +129,21 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("ADAMA import FAILED; transaction rolled back")
+        # Corteva 2026 (manufacturer-card verified subset). Two-key one-time import.
+        if (os.getenv("AGROERP_IMPORT_CORTEVA_2026_ONCE")
+                == "IMPORT_CORTEVA_42_VERIFIED_SKUS_2026"):
+            import json
+            from modules.reference.products.import_corteva import (
+                SOURCE as corteva_source, apply as apply_corteva,
+            )
+            try:
+                corteva_payload = json.loads(
+                    corteva_source.read_text(encoding="utf-8"))
+                corteva_report = apply_corteva(corteva_payload)
+                app.logger.warning("Corteva guarded import: %s", corteva_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Corteva import FAILED; transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
