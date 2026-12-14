@@ -45,7 +45,7 @@
     <table class="table erp-reference-table table-hover table-bordered align-middle mb-0" id="v2-summary-table">
       <thead>
         <tr>
-          <th>Довідник</th><th>Найменування ТМЦ</th><th>Виробник</th><th>Категорія</th>
+          <th>Найменування ТМЦ</th><th>Виробник</th><th>Категорія</th>
           <th>Од. виміру</th><th class="text-end">Розрахункова потреба</th>
           <th class="text-end">Тара / фасування</th><th class="text-end">До закупівлі</th>
         </tr>
@@ -53,7 +53,6 @@
       <tbody>
         {% for row in rows %}
           <tr>
-            <td>{{ row.type }}</td>
             <td class="fw-semibold">{{ row.name }}</td>
             <td>{{ row.manufacturer_name }}</td><td>{{ row.category_name }}</td>
             <td>{{ row.unit_name }}</td>
@@ -62,7 +61,7 @@
             <td class="text-end fw-semibold" style="color:var(--erp-navy)">{{ row.purchase_quantity|v2_pack }}</td>
           </tr>
         {% else %}
-          <tr><td colspan="8" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
+          <tr><td colspan="7" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
         {% endfor %}
       </tbody>
     </table>
