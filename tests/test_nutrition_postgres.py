@@ -79,6 +79,7 @@ class NutritionPostgresMigrationTests(unittest.TestCase):
         before = db.session.execute(text("""
             SELECT id,name,category_id,group_id,is_archived FROM products ORDER BY id
         """)).all()
+        db.session.rollback()  # Release read locks before DDL on a second connection.
         result = ensure_schema()
         self.assertEqual(result["status"], "applied")
         self.assertEqual(result["seeded"], 16)  # already had 2 fertilizer categories
@@ -101,6 +102,7 @@ class NutritionPostgresMigrationTests(unittest.TestCase):
                 SELECT count(*) FROM anna_nutrition_review_queue
             """)).scalar_one(), 1
         )
+        db.session.rollback()
         repeat = ensure_schema()
         self.assertEqual(repeat["status"], "already_applied")
         self.assertEqual(
