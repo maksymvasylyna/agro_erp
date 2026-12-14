@@ -18,7 +18,7 @@ def _choices(model):
 def _zrr_categories():
     # New ZZR records can never select fertilizer/biostimulant/seed categories.
     # Legacy rows keep old category IDs until an audited item-by-item migration.
-    return Category.query.filter_by(directory="product").order_by(Category.name).all()
+    return Category.query.filter_by(directory="product", is_deprecated=False).order_by(Category.name).all()
 
 
 class ProductForm(FlaskForm):
