@@ -157,7 +157,11 @@ def apply(payload):
             )
             db.session.add(product)
             db.session.flush()
-            sync_components(product, product.composition)
+            # Proprietary adjuvant blends without declared concentrations must
+            # not become invented rows in the active_ingredients table.
+            if any(COMPOSITION.fullmatch(part.strip())
+                   for part in product.composition.split(";")):
+                sync_components(product, product.composition)
         db.session.execute(text("""
             INSERT INTO public.ukravit_import_audit
               (import_key, count_inserted, source_quality)
