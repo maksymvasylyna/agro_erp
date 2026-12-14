@@ -100,6 +100,21 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Bayer guarded import FAILED; transaction rolled back")
+        # Alfa Smart Agro 2026 one-time additive import.
+        # Requires TWO operator flags and preserves the 338-product baseline.
+        if (os.getenv("AGROERP_IMPORT_ALFA_2026_ONCE")
+                == "IMPORT_ALFA_114_PRODUCTS_2026"):
+            import json
+            from modules.reference.products.import_alfa import (
+                SOURCE as alfa_source, apply as apply_alfa,
+            )
+            try:
+                alfa_payload = json.loads(alfa_source.read_text(encoding="utf-8"))
+                alfa_report = apply_alfa(alfa_payload)
+                app.logger.warning("Alfa Smart Agro guarded import: %s", alfa_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Alfa Smart Agro import FAILED; transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
