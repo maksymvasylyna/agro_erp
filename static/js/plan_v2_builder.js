@@ -54,7 +54,7 @@
 
   function addMaterial(operation, material) {
     if (!material?.material_key ||
-        !/^(product|seed):[1-9][0-9]*$/.test(material.material_key)) {
+        !/^(product|seed|fertilizer|biostimulant):[1-9][0-9]*$/.test(material.material_key)) {
       showError("Не вдалося визначити ТМЦ із довідника.");
       return;
     }
