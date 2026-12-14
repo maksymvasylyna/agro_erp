@@ -31,6 +31,7 @@
     let page = 1;
     let timer;
     let requestId = 0;
+    let inFlight = null;
 
     function visibleSource() {
       return mode === "quick" ? "all" : el.source.value;
@@ -173,11 +174,12 @@
       }
     }
 
-    async function readJSON(endpoint, params) {
+    async function readJSON(endpoint, params, signal) {
       const response = await fetch(`${endpoint}?${params}`, {
         headers: { Accept: "application/json" },
         credentials: "same-origin",
         cache: "no-store",
+        signal,
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || "Помилка пошуку ТМЦ");
@@ -187,27 +189,40 @@
     async function load({ refreshFacets = true } = {}) {
       clearTimeout(timer);
       const currentRequest = ++requestId;
+      // Cancel superseded GETs when filters are changed in quick succession.
+      if (inFlight) inFlight.abort();
+      const controller = new AbortController();
+      inFlight = controller;
       const params = parameters();
       el.status.textContent = "Шукаємо у довідниках…";
       try {
-        const result = await readJSON(root.dataset.searchUrl, params);
+        // Start independent facet and result GETs together, then show the
+        // items without holding the table behind an extra roundtrip.
+        const facetPromise = mode === "filters" && refreshFacets
+          ? readJSON(root.dataset.facetsUrl, params, controller.signal)
+              .then(data => ({ data }), error => ({ error }))
+          : null;
+        const result = await readJSON(root.dataset.searchUrl, params, controller.signal);
         if (currentRequest !== requestId) return;
         renderItems(result);
-        if (mode === "filters" && refreshFacets) {
-          const facetData = await readJSON(root.dataset.facetsUrl, params);
+        if (facetPromise) {
+          const facets = await facetPromise;
           if (currentRequest !== requestId) return;
+          if (facets.error) throw facets.error;
           for (const filter of filters) {
             if (isActiveFilter(filter)) {
-              updateOptions(filter, facetData.facets[filter.dataset.pickerFacet] || {});
+              updateOptions(filter, facets.data.facets[filter.dataset.pickerFacet] || {});
             }
           }
         }
       } catch (error) {
-        if (currentRequest !== requestId) return;
+        if (currentRequest !== requestId || error.name === "AbortError") return;
         message(error.message || "Не вдалося отримати матеріали.");
         el.previous.disabled = true;
         el.next.disabled = true;
         el.status.textContent = "Пошук тимчасово недоступний";
+      } finally {
+        if (inFlight === controller) inFlight = null;
       }
     }
 
@@ -256,6 +271,13 @@
     root.addEventListener("shown.bs.modal", () => {
       el.query.focus();
       load();
+    });
+    root.addEventListener("hidden.bs.modal", () => {
+      // Closed dialogs should not continue processing stale filter requests.
+      ++requestId;
+      clearTimeout(timer);
+      if (inFlight) inFlight.abort();
+      inFlight = null;
     });
     // Initial state is a reusable component; opening the modal performs GET.
     refreshSourceVisibility();
