@@ -18,6 +18,7 @@ from modules.plans.operation_models import PlanOperation, PlanMaterial
 from modules.reference.fields.season_models import FieldSeason, FieldPlanting
 from modules.reference.products.models import Product
 from modules.reference.seeds.models import Seed
+from modules.reference.nutrition.models import Fertilizer, Biostimulant
 from modules.reference.units.models import Unit
 
 DRAFT = "чернетка_v2"
@@ -33,7 +34,14 @@ def format2(value):
 
 
 def material_labels(line):
-    source = line.seed if line.seed_id is not None else line.product
+    if line.seed_id is not None:
+        source = line.seed
+    elif line.product_id is not None:
+        source = line.product
+    elif line.fertilizer_id is not None:
+        source = line.fertilizer
+    else:
+        source = line.biostimulant
     return {
         "category_name": source.category.name if source and source.category else "—",
         "manufacturer_name": source.manufacturer.name if source and source.manufacturer else "—",
@@ -196,10 +204,14 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
         db.session.query(
             PlanMaterial.seed_id.label("seed_id"),
             PlanMaterial.product_id.label("product_id"),
+            PlanMaterial.fertilizer_id.label("fertilizer_id"),
+            PlanMaterial.biostimulant_id.label("biostimulant_id"),
             PlanMaterial.unit_id.label("unit_id"),
             func.max(Seed.name).label("seed_name"),
             func.max(Seed.packaging).label("seed_packaging"),
             func.max(Product.name).label("product_name"),
+            func.max(Fertilizer.name).label("fertilizer_name"),
+            func.max(Biostimulant.name).label("biostimulant_name"),
             func.min(PlanMaterial.material_name_snapshot).label("snapshot_name"),
             func.max(Unit.name).label("unit_name"),
             func.sum(PlanMaterial.quantity).label("quantity"),
@@ -213,6 +225,8 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
                                 FieldSeason.season_id == Plan.season_id))
         .outerjoin(Seed, PlanMaterial.seed_id == Seed.id)
         .outerjoin(Product, PlanMaterial.product_id == Product.id)
+        .outerjoin(Fertilizer, PlanMaterial.fertilizer_id == Fertilizer.id)
+        .outerjoin(Biostimulant, PlanMaterial.biostimulant_id == Biostimulant.id)
         .join(Unit, PlanMaterial.unit_id == Unit.id)
         .filter(Plan.season_id == season.id)
     )
@@ -233,21 +247,33 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
     query = (
         query.group_by(
             PlanMaterial.seed_id, PlanMaterial.product_id,
+            PlanMaterial.fertilizer_id, PlanMaterial.biostimulant_id,
             PlanMaterial.unit_id
         )
         .order_by(PlanMaterial.seed_id, PlanMaterial.product_id,
+                  PlanMaterial.fertilizer_id, PlanMaterial.biostimulant_id,
                   PlanMaterial.unit_id)
     )
     aggregated = query.all()
+    def typed_source(item):
+        for source, source_id in (
+            ("seed", item.seed_id), ("product", item.product_id),
+            ("fertilizer", item.fertilizer_id),
+            ("biostimulant", item.biostimulant_id),
+        ):
+            if source_id is not None:
+                return source, source_id
+        raise ValueError("Некоректний тип ТМЦ у зведеній потребі.")
+
     def material_key(item):
-        return f"seed:{item.seed_id}" if item.seed_id is not None else f"product:{item.product_id}"
+        source, source_id = typed_source(item)
+        return f"{source}:{source_id}"
     metadata_by_key = resolve_materials(
         (material_key(item) for item in aggregated), include_archived=True
     )
     results = []
     for item in aggregated:
-        source = "seed" if item.seed_id is not None else "product"
-        source_id = item.seed_id if source == "seed" else item.product_id
+        source, source_id = typed_source(item)
         metadata = metadata_by_key.get(material_key(item), {})
         quantity = Decimal(str(item.quantity))
         packaging = packaging_requirement(
@@ -259,9 +285,18 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
             "category_name": metadata.get("category_name") or "—",
             "manufacturer_name": metadata.get("manufacturer_name") or "—",
             "material_key": f"{source}:{source_id}",
-            "type": "Насіння" if source == "seed" else "Продукти",
-            "name": (item.seed_name if source == "seed" else item.product_name)
-                    or item.snapshot_name,
+            "type": {
+                "seed": "Насіння",
+                "product": "Продукти (ЗЗР)",
+                "fertilizer": "Добрива",
+                "biostimulant": "Біостимулятори",
+            }[source],
+            "name": {
+                "seed": item.seed_name,
+                "product": item.product_name,
+                "fertilizer": item.fertilizer_name,
+                "biostimulant": item.biostimulant_name,
+            }[source] or item.snapshot_name,
             "unit_id": item.unit_id,
             "unit_name": item.unit_name,
             "quantity": quantity,
