@@ -114,6 +114,12 @@ def apply(payload):
     """)).scalar()
     if bayer_before != 75:
         raise RuntimeError(f"Unexpected Bayer baseline: {bayer_before}")
+    alfa_before = db.session.execute(text("""
+        SELECT count(*) FROM products p JOIN manufacturers m ON m.id=p.manufacturer_id
+        WHERE lower(m.name) = 'alfa smart agro' AND p.is_archived = false
+    """)).scalar()
+    if alfa_before != 114:
+        raise RuntimeError(f"Unexpected Alfa Smart Agro baseline: {alfa_before}")
     adama_before = db.session.execute(text("""
         SELECT count(*) FROM products p JOIN manufacturers m ON m.id=p.manufacturer_id
         WHERE lower(m.name) = 'adama' AND p.is_archived = false
