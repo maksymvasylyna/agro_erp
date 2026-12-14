@@ -1,0 +1,27 @@
+name: Corteva 2026 verified subset safe import
+on:
+  pull_request:
+    paths:
+      - "modules/reference/products/import_corteva.py"
+      - "modules/reference/products/corteva_catalog_2026.review.json"
+      - "tests/test_corteva_catalog.py"
+      - ".github/workflows/corteva-import-check.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "sqlite:///:memory:"
+      SECRET_KEY: "corteva-ci-only"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Compile safely gated importer
+        run: python -m py_compile modules/reference/products/import_corteva.py
+      - name: Validate catalog, packages and compositions offline
+        run: python -m modules.reference.products.import_corteva --check
+      - name: Run Corteva subset regression tests
+        run: python -m unittest discover -s tests -p "test_corteva_catalog.py" -v
