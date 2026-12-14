@@ -174,6 +174,21 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Ukravit Latin spelling correction aborted")
+        # Reviewed Ukravit trade spellings: 15 names / 19 SKUs, only product.name.
+        # Two approval flags; idempotent with an append-only audit for reversal.
+        if (os.getenv("AGROERP_UKRAVIT_TRADE_REVIEW_ONCE")
+                == "CORRECT_19_UKRAVIT_SKUS_20261214_V2"):
+            import json
+            from modules.reference.products.normalize_ukravit_trade_spellings_v2 import (
+                SOURCE as trade_source, apply as apply_ukravit_trade,
+            )
+            try:
+                trade_payload = json.loads(trade_source.read_text(encoding="utf-8"))
+                trade_report = apply_ukravit_trade(trade_payload)
+                app.logger.warning("Ukravit trade spelling review v2: %s", trade_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Ukravit trade spelling review v2 aborted")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
