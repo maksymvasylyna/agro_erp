@@ -140,6 +140,15 @@ def create():
 def edit(id):
     product = Product.query.get_or_404(id)
     form = ProductForm(obj=product)
+    # Some pre-existing mixed-directory records are awaiting manual review.
+    # Keep their original category selectable on edit, but hide it from new ZZR.
+    if product.category_id is not None:
+        from modules.reference.categories.models import Category
+        from sqlalchemy import or_
+        form.category.query_factory = lambda: Category.query.filter(
+            or_(Category.directory == "product",
+                Category.id == product.category_id)
+        ).order_by(Category.name).all()
     if form.validate_on_submit():
         current_identity = _identity(
             product.name, product.manufacturer_id,
