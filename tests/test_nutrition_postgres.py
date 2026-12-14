@@ -62,6 +62,9 @@ class NutritionPostgresMigrationTests(unittest.TestCase):
 
     @classmethod
     def tearDownClass(cls):
+        # Release read transactions first, or PostgreSQL DROP TABLE waits on
+        # the Session's AccessShare locks until job timeout.
+        db.session.remove()
         with db.engine.begin() as conn:
             for table in (
                 "anna_nutrition_plan_schema_audit","anna_nutrition_review_queue",
