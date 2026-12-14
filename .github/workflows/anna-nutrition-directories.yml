@@ -10,9 +10,10 @@ on:
       - "register_blueprints.py"
       - "app.py"
       - "tests/test_nutrition_directories.py"
+      - "tests/test_nutrition_review_migration_pg.py"
       - ".github/workflows/anna-nutrition-directories.yml"
   push:
-    branches: ["feature/anna-nutrition-directories-20261214"]
+    branches: ["feature/anna-nutrition-review-migration-20261214"]
   workflow_dispatch:
 
 permissions:
@@ -68,4 +69,6 @@ jobs:
         env:
           NUTRITION_TEST_DATABASE_URL: "postgresql+psycopg://nutrition_tester:nutrition_ephemeral_test_2026@127.0.0.1:5432/nutrition_rehearsal"
           PGOPTIONS: "-c statement_timeout=15000 -c lock_timeout=10000"
-        run: python -m unittest discover -s tests -p "test_nutrition_postgres.py" -v
+        run: |
+          python -m unittest discover -s tests -p "test_nutrition_postgres.py" -v
+          python -m unittest discover -s tests -p "test_nutrition_review_migration_pg.py" -v
