@@ -32,8 +32,11 @@ class UkravitManifestTests(unittest.TestCase):
         unknown = [r for r in self.rows if "концентрацію не наведено" in r["composition"] or "кількісний склад у каталозі не вказаний" in r["composition"]]
         self.assertEqual(len(unknown), 8)
 
-    def test_production_apply_remains_gated(self):
-        self.assertNotEqual(self.payload["quality"], "AUDITED_AGAINST_MANUFACTURER_LABELS")
+    def test_source_marker_and_explicit_deployment_gate(self):
+        self.assertEqual(self.payload["quality"], "SOURCE_CATALOG_VERIFIED_PENDING_IMPORT_TEST")
+        from modules.reference.products.import_ukravit import AUDITED, GATE
+        self.assertEqual(self.payload["quality"], AUDITED)
+        self.assertEqual(GATE, "UKRAVIT_2026_SOURCE_AUDITED")
 
 
 if __name__ == "__main__":
