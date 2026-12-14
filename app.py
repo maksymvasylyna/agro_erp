@@ -296,6 +296,26 @@ def create_app():
         if not Season.query.first():
             db.session.add_all([Season(year=2026), Season(year=2027)])
             db.session.commit()
+        # 36 individually reviewed nutrition SKUs: 20 fertilizer + 15 bio,
+        # plus Stimulate remains a PGR. Requires two exact production approvals.
+        # Originals keep their IDs, normalized ingredients and full audit.
+        if (os.getenv("AGROERP_NUTRITION_CLASSIFICATION_ONCE")
+                == "MOVE_EXACTLY_35_REVIEWED_SKUS_KEEP_STIMULATE_20261214"):
+            from modules.reference.nutrition.classify_legacy_20261214 import (
+                apply_reviewed_migration,
+            )
+            # A previous lookup may have opened a SQLAlchemy Session
+            # transaction. Close that read transaction before schema writes.
+            db.session.remove()
+            try:
+                reviewed_nutrition = apply_reviewed_migration()
+                app.logger.warning(
+                    "Reviewed nutrition migration: %s", reviewed_nutrition)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception(
+                    "Reviewed nutrition migration aborted; full SQL rollback")
+                raise
 
     @app.route('/')
     def index():
