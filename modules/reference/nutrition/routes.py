@@ -59,7 +59,7 @@ def _form(model=None):
     form = NutritionForm(obj=model)
     # WTForms validates against the exact scope's live category choices.
     form.category.query_factory = lambda: (
-        Category.query.filter_by(directory=kind["directory"])
+        Category.query.filter_by(directory=kind["directory"], is_deprecated=False)
         .order_by(Category.name).all()
     )
     if request.method == "GET" and model is not None:
