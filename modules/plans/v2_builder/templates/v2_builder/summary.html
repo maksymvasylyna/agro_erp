@@ -35,9 +35,18 @@
         {% endfor %}
       </select>
     </div>
+    <div class="col-md-3">
+      <label class="form-label" for="v2-manufacturer">Виробник</label>
+      <select class="form-select" name="manufacturer" id="v2-manufacturer" onchange="this.form.submit()">
+        <option value="">Усі виробники</option>
+        {% for name in manufacturers %}
+          <option value="{{ name }}" {{ 'selected' if manufacturer == name }}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
     <div class="col-md-3 d-flex gap-2">
       <a href="{{ url_for('v2_builder.summary') }}" class="btn btn-outline-secondary">Скинути фільтри</a>
-      <a href="{{ url_for('v2_builder.export_summary_pdf', stage=stage, company_id=company_id or '', culture_id=culture_id or '') }}"
+      <a href="{{ url_for('v2_builder.export_summary_pdf', stage=stage, company_id=company_id or '', culture_id=culture_id or '', manufacturer=manufacturer) }}"
          class="btn btn-outline-primary">Експорт PDF</a>
     </div>
   </form>
@@ -53,12 +62,33 @@
       <tbody>
         {% for row in rows %}
           <tr>
-            <td class="fw-semibold">{{ row.name }}</td>
+            <td class="fw-semibold">
+              <button type="button" class="btn btn-link p-0 text-start fw-semibold text-decoration-none"
+                      data-bs-toggle="collapse"
+                      data-bs-target="#v2-needs-company-{{ loop.index }}"
+                      aria-expanded="false" aria-controls="v2-needs-company-{{ loop.index }}"
+                      title="Показати потребу за підприємствами">
+                <span aria-hidden="true">▸</span> {{ row.name }}
+              </button>
+            </td>
             <td>{{ row.manufacturer_name }}</td><td>{{ row.category_name }}</td>
             <td>{{ row.unit_name }}</td>
             <td class="text-end">{{ row.quantity|v2_number }}</td>
             <td class="text-end">{% if row.pack_size is not none %}{{ row.pack_size|v2_pack }}{% else %}<span class="text-muted">Не визначено</span>{% endif %}</td>
             <td class="text-end fw-semibold" style="color:var(--erp-navy)">{{ row.purchase_quantity|v2_pack }}</td>
+          </tr>
+          <tr class="collapse" id="v2-needs-company-{{ loop.index }}">
+            <td colspan="7" class="bg-light">
+              <div class="fw-semibold mb-2">Потреба за підприємствами — {{ row.name }}</div>
+              <table class="table table-sm table-bordered mb-0">
+                <thead><tr><th>Підприємство</th><th class="text-end">Розрахункова потреба ({{ row.unit_name }})</th></tr></thead>
+                <tbody>
+                  {% for item in row.companies %}
+                  <tr><td>{{ item.company_name }}</td><td class="text-end">{{ item.quantity|v2_number }}</td></tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </td>
           </tr>
         {% else %}
           <tr><td colspan="7" class="text-muted text-center">За обраними параметрами потреби немає.</td></tr>
