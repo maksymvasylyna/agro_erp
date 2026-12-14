@@ -8,374 +8,374 @@
     {
       "manufacturer": "ADAMA",
       "old_name": "АГІЛ",
-      "new_name": "AHIL",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Agil",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "АМІНО КСЕРІОН",
-      "new_name": "AMINO KSERION",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Amino Xerion",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "АПОЛЛО",
-      "new_name": "APOLLO",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Apollo",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "АПРІОРІ",
-      "new_name": "APRIORI",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Apriori",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "АРКЕРО",
-      "new_name": "ARKERO",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Arkero",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "БАМПЕР",
-      "new_name": "BAMPER",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Bumper",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "БАМПЕР СУПЕР",
-      "new_name": "BAMPER SUPER",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Bumper Super",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "БАНДЖО",
-      "new_name": "BANDZhO",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Banjo",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "БАНДЖО ФОРТЕ",
-      "new_name": "BANDZhO FORTE",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Banjo Forte",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "БЕЛЬВЕДЕР ФОРТЕ",
-      "new_name": "BELundefinedVEDER FORTE",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Belvedere Forte",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "БЕНЕЛУС",
-      "new_name": "BENELUS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Benelus",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ВІДБЛОК ПЛЮС",
-      "new_name": "VIDBLOK PLIuS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Vidblock Plus",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ГАЛІГАН",
-      "new_name": "HALIHAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Galigan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ГАЛІЛ",
-      "new_name": "HALIL",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Galil",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ГЛІФОГАН",
-      "new_name": "HLIFOHAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Glyphogan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ГОЛТІКС ГОЛД",
-      "new_name": "HOLTIKS HOLD",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Goltix Gold",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ГОЛТІКС ТИТАН",
-      "new_name": "HOLTIKS TYTAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Goltix Titan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЕВЕНТУС",
-      "new_name": "EVENTUS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Eventus",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЕКО ОЙЛ СПРЕЙ",
-      "new_name": "EKO OIL SPREI",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Eco Oil Spray",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЕКСЕЛЕРІС",
-      "new_name": "EKSELERIS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Exceleris",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЕКСПЕРТ ГРОУ",
-      "new_name": "EKSPERT HROU",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Expert Grow",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЕРРОУ",
-      "new_name": "ERROU",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Arrow",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КАЛІФ",
-      "new_name": "KALIF",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kalif",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КАЛІФ МЕГА",
-      "new_name": "KALIF MEHA",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kalif Mega",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КАЛЬМА",
-      "new_name": "KALundefinedMA",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kalma",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КАРНЕОЛЬ",
-      "new_name": "KARNEOLundefined",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Carneol",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КОРМОРАН",
-      "new_name": "KORMORAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Cormoran",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КОСЕЙР",
-      "new_name": "KOSEIR",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Koseir",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "КУСТОДІЯ",
-      "new_name": "KUSTODIIa",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Custodia",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЛАМДЕКС",
-      "new_name": "LAMDEKS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Lamdex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЛЕГАТО ТРІО",
-      "new_name": "LEHATO TRIO",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Legato Trio",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЛІНДЕР",
-      "new_name": "LINDER",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Linder",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "МАВРІК",
-      "new_name": "MAVRIK",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Mavrik",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "МАКСЕНТІС",
-      "new_name": "MAKSENTIS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Maxentis",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "МЕГАНІК",
-      "new_name": "MEHANIK",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Meganik",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "МЕРПАН ПЛАТИНУМ",
-      "new_name": "MERPAN PLATYNUM",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Merpan Platinum",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "МІСТРАЛЬ",
-      "new_name": "MISTRALundefined",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Mistral",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "НІКОГАН",
-      "new_name": "NIKOHAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nicogan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ОРІУС",
-      "new_name": "ORIUS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Orius",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ПАУЕРТВІН",
-      "new_name": "PAUERTVIN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Powertwin",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ПЕНДІГАН",
-      "new_name": "PENDIHAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Pendigan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ПІРІНЕКС СУПЕР",
-      "new_name": "PIRINEKS SUPER",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Pyrinex Super",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ПРОМЕТРЕКС",
-      "new_name": "PROMETREKS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Prometrex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "РЕЙСЕР",
-      "new_name": "REISER",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Racer",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "РІМОН ФАСТ",
-      "new_name": "RIMON FAST",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Rimon Fast",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СКУДЕРО 6-25-25",
-      "new_name": "SKUDERO 6-25-25",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Scudero 6-25-25",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СКУДЕРО CaB",
-      "new_name": "SKUDERO CaB",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Scudero CaB",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СКУДЕРО Zn+",
-      "new_name": "SKUDERO Zn+",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Scudero Zn+",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СКУДЕРО БОРОН",
-      "new_name": "SKUDERO BORON",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Scudero Boron",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СКУДЕРО МУЛЬТІ",
-      "new_name": "SKUDERO MULundefinedTI",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Scudero Multi",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СУЛТАН",
-      "new_name": "SULTAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sultan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СУЛТАН ТВІН",
-      "new_name": "SULTAN TVIN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sultan Twin",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СУПРІМ",
-      "new_name": "SUPRIM",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Supreme",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СФЕРІКО",
-      "new_name": "SFERIKO",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sferico",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "СФІНКС ЕКСТРА",
-      "new_name": "SFINKS EKSTRA",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sphinx Extra",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ТОМІГАН",
-      "new_name": "TOMIHAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Tomigan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ТРИГГЕР",
-      "new_name": "TRYHHER",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Trigger",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ТРИФЛУРЕКС",
-      "new_name": "TRYFLUREKS",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Triflurex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ФОЛЬПАН",
-      "new_name": "FOLundefinedPAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Folpan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ФОЛЬПАН ГОЛД",
-      "new_name": "FOLundefinedPAN HOLD",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Folpan Gold",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЦЕЗАР",
-      "new_name": "TsEZAR",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Cesar",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "ADAMA",
       "old_name": "ЦИКОГАН",
-      "new_name": "TsYKOHAN",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Cycogan",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Alfa Smart Agro",
