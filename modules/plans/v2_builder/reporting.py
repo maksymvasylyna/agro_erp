@@ -307,6 +307,69 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
                                             row["unit_name"], row["material_key"]))
 
 
+
+def summary_company_breakdown(season, *, stage="approved", culture_id=None):
+    """Company quantities for actual V2 plan materials; same stage/crop rules as summary_rows.
+
+    Group directly by typed material, unit and seasonal company. Do not join
+    plantings (which could multiply quantities for a multi-crop field).
+    """
+    from modules.reference.companies.models import Company
+
+    if stage not in STAGE_OPTIONS:
+        raise ValueError("Невідомий статус плану.")
+    query = (
+        db.session.query(
+            PlanMaterial.seed_id, PlanMaterial.product_id,
+            PlanMaterial.fertilizer_id, PlanMaterial.biostimulant_id,
+            PlanMaterial.unit_id,
+            Company.id.label("company_id"), Company.name.label("company_name"),
+            func.sum(PlanMaterial.quantity).label("quantity"),
+        )
+        .select_from(PlanMaterial)
+        .join(PlanOperation, PlanMaterial.operation_id == PlanOperation.id)
+        .join(Plan, PlanOperation.plan_id == Plan.id)
+        .join(FieldSeason, and_(FieldSeason.field_id == Plan.field_id,
+                                FieldSeason.season_id == Plan.season_id))
+        .join(Company, Company.id == FieldSeason.company_id)
+        .filter(Plan.season_id == season.id)
+    )
+    if stage == "approved":
+        query = query.filter(Plan.status == READY, Plan.is_approved.is_(True))
+    elif stage == "ready":
+        query = query.filter(Plan.status == READY, Plan.is_approved.is_(False))
+    elif stage == "draft":
+        query = query.filter(Plan.status == DRAFT, Plan.is_approved.is_(False))
+    else:
+        query = query.filter(Plan.status.in_((DRAFT, READY)))
+    if culture_id is not None:
+        query = query.filter(
+            FieldSeason.plantings.any(FieldPlanting.culture_id == culture_id))
+    query = query.group_by(
+        PlanMaterial.seed_id, PlanMaterial.product_id,
+        PlanMaterial.fertilizer_id, PlanMaterial.biostimulant_id,
+        PlanMaterial.unit_id, Company.id, Company.name,
+    )
+    result = {}
+    for item in query.all():
+        source, source_id = next(
+            (name, ident) for name, ident in (
+                ("seed", item.seed_id), ("product", item.product_id),
+                ("fertilizer", item.fertilizer_id),
+                ("biostimulant", item.biostimulant_id)
+            ) if ident is not None
+        )
+        key = (f"{source}:{source_id}", item.unit_id)
+        result.setdefault(key, []).append({
+            "company_id": item.company_id,
+            "company_name": item.company_name,
+            "quantity": Decimal(str(item.quantity)),
+        })
+    for companies in result.values():
+        companies.sort(key=lambda x: (x["company_name"].casefold(), x["company_id"]))
+    return result
+
+
 def total_by_unit(rows, *, quantity_key="quantity"):
     """Do not present a partial purchase sum as complete when a pack is unknown."""
     totals = {}
