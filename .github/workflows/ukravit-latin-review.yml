@@ -1,0 +1,23 @@
+name: Ukravit Latin trade names verified 2026
+on:
+  pull_request:
+    paths:
+      - "modules/reference/products/ukravit_latin_corrections_20261214.review.json"
+      - "modules/reference/products/normalize_ukravit_latin_review.py"
+      - "tests/test_ukravit_latin_review.py"
+      - ".github/workflows/ukravit-latin-review.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "sqlite:///:memory:"
+      SECRET_KEY: "ukravit-latin-review-ci"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - run: python -m py_compile modules/reference/products/normalize_ukravit_latin_review.py
+      - run: python -m unittest discover -s tests -p "test_ukravit_latin_review.py" -v
