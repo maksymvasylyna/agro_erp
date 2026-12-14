@@ -1,0 +1,2433 @@
+{
+  "version": "2026-12-14-v1",
+  "base_active_products": 590,
+  "total_to_rename": 404,
+  "brand_review_status": "PENDING",
+  "source": "Production Anna PostgreSQL, exact current product names per manufacturer",
+  "rows": [
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "АГІЛ",
+      "new_name": "AHIL",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "АМІНО КСЕРІОН",
+      "new_name": "AMINO KSERION",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "АПОЛЛО",
+      "new_name": "APOLLO",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "АПРІОРІ",
+      "new_name": "APRIORI",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "АРКЕРО",
+      "new_name": "ARKERO",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "БАМПЕР",
+      "new_name": "BAMPER",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "БАМПЕР СУПЕР",
+      "new_name": "BAMPER SUPER",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "БАНДЖО",
+      "new_name": "BANDZhO",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "БАНДЖО ФОРТЕ",
+      "new_name": "BANDZhO FORTE",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "БЕЛЬВЕДЕР ФОРТЕ",
+      "new_name": "BELundefinedVEDER FORTE",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "БЕНЕЛУС",
+      "new_name": "BENELUS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ВІДБЛОК ПЛЮС",
+      "new_name": "VIDBLOK PLIuS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ГАЛІГАН",
+      "new_name": "HALIHAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ГАЛІЛ",
+      "new_name": "HALIL",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ГЛІФОГАН",
+      "new_name": "HLIFOHAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ГОЛТІКС ГОЛД",
+      "new_name": "HOLTIKS HOLD",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ГОЛТІКС ТИТАН",
+      "new_name": "HOLTIKS TYTAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЕВЕНТУС",
+      "new_name": "EVENTUS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЕКО ОЙЛ СПРЕЙ",
+      "new_name": "EKO OIL SPREI",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЕКСЕЛЕРІС",
+      "new_name": "EKSELERIS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЕКСПЕРТ ГРОУ",
+      "new_name": "EKSPERT HROU",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЕРРОУ",
+      "new_name": "ERROU",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КАЛІФ",
+      "new_name": "KALIF",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КАЛІФ МЕГА",
+      "new_name": "KALIF MEHA",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КАЛЬМА",
+      "new_name": "KALundefinedMA",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КАРНЕОЛЬ",
+      "new_name": "KARNEOLundefined",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КОРМОРАН",
+      "new_name": "KORMORAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КОСЕЙР",
+      "new_name": "KOSEIR",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "КУСТОДІЯ",
+      "new_name": "KUSTODIIa",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЛАМДЕКС",
+      "new_name": "LAMDEKS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЛЕГАТО ТРІО",
+      "new_name": "LEHATO TRIO",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЛІНДЕР",
+      "new_name": "LINDER",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "МАВРІК",
+      "new_name": "MAVRIK",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "МАКСЕНТІС",
+      "new_name": "MAKSENTIS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "МЕГАНІК",
+      "new_name": "MEHANIK",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "МЕРПАН ПЛАТИНУМ",
+      "new_name": "MERPAN PLATYNUM",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "МІСТРАЛЬ",
+      "new_name": "MISTRALundefined",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "НІКОГАН",
+      "new_name": "NIKOHAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ОРІУС",
+      "new_name": "ORIUS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ПАУЕРТВІН",
+      "new_name": "PAUERTVIN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ПЕНДІГАН",
+      "new_name": "PENDIHAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ПІРІНЕКС СУПЕР",
+      "new_name": "PIRINEKS SUPER",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ПРОМЕТРЕКС",
+      "new_name": "PROMETREKS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "РЕЙСЕР",
+      "new_name": "REISER",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "РІМОН ФАСТ",
+      "new_name": "RIMON FAST",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СКУДЕРО 6-25-25",
+      "new_name": "SKUDERO 6-25-25",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СКУДЕРО CaB",
+      "new_name": "SKUDERO CaB",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СКУДЕРО Zn+",
+      "new_name": "SKUDERO Zn+",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СКУДЕРО БОРОН",
+      "new_name": "SKUDERO BORON",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СКУДЕРО МУЛЬТІ",
+      "new_name": "SKUDERO MULundefinedTI",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СУЛТАН",
+      "new_name": "SULTAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СУЛТАН ТВІН",
+      "new_name": "SULTAN TVIN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СУПРІМ",
+      "new_name": "SUPRIM",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СФЕРІКО",
+      "new_name": "SFERIKO",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "СФІНКС ЕКСТРА",
+      "new_name": "SFINKS EKSTRA",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ТОМІГАН",
+      "new_name": "TOMIHAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ТРИГГЕР",
+      "new_name": "TRYHHER",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ТРИФЛУРЕКС",
+      "new_name": "TRYFLUREKS",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ФОЛЬПАН",
+      "new_name": "FOLundefinedPAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ФОЛЬПАН ГОЛД",
+      "new_name": "FOLundefinedPAN HOLD",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЦЕЗАР",
+      "new_name": "TsEZAR",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "ADAMA",
+      "old_name": "ЦИКОГАН",
+      "new_name": "TsYKOHAN",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Авідо",
+      "new_name": "Avido",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Авіценна",
+      "new_name": "Avitsenna",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Авіценна Плюс",
+      "new_name": "Avitsenna Plius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Адарайв",
+      "new_name": "Adaraiv",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Актуал",
+      "new_name": "Aktual",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альвіус",
+      "new_name": "Alvius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Бентазон",
+      "new_name": "Alfa-Bentazon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Бригадир",
+      "new_name": "Alfa-Bryhadyr",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Гетьман",
+      "new_name": "Alfa-Hetman",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Дикамба",
+      "new_name": "Alfa-Dykamba",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Дикват",
+      "new_name": "Alfa-Dykvat",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Дикват Форте",
+      "new_name": "Alfa-Dykvat Forte",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Етафон",
+      "new_name": "Alfa-Etafon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфалип",
+      "new_name": "Alfalyp",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфалип Екстра",
+      "new_name": "Alfalyp Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Маїс",
+      "new_name": "Alfa-Mais",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Мідь",
+      "new_name": "Alfa-Mid",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Піралід",
+      "new_name": "Alfa-Piralid",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Прометрин",
+      "new_name": "Alfa-Prometryn",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Стандарт",
+      "new_name": "Alfa-Standart",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Стар",
+      "new_name": "Alfa-Star",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Альфа-Тебузол",
+      "new_name": "Alfa-Tebuzol",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Амбір",
+      "new_name": "Ambir",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Амікон",
+      "new_name": "Amikon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Анелас",
+      "new_name": "Anelas",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Антизлак",
+      "new_name": "Antyzlak",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Арданіс",
+      "new_name": "Ardanis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Артіс Плюс",
+      "new_name": "Artis Plius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Баррет",
+      "new_name": "Barret",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Болівар Форте",
+      "new_name": "Bolivar Forte",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Бустер",
+      "new_name": "Buster",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Варос",
+      "new_name": "Varos",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Венцедор",
+      "new_name": "Ventsedor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Верітан",
+      "new_name": "Veritan",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Віапес",
+      "new_name": "Viapes",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Гладіатор",
+      "new_name": "Hladiator",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Грейвіс",
+      "new_name": "Hreivis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Десфілар",
+      "new_name": "Desfilar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Джин",
+      "new_name": "Dzhyn",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "ДОК Про",
+      "new_name": "DOK Pro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Евадро",
+      "new_name": "Evadro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Еледжі",
+      "new_name": "Eledzhi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Елістер",
+      "new_name": "Elister",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Елсвін",
+      "new_name": "Elsvin",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Еталон",
+      "new_name": "Etalon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Залп",
+      "new_name": "Zalp",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Кайман",
+      "new_name": "Kaiman",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Камелот",
+      "new_name": "Kamelot",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Кампус",
+      "new_name": "Kampus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Кантаріс",
+      "new_name": "Kantaris",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Кваліфай",
+      "new_name": "Kvalifai",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Клондайк",
+      "new_name": "Klondaik",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Командор Гранд",
+      "new_name": "Komandor Hrand",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Командор Екстра",
+      "new_name": "Komandor Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Конкур",
+      "new_name": "Konkur",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Контролер",
+      "new_name": "Kontroler",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Корвізар М",
+      "new_name": "Korvizar M",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Кросбі",
+      "new_name": "Krosbi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Левіас",
+      "new_name": "Levias",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Лендинг",
+      "new_name": "Lendynh",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Лівендор",
+      "new_name": "Livendor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Лобера",
+      "new_name": "Lobera",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Логус",
+      "new_name": "Lohus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Лонгас",
+      "new_name": "Lonhas",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Манес",
+      "new_name": "Manes",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Містард",
+      "new_name": "Mistard",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Найс Бор",
+      "new_name": "Nais Bor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Найс Злаки",
+      "new_name": "Nais Zlaky",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Найс Марганець Про",
+      "new_name": "Nais Marhanets Pro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Найс Молібден",
+      "new_name": "Nais Molibden",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Найс Технічні",
+      "new_name": "Nais Tekhnichni",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Найс Цинк",
+      "new_name": "Nais Tsynk",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Наповал",
+      "new_name": "Napoval",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Нокаут Екстра",
+      "new_name": "Nokaut Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Номайс",
+      "new_name": "Nomais",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Омега Екстра",
+      "new_name": "Omeha Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Оскар Пауер",
+      "new_name": "Oskar Pauer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Оскар Преміум",
+      "new_name": "Oskar Premium",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Отаман",
+      "new_name": "Otaman",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Отаман Екстра",
+      "new_name": "Otaman Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Піноль",
+      "new_name": "Pinol",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Разит",
+      "new_name": "Razyt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Рамзес",
+      "new_name": "Ramzes",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Релевант",
+      "new_name": "Relevant",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Сантал",
+      "new_name": "Santal",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Синтак",
+      "new_name": "Syntak",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Сігма",
+      "new_name": "Sihma",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Сігур",
+      "new_name": "Sihur",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Сокар",
+      "new_name": "Sokar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Ставарро",
+      "new_name": "Stavarro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Стеліум Ультра",
+      "new_name": "Stelium Ultra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "СуперБізон",
+      "new_name": "SuperBizon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Танарт",
+      "new_name": "Tanart",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Тезис",
+      "new_name": "Tezys",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Тейп Екстра",
+      "new_name": "Teip Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Теквіл",
+      "new_name": "Tekvil",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Теламус",
+      "new_name": "Telamus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Триатлон",
+      "new_name": "Tryatlon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Триатлон Прайм",
+      "new_name": "Tryatlon Praim",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Тривіум",
+      "new_name": "Tryvium",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Фенікс",
+      "new_name": "Feniks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Фенікс Дуо",
+      "new_name": "Feniks Duo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Флайп",
+      "new_name": "Flaip",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Хаммер",
+      "new_name": "Khammer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Хаммер Дуо",
+      "new_name": "Khammer Duo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Хеллер",
+      "new_name": "Kheller",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Цивік",
+      "new_name": "Tsyvik",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Alfa Smart Agro",
+      "old_name": "Юкон",
+      "new_name": "Yukon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Авіатор Xpro",
+      "new_name": "Aviator Xpro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Аденго",
+      "new_name": "Adenho",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Альєтт",
+      "new_name": "Aliett",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Антракол",
+      "new_name": "Antrakol",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Атлантіс Стар",
+      "new_name": "Atlantis Star",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Барітон Супер",
+      "new_name": "Bariton Super",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Бекано",
+      "new_name": "Bekano",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Белт",
+      "new_name": "Belt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Бетанал Експерт",
+      "new_name": "Betanal Ekspert",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Бетанал максПро",
+      "new_name": "Betanal maksPro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "БіоПауер",
+      "new_name": "BioPauer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Біскайя",
+      "new_name": "Biskaiia",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Ваєго",
+      "new_name": "Vaieho",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Веранго Прайм",
+      "new_name": "Veranho Praim",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Гаучо Ево",
+      "new_name": "Haucho Evo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Гаучо Плюс",
+      "new_name": "Haucho Plius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Гроділ Максі",
+      "new_name": "Hrodil Maksi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Деларо Форте",
+      "new_name": "Delaro Forte",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Децис 100",
+      "new_name": "Detsys 100",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Еместо Квантум",
+      "new_name": "Emesto Kvantum",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Еместо Сільвер",
+      "new_name": "Emesto Silver",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Зенкор Ліквід",
+      "new_name": "Zenkor Likvid",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Інпут Classic",
+      "new_name": "Input Classic",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Інфініто",
+      "new_name": "Infinito",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Каліпсо",
+      "new_name": "Kalipso",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Камбаліо Прайм",
+      "new_name": "Kambalio Praim",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Камбаліо Смарт",
+      "new_name": "Kambalio Smart",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Каюніс",
+      "new_name": "Kaiunis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Конвізо 1",
+      "new_name": "Konvizo 1",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Коннект",
+      "new_name": "Konnekt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Конфідор",
+      "new_name": "Konfidor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Ламардор Про",
+      "new_name": "Lamardor Pro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Лаудіс",
+      "new_name": "Laudis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Луна Експіріенс",
+      "new_name": "Luna Ekspiriens",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Луна Кер",
+      "new_name": "Luna Ker",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Луна Сенсейшн",
+      "new_name": "Luna Senseishn",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "МайсТер Пауер",
+      "new_name": "MaisTer Pauer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Медісон",
+      "new_name": "Medison",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Мерлін",
+      "new_name": "Merlin",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Мерлін Флекс Дуо",
+      "new_name": "Merlin Fleks Duo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Меро",
+      "new_name": "Mero",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Мовенто",
+      "new_name": "Movento",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Модесто Плюс",
+      "new_name": "Modesto Plius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Мушкет Універсал",
+      "new_name": "Mushket Universal",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Натіво",
+      "new_name": "Nativo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Оберон Рапід",
+      "new_name": "Oberon Rapid",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Пончо Бета",
+      "new_name": "Poncho Beta",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Превікур Енерджі",
+      "new_name": "Previkur Enerdzhi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Пропульс",
+      "new_name": "Propuls",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Протеус",
+      "new_name": "Proteus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Пума Супер",
+      "new_name": "Puma Super",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Раундап Екстра",
+      "new_name": "Raundap Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Раундап Енерджі",
+      "new_name": "Raundap Enerdzhi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Раундап Макс",
+      "new_name": "Raundap Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Раундап Пауер",
+      "new_name": "Raundap Pauer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Редіго М",
+      "new_name": "Rediho M",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Серенада ACO",
+      "new_name": "Serenada ACO",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Сіванто Енерджі",
+      "new_name": "Sivanto Enerdzhi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Сіванто Прайм",
+      "new_name": "Sivanto Praim",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Скайвей Xpro",
+      "new_name": "Skaivei Xpro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Скала",
+      "new_name": "Skala",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Солігор",
+      "new_name": "Solihor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Тельдор",
+      "new_name": "Teldor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Тілмор",
+      "new_name": "Tilmor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Фалькон",
+      "new_name": "Falkon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Фанданго",
+      "new_name": "Fandanho",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Февер",
+      "new_name": "Fever",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Флінт",
+      "new_name": "Flint",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Фокс",
+      "new_name": "Foks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Фолікур",
+      "new_name": "Folikur",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Харнес",
+      "new_name": "Kharnes",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Церон",
+      "new_name": "Tseron",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Bayer",
+      "old_name": "Челендж",
+      "new_name": "Chelendzh",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "N-Лок Макс",
+      "new_name": "N-Lok Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Айказ",
+      "new_name": "Aikaz",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Аканто Плюс",
+      "new_name": "Akanto Plius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Баксіга",
+      "new_name": "Baksiha",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Белкар",
+      "new_name": "Belkar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Белкар Флекс",
+      "new_name": "Belkar Fleks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Біофордж",
+      "new_name": "Biofordzh",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Блу N",
+      "new_name": "Blu N",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Вербен",
+      "new_name": "Verben",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Віволт",
+      "new_name": "Vivolt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Віован",
+      "new_name": "Viovan",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Геліантекс",
+      "new_name": "Helianteks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Геліантекс Про",
+      "new_name": "Helianteks Pro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Джеронімо",
+      "new_name": "Dzheronimo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Дівікстон",
+      "new_name": "Divikston",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Дітан М-45",
+      "new_name": "Ditan M-45",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Зорвек Вінабрія",
+      "new_name": "Zorvek Vinabriia",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Зорвек Інкантія",
+      "new_name": "Zorvek Inkantiia",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Квелекс",
+      "new_name": "Kveleks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Кордус Флекс",
+      "new_name": "Kordus Fleks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Косайд 2000",
+      "new_name": "Kosaid 2000",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Косайд 4000",
+      "new_name": "Kosaid 4000",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Курзат Р",
+      "new_name": "Kurzat R",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лонтрел",
+      "new_name": "Lontrel",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лортама",
+      "new_name": "Lortama",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лумівія",
+      "new_name": "Lumiviia",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лумідапт Імпакт",
+      "new_name": "Lumidapt Impakt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Луміпоса",
+      "new_name": "Lumiposa",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лумісена",
+      "new_name": "Lumisena",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лумітрео",
+      "new_name": "Lumitreo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Луміфлекс",
+      "new_name": "Lumifleks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Лумішур",
+      "new_name": "Lumishur",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Паллас",
+      "new_name": "Pallas",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Паллас Екстра",
+      "new_name": "Pallas Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Пріма",
+      "new_name": "Prima",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Пріма Інтенс",
+      "new_name": "Prima Intens",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Радіант",
+      "new_name": "Radiant",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Ріджбек",
+      "new_name": "Ridzhbek",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Слаш",
+      "new_name": "Slash",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Старане Преміум",
+      "new_name": "Starane Premium",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Стімулейт",
+      "new_name": "Stimuleit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Суррендер",
+      "new_name": "Surrender",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Талендо",
+      "new_name": "Talendo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Таліус",
+      "new_name": "Talius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Танос",
+      "new_name": "Tanos",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Тібарі",
+      "new_name": "Tibari",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Тітус",
+      "new_name": "Titus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Тітус Екстра",
+      "new_name": "Titus Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Трансформ",
+      "new_name": "Transform",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Corteva",
+      "old_name": "Центуріон Профі",
+      "new_name": "Tsenturion Profi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Агент",
+      "new_name": "Ahent",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Агростар",
+      "new_name": "Ahrostar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Айворі Плюс",
+      "new_name": "Aivori Plius",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Акула",
+      "new_name": "Akula",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Анріал",
+      "new_name": "Anrial",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Антигусінь",
+      "new_name": "Antyhusin",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Антиколорад Макс",
+      "new_name": "Antykolorad Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Антисапа",
+      "new_name": "Antysapa",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Антисапа Ліквід",
+      "new_name": "Antysapa Likvid",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Антихрущ",
+      "new_name": "Antykhrushch",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "АС-Селектив",
+      "new_name": "AS-Selektyv",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Астард",
+      "new_name": "Astard",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "АЦ Люкс",
+      "new_name": "ATs Liuks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "АЦ Люкс Ліквід",
+      "new_name": "ATs Liuks Likvid",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Аякс",
+      "new_name": "Aiaks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Бельвін",
+      "new_name": "Belvin",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Брамкар",
+      "new_name": "Bramkar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Брілон",
+      "new_name": "Brilon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Бродівіт",
+      "new_name": "Brodivit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Варяг",
+      "new_name": "Variah",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Варяг Тріо",
+      "new_name": "Variah Trio",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Вейрон",
+      "new_name": "Veiron",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Венон",
+      "new_name": "Venon",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Вінат",
+      "new_name": "Vinat",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Віоліс",
+      "new_name": "Violis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Віталон Експерт",
+      "new_name": "Vitalon Ekspert",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Галант",
+      "new_name": "Halant",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Гарт",
+      "new_name": "Hart",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Генезис",
+      "new_name": "Henezys",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Гліфовіт",
+      "new_name": "Hlifovit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Гліфовіт Екстра",
+      "new_name": "Hlifovit Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Голдікс",
+      "new_name": "Holdiks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Голд Стар",
+      "new_name": "Hold Star",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Голд Стар Екстра",
+      "new_name": "Hold Star Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Гулівер Хлормекват-хлорид",
+      "new_name": "Huliver Khlormekvat-khloryd",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Датоніт Голд",
+      "new_name": "Datonit Hold",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Дезарал",
+      "new_name": "Dezaral",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Дезарал Екстра",
+      "new_name": "Dezaral Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Делавіт",
+      "new_name": "Delavit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Десикант",
+      "new_name": "Desykant",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Десикант Ейр",
+      "new_name": "Desykant Eir",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Десикант Макс",
+      "new_name": "Desykant Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Джек Пот",
+      "new_name": "Dzhek Pot",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Диво Н",
+      "new_name": "Dyvo N",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Димевіт",
+      "new_name": "Dymevit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Екзор",
+      "new_name": "Ekzor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Ескаліп",
+      "new_name": "Eskalip",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Захват Ойл",
+      "new_name": "Zakhvat Oil",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Захисник",
+      "new_name": "Zakhysnyk",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Захисник Екстра",
+      "new_name": "Zakhysnyk Ekstra",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Захист",
+      "new_name": "Zakhyst",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Імі-Віт",
+      "new_name": "Imi-Vit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Інгрес",
+      "new_name": "Inhres",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Інспір Голд",
+      "new_name": "Inspir Hold",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Інферно",
+      "new_name": "Inferno",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Кайліс",
+      "new_name": "Kailis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Капітал",
+      "new_name": "Kapital",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Каріоліс",
+      "new_name": "Kariolis",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Квін Стар Макс",
+      "new_name": "Kvin Star Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Кельт",
+      "new_name": "Kelt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Клайнер",
+      "new_name": "Klainer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Командир",
+      "new_name": "Komandyr",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Лайвіт",
+      "new_name": "Laivit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Ландін",
+      "new_name": "Landin",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Лаплас",
+      "new_name": "Laplas",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Лексіон",
+      "new_name": "Leksion",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Лікур",
+      "new_name": "Likur",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Лювітор",
+      "new_name": "Liuvitor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Люкс Максі",
+      "new_name": "Liuks Maksi",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Макстар",
+      "new_name": "Makstar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Манвіт",
+      "new_name": "Manvit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Мастак",
+      "new_name": "Mastak",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Міладар",
+      "new_name": "Miladar",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Міладар Дуо",
+      "new_name": "Miladar Duo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Молвіт",
+      "new_name": "Molvit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Нарапс",
+      "new_name": "Naraps",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Панда",
+      "new_name": "Panda",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Паскаль",
+      "new_name": "Paskal",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Пікадор",
+      "new_name": "Pikador",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Ріальт",
+      "new_name": "Rialt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Самшит",
+      "new_name": "Samshyt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Селеніт Макс",
+      "new_name": "Selenit Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Селефіт",
+      "new_name": "Selefit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Селфос",
+      "new_name": "Selfos",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Сінан",
+      "new_name": "Sinan",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Стелавіт",
+      "new_name": "Stelavit",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Стелс",
+      "new_name": "Stels",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Страж",
+      "new_name": "Strazh",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Супресор",
+      "new_name": "Supresor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Тандем",
+      "new_name": "Tandem",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Тендор",
+      "new_name": "Tendor",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Тернат",
+      "new_name": "Ternat",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Тівітус",
+      "new_name": "Tivitus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Тізер",
+      "new_name": "Tizer",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Ті Рекс",
+      "new_name": "Ti Reks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Топ Ефект",
+      "new_name": "Top Efekt",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Тройсет",
+      "new_name": "Troiset",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Туріл",
+      "new_name": "Turil",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Ультрасил Дуо",
+      "new_name": "Ultrasyl Duo",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Унікаль",
+      "new_name": "Unikal",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Унікаль Макс",
+      "new_name": "Unikal Maks",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Фас",
+      "new_name": "Fas",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Феномен",
+      "new_name": "Fenomen",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Феномен Прайм",
+      "new_name": "Fenomen Praim",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Флагман",
+      "new_name": "Flahman",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Формула",
+      "new_name": "Formula",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Фундазим",
+      "new_name": "Fundazym",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "ХімАрс",
+      "new_name": "KhimArs",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Хлорпірівіт-агро",
+      "new_name": "Khlorpirivit-ahro",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Хортус",
+      "new_name": "Khortus",
+      "method": "ua_transliteration_pending_brand_review"
+    },
+    {
+      "manufacturer": "Ukravit",
+      "old_name": "Цілитель",
+      "new_name": "Tsilytel",
+      "method": "ua_transliteration_pending_brand_review"
+    }
+  ]
+}
