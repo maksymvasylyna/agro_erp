@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-14",
+  "manufacturer": "Ukravit",
+  "base_total": 590,
+  "manufacturer_skus": 155,
+  "operation_key": "ukravit_trade_spellings_20261214_v2",
+  "status": "trade_spellings_reviewed_v2",
+  "corrections": [
+    {
+      "original_uk": "АС-Селектив",
+      "current_name": "AC-Selectiv",
+      "new_name": "AS-Selektiv",
+      "source_url": "https://zelenij-dim.com/brand/ukravit/",
+      "reason": "Двомовне AS Selektiv; не AC-Selectiv",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Аякс",
+      "current_name": "Aiaks",
+      "new_name": "Ayaks",
+      "source_url": "https://adamua.vercel.app/brands/ukravit",
+      "reason": "Англомовна товарна картка Ayaks; не припущення Ajax",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Антихрущ",
+      "current_name": "Antykhrushch",
+      "new_name": "Antikhrushch",
+      "source_url": "https://zelenij-dim.com/brand/ukravit/",
+      "reason": "Двомовна торговельна назва Antikhrushch",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Антиколорад Макс",
+      "current_name": "Antykolorad Max",
+      "new_name": "Antikolorad Max",
+      "source_url": "https://adamua.vercel.app/brands/ukravit",
+      "reason": "Торговельне написання Antikolorad Max",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Десикант",
+      "current_name": "Desykant",
+      "new_name": "Desikant",
+      "source_url": "https://adam.ua/en/products/p/desikant-diquat",
+      "reason": "Продукт Десикант 150 г/л — Desikant",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Десикант Ейр",
+      "current_name": "Desykant Air",
+      "new_name": "Desiccant Air",
+      "source_url": "https://adam.ua/en/products/p/desiccant-air",
+      "reason": "Продукт Десикант Ейр 200 г/л — Desiccant Air",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Десикант Макс",
+      "current_name": "Desykant Max",
+      "new_name": "Desiccant Max",
+      "source_url": "https://adamua.vercel.app/brands/ukravit",
+      "reason": "Окрема торговельна назва Desiccant Max",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Димевіт",
+      "current_name": "Dymevit",
+      "new_name": "Dimevit",
+      "source_url": "https://adamua.vercel.app/brands/ukravit",
+      "reason": "Двомовне написання Dimevit",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Феномен Прайм",
+      "current_name": "Fenomen Prime",
+      "new_name": "Phenomen Prime",
+      "source_url": "https://golosukrayiny.com.ua/agropolityka/sadovi-fahivci-rekomendyut-posiliti-zahist-vid-parshi-ta-moniliozy-kyrkyl.html",
+      "reason": "Phenomen Prime в англомовній публікації із коментарем спеціаліста Ukravit",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Інспір Голд",
+      "current_name": "Inspire Gold",
+      "new_name": "Inspir Gold",
+      "source_url": "https://storage.mtender.gov.md/get/4cda7944-5b64-46d1-bc96-b109f96d2901-1740651259887",
+      "reason": "Inspir Gold, EC у міжнародній закупівельній специфікації з виробником Ukravit",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Кайліс",
+      "current_name": "Kailis",
+      "new_name": "Kaylis",
+      "source_url": "https://agronom.info/en/p/herbicides-desiccants-kaylis-ks-herbicide-21509.html",
+      "reason": "Назва товару KAYLIS (всередині опису трапляється KAILIS)",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Хлорпірівіт-агро",
+      "current_name": "Khlorpirivit-ahro",
+      "new_name": "Chlorpyrivit-agro",
+      "source_url": "https://adamua.vercel.app/brands/ukravit",
+      "reason": "Англомовне найменування Chlorpyrivit-agro",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Лаплас",
+      "current_name": "Laplas",
+      "new_name": "Laplace",
+      "source_url": "https://agronom.info/en/store/sprint-agrocomua?cat=gerbicidy-desikanty",
+      "reason": "Англомовний каталог Laplace, VG",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Лювітор",
+      "current_name": "Liuvitor",
+      "new_name": "Luvitor",
+      "source_url": "https://adam.ua/en/products/p/luvitor",
+      "reason": "Англомовна товарна картка Luvitor",
+      "confidence": "reviewed"
+    },
+    {
+      "original_uk": "Пікадор",
+      "current_name": "Pikador",
+      "new_name": "Picador",
+      "source_url": "https://agronom.info/en/manufacturer/ukravit-saiens-park-tov?cat=gerbicidy-desikanty",
+      "reason": "Англомовна товарна картка Picador",
+      "confidence": "reviewed"
+    }
+  ]
+}
