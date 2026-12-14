@@ -144,10 +144,10 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
         Spacer(1, 14),
     ]
     table_rows = [[_p(text, styles["header"]) for text in
-                   ("Довідник", "ТМЦ", "Виробник", "Категорія", "Од. виміру", "Розрахункова потреба", "Тара", "До закупівлі")]]
+                   ("ТМЦ", "Виробник", "Категорія", "Од. виміру", "Розрахункова потреба", "Тара", "До закупівлі")]]
     for row in rows:
         table_rows.append([
-            _p(row["type"], styles["small"]), _p(row["name"], styles["small"]),
+            _p(row["name"], styles["small"]),
             _p(row["manufacturer_name"], styles["small"]), _p(row["category_name"], styles["small"]),
             _p(row["unit_name"], styles["small"]),
             _p(format2(row["quantity"]), styles["small"]),
@@ -160,7 +160,6 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
             _p("—", styles["small"]),
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]), _p("—", styles["small"]),
-            _p("—", styles["small"]),
         ])
-    elements.append(_table(table_rows, [74, 148, 99, 124, 64, 100, 88, 75]))
+    elements.append(_table(table_rows, [170, 105, 133, 70, 110, 95, 89]))
     return _response(elements, f"AgroERP_needs_{season.year}_{stage}.pdf")
