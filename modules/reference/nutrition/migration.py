@@ -42,6 +42,10 @@ def ensure_schema():
           ADD COLUMN IF NOT EXISTS directory varchar(32) NOT NULL DEFAULT 'product'
         """))
         conn.execute(text("""
+          ALTER TABLE public.categories
+          ADD COLUMN IF NOT EXISTS is_deprecated boolean NOT NULL DEFAULT false
+        """))
+        conn.execute(text("""
           CREATE TABLE IF NOT EXISTS public.anna_nutrition_schema_audit (
             operation_key text PRIMARY KEY,
             executed_at timestamptz NOT NULL DEFAULT CURRENT_TIMESTAMP,
