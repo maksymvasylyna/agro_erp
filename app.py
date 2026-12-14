@@ -144,6 +144,20 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Corteva import FAILED; transaction rolled back")
+        # Reversible, explicitly approved 2026 Latin product labels.
+        # Only product.name changes; all IDs and linked data stay intact.
+        if (os.getenv("AGROERP_LATIN_NAMES_ONCE") == "RENAME_476_PRODUCT_LABELS_20261214"):
+            import json
+            from modules.reference.products.normalize_latin_names import (
+                SOURCE as latin_source, apply as apply_latin_names,
+            )
+            try:
+                latin_manifest = json.loads(latin_source.read_text(encoding="utf-8"))
+                latin_result = apply_latin_names(latin_manifest)
+                app.logger.warning("Latin product labels: %s", latin_result)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Latin product rename FAILED, transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
