@@ -23,7 +23,7 @@ def apply(manifest):
             or manifest.get("products_total_expected") != 590
             or manifest.get("operation_key") != OPERATION
             or len(corrections) != 7
-            or sum(len(x.get("ids", [])) for x in corrections) != 12):
+            or sum(len(x.get("ids", [])) for x in corrections) != 11):
         raise RuntimeError("Manifest preflight: wrong expected scope")
     if db.engine.dialect.name != "postgresql":
         raise RuntimeError("Requires PostgreSQL")
@@ -37,8 +37,8 @@ def apply(manifest):
             if id_ in by_id:
                 raise RuntimeError("Duplicate product ID in correction list")
             by_id[id_] = x
-    if len(by_id) != 12:
-        raise RuntimeError("Not exactly 12 SKU IDs")
+    if len(by_id) != 11:
+        raise RuntimeError("Not exactly 11 SKU IDs")
     db.session.execute(text("SELECT pg_advisory_xact_lock(381529, 20261222)"))
     totals = db.session.execute(text("""
         SELECT (SELECT COUNT(*) FROM products WHERE NOT is_archived) AS all_count,
