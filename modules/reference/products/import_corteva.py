@@ -84,7 +84,7 @@ def report(payload):
 def apply(payload):
     if payload.get("quality") != AUDITED:
         raise RuntimeError("Import blocked: manifest must be independently audited")
-    if os.getenv("Corteva_IMPORT_APPROVED") != GATE:
+    if os.getenv("CORTEVA_IMPORT_APPROVED") != GATE:
         raise RuntimeError("Import blocked: explicit one-shot approval flag missing")
     errors = validate(payload)
     if errors:

@@ -47,6 +47,11 @@ class CortevaCatalogTests(unittest.TestCase):
         self.assertEqual(pack("Тібарі"), {"5 л"})
         self.assertEqual(pack("Лумісена"), {"10 л", "200 л"})
 
+    def test_explicit_environment_gate_is_consistent(self):
+        s=(ROOT/"modules/reference/products/import_corteva.py").read_text(encoding="utf-8")
+        self.assertIn('os.getenv("CORTEVA_IMPORT_APPROVED")',s)
+        self.assertNotIn('os.getenv("Corteva_IMPORT_APPROVED")',s)
+
     def test_existing_532_protected(self):
         s=(ROOT/"modules/reference/products/import_corteva.py").read_text(encoding="utf-8")
         for check in ("syngenta_before != 108","ukravit_before != 155","bayer_before != 75","alfa_before != 114","adama_before != 80","!= 532"):
