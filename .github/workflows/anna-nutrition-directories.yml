@@ -67,4 +67,5 @@ jobs:
       - name: Verify PostgreSQL schema migration and source integrity
         env:
           NUTRITION_TEST_DATABASE_URL: "postgresql+psycopg://nutrition_tester:nutrition_ephemeral_test_2026@127.0.0.1:5432/nutrition_rehearsal"
+          PGOPTIONS: "-c statement_timeout=15000 -c lock_timeout=10000"
         run: python -m unittest discover -s tests -p "test_nutrition_postgres.py" -v
