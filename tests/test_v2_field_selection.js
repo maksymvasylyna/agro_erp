@@ -104,3 +104,24 @@ for (const mode of ["single","bulk"]) {
   }
 }
 console.log("PASS: nested collapsed groups, cluster filters, cross-cluster select all, crop, reset and closed-season guard");
+
+
+// Regression: changing a filter must not query every nested company/cluster
+// again or recreate unchanged <select> option DOM on every keystroke.
+const fast = setup(false,"single");
+for (const g of [...fast.groups, ...fast.clusters]) {
+  g.querySelectorAll = () => { throw new Error("Repeated nested DOM scan on filter change"); };
+}
+const fastCompany = fast.els["v2-filter-company"];
+let optionRebuilds = 0;
+const originalReplace = fastCompany.replaceChildren.bind(fastCompany);
+fastCompany.replaceChildren = (...args) => {
+  optionRebuilds++;
+  return originalReplace(...args);
+};
+fast.els["v2-filter-culture"].value = "1";
+fast.els["v2-filter-culture"].fire("change");
+fast.els["v2-filter-culture"].value = "";
+fast.els["v2-filter-culture"].fire("change");
+assert.equal(optionRebuilds,0,"Culture changes must preserve unchanged company options");
+assert.ok(fast.rows.every(r=>!r.hidden),"Clearing the culture restores all field rows");
