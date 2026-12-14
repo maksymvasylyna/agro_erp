@@ -573,7 +573,8 @@ def _v2_summary_content():
     ]
 
     rows = summary_rows(
-        season, stage=stage, company_id=company_id, culture_id=culture_id
+        season, stage=stage, company_id=company_id, culture_id=culture_id,
+        company_breakdown=breakdown,
     )
     # Manufacturer facets are derived from real aggregated materials, not
     # every manufacturer in the reference dictionaries.
@@ -584,17 +585,6 @@ def _v2_summary_content():
     if manufacturer:
         rows = [row for row in rows if row["manufacturer_name"] == manufacturer]
 
-    for row in rows:
-        companies_for_material = breakdown.get(
-            (row["material_key"], row["unit_id"]), []
-        )
-        row["companies"] = [
-            company_row for company_row in companies_for_material
-            if company_id is None or company_row["company_id"] == company_id
-        ]
-        # Company quantities are unrounded, and sum to the visible aggregate.
-        assert sum((x["quantity"] for x in row["companies"]),
-                   Decimal("0")) == row["quantity"]
 
     # Culture choices also depend on plans carrying materials (rather than
     # all field records). Preserve any explicitly selected culture.
