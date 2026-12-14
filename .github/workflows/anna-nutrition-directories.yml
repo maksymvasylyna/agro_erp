@@ -11,6 +11,8 @@ on:
       - "app.py"
       - "tests/test_nutrition_directories.py"
       - ".github/workflows/anna-nutrition-directories.yml"
+  push:
+    branches: ["feature/anna-nutrition-directories-20261214"]
   workflow_dispatch:
 
 permissions:
