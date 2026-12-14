@@ -1,0 +1,17 @@
+name: ADAMA 2026 official PDF extraction preflight
+on:
+  pull_request:
+    paths:
+      - "tools/adama_catalog_extract.py"
+      - ".github/workflows/adama-extract.yml"
+  workflow_dispatch:
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install pymupdf requests
+      - run: python tools/adama_catalog_extract.py
