@@ -14,9 +14,9 @@ class CortevaCatalogTests(unittest.TestCase):
 
     def test_cardinality(self):
         self.assertEqual(self.payload["quality"], AUDITED)
-        self.assertEqual(len(self.rows), 42)
-        self.assertEqual(len({r["name"].casefold() for r in self.rows}), 39)
-        self.assertEqual(sum(len(r["composition"].split(";")) for r in self.rows), 77)
+        self.assertEqual(len(self.rows), 54)
+        self.assertEqual(len({r["name"].casefold() for r in self.rows}), 47)
+        self.assertEqual(sum(len(r["composition"].split(";")) for r in self.rows), 93)
 
     def test_source_validation(self):
         self.assertEqual(validate(self.payload), [])
