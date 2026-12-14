@@ -876,7 +876,7 @@
       "product_key": "FMC|Амалісто|Біостимулятори та мікродобрива|1 л"
     },
     {
-      "name": "Codaside",
+      "name": "Codacide",
       "original_name_uk": "Кодасайд",
       "category": "Ад’юванти та коректори води",
       "group": "Засоби захисту рослин",
@@ -891,9 +891,11 @@
       "source_note": "Друкована с. 94; офіційний каталог FMC 2026. Фасування виробника: 1 л.",
       "printed_page": 94,
       "original_pack_label": "1 л",
-      "trade_name_review": "international_brand_spellings_crosschecked_where_available; pending label verification otherwise",
+      "trade_name_review": "confirmed_fmc_ukraine_label",
       "import_status": "ready_source_verified",
-      "product_key": "FMC|Кодасайд|Ад’юванти та коректори води|1 л"
+      "product_key": "FMC|Кодасайд|Ад’юванти та коректори води|1 л",
+      "latin_name_verification_source": "https://admin.fmc.com.ua/media/fmc/product_pdf/a6d22216-fa06-4084-b41e-5c465eba38cf_FMC_L_A4_Codacide_2022-2.pdf",
+      "latin_name_corrected_on": "2026-12-14"
     },
     {
       "name": "All Clear Extra",
@@ -976,7 +978,7 @@
       "product_key": "FMC|Пікус|Протравники|5 л"
     },
     {
-      "name": "Semaphore",
+      "name": "Semafor",
       "original_name_uk": "Семафор",
       "category": "Протравники",
       "group": "Засоби захисту рослин",
@@ -991,9 +993,11 @@
       "source_note": "Друкована с. 108; офіційний каталог FMC 2026. Фасування виробника: 5 л.",
       "printed_page": 108,
       "original_pack_label": "5 л",
-      "trade_name_review": "international_brand_spellings_crosschecked_where_available; pending label verification otherwise",
+      "trade_name_review": "brand_spelling_supported_by_ua_retailers_and_external_sources",
       "import_status": "ready_source_verified",
-      "product_key": "FMC|Семафор|Протравники|5 л"
+      "product_key": "FMC|Семафор|Протравники|5 л",
+      "latin_name_verification_source": "https://aoplatforma.com/shop/cpp/protectants/semafor",
+      "latin_name_corrected_on": "2026-12-14"
     }
   ]
 }
