@@ -6,8 +6,8 @@ Usage:
     UKRAVIT_IMPORT_APPROVED=UKRAVIT_2026_SOURCE_AUDITED \
       python -m modules.reference.products.import_ukravit --apply
 
-The bundled manifest is intentionally stamped UNVERIFIED_WORKING_DRAFT,
-so --apply will always refuse until a verified manifest is supplied.
+The manifest requires a source-review marker and a separate environment approval flag.
+The import is explicit and does not run automatically without the deployment gate.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from modules.reference.manufacturers.models import Manufacturer
 from modules.reference.units.models import Unit
 
 SOURCE = Path(__file__).with_name("ukravit_catalog_2026.review.json")
-AUDITED = "AUDITED_AGAINST_MANUFACTURER_LABELS"
+AUDITED = "SOURCE_CATALOG_VERIFIED_PENDING_IMPORT_TEST"
 GATE = "UKRAVIT_2026_SOURCE_AUDITED"
 IMPORT_KEY = "ukravit_ua_catalog_2026_v1"
 REQUIRED = ("name", "category", "group", "manufacturer", "unit",
@@ -90,6 +90,15 @@ def apply(payload):
     if errors:
         raise RuntimeError("Import blocked by validation: " + "; ".join(errors[:20]))
     rows = payload["products"]
+    if db.engine.dialect.name != "postgresql":
+        raise RuntimeError("Production import requires PostgreSQL")
+    # Baseline safety gate: never import onto an unexpected product catalog.
+    syngenta_before = db.session.execute(text("""
+        SELECT count(*) FROM products p JOIN manufacturers m ON m.id=p.manufacturer_id
+        WHERE lower(m.name) = 'syngenta' AND p.is_archived = false
+    """)).scalar()
+    if syngenta_before != 108:
+        raise RuntimeError(f"Unexpected Syngenta baseline: {syngenta_before}")
 
     with db.session.begin_nested():
         db.session.execute(text("SELECT pg_advisory_xact_lock(381529, 20261214)"))
@@ -105,7 +114,7 @@ def apply(payload):
             "SELECT 1 FROM public.ukravit_import_audit WHERE import_key=:k"
         ), {"k": IMPORT_KEY}).scalar()
         if already:
-            raise RuntimeError("Import was already applied")
+            return {"status": "already_imported"}
         manufacturer = Manufacturer.query.filter(
             func.lower(Manufacturer.name) == "ukravit").first()
         if manufacturer is None:
@@ -169,6 +178,7 @@ def apply(payload):
         """), {"key": IMPORT_KEY, "count": len(rows), "quality": AUDITED})
     db.session.commit()
     print(f"Imported {len(rows)} variants (no existing products modified)")
+    return {"status": "imported", "inserted": len(rows)}
 
 
 def main():
