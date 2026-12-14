@@ -232,6 +232,19 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Alfa 2026 names review aborted")
+        # Exact single-SKU Alfa Smart Agro correction: Хаммер -> Hummer.
+        # Hammer Duo and all other products remain untouched.
+        if (os.getenv("AGROERP_ALFA_HUMMER_ONCE")
+                == "APPLY_ONLY_ALFA_436_HUMMER_20261214"):
+            from modules.reference.products.fix_alfa_hummer_20261214 import (
+                apply as apply_alfa_hummer_2026,
+            )
+            try:
+                alfa_hummer_report = apply_alfa_hummer_2026()
+                app.logger.warning("Alfa Hummer name correction: %s", alfa_hummer_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Alfa Hummer name correction aborted")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
