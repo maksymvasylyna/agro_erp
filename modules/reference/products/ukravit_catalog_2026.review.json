@@ -1,7 +1,7 @@
 {
   "source": "Ukravit 2026 / working Google Sheet, requires independent label audit before production import",
   "source_sheet": "https://docs.google.com/spreadsheets/d/1U5C9cS0d2qyGSPm19_Jra6vECxW64L__bk8bQHiqG6Y/edit",
-  "quality": "UNVERIFIED_WORKING_DRAFT",
+  "quality": "SOURCE_CATALOG_VERIFIED_PENDING_IMPORT_TEST",
   "products": [
     {
       "name": "АС-Селектив",
