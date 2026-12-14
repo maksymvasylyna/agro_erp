@@ -40,6 +40,7 @@ def create_app():
     # Імпорт моделей (зв’язки)
     from modules.reference.products.models import Product
     from modules.reference.seeds.models import Seed  # separate seed hybrid/variety directory
+    from modules.reference.nutrition.models import Fertilizer, Biostimulant
     from modules.reference.categories.models import Category
     from modules.reference.units.models import Unit
     from modules.reference.groups.models import Group
@@ -60,6 +61,12 @@ def create_app():
         )
         ensure_plans_schema()
         ensure_products_schema()
+        # Existing categories must gain their owner scope BEFORE create_all's
+        # model validation. Additive migration, no existing TMC reassignment.
+        from modules.reference.nutrition.migration import ensure_schema as ensure_nutrition_schema
+        nutrition_report = ensure_nutrition_schema()
+        if nutrition_report.get("status") == "applied":
+            app.logger.warning("Nutrition dictionaries: %s", nutrition_report)
         db.create_all()
         # Existing PostgreSQL seed tables need an additive unit-FK migration;
         # db.create_all does not modify existing table columns.

@@ -96,12 +96,14 @@ def _prepare_materials(items, hectares, *, lookup=resolve_material):
         if not 0 < quantity <= MAX_QUANTITY:
             raise OperationValidationError("Розрахована потреба виходить за межі.")
         source = material["source"]
-        if source not in ("seed", "product"):
+        if source not in ("seed", "product", "fertilizer", "biostimulant"):
             raise OperationValidationError("Тип ТМЦ не підтримується.")
         prepared.append(PlanMaterial(
             position=index,
             seed_id=material["source_id"] if source == "seed" else None,
             product_id=material["source_id"] if source == "product" else None,
+            fertilizer_id=material["source_id"] if source == "fertilizer" else None,
+            biostimulant_id=material["source_id"] if source == "biostimulant" else None,
             unit_id=material["unit_id"],
             material_name_snapshot=material["name"],
             unit_name_snapshot=material["unit_name"],
@@ -279,6 +281,8 @@ def replace_plan_operations(*, plan_id, operations):
                 old.position = material_position
                 old.seed_id = line.seed_id
                 old.product_id = line.product_id
+                old.fertilizer_id = line.fertilizer_id
+                old.biostimulant_id = line.biostimulant_id
                 old.unit_id = line.unit_id
                 old.rate = line.rate
                 old.quantity = line.quantity

@@ -84,6 +84,14 @@ class PlanMaterial(db.Model):
         BIG_ID, db.ForeignKey("products.id", ondelete="RESTRICT"),
         nullable=True, index=True,
     )
+    fertilizer_id = db.Column(
+        BIG_ID, db.ForeignKey("fertilizers.id", ondelete="RESTRICT"),
+        nullable=True, index=True,
+    )
+    biostimulant_id = db.Column(
+        BIG_ID, db.ForeignKey("biostimulants.id", ondelete="RESTRICT"),
+        nullable=True, index=True,
+    )
     unit_id = db.Column(
         BIG_ID, db.ForeignKey("units.id", ondelete="RESTRICT"),
         nullable=False,
@@ -98,6 +106,8 @@ class PlanMaterial(db.Model):
     operation = db.relationship("PlanOperation", back_populates="materials")
     seed = db.relationship("Seed")
     product = db.relationship("Product")
+    fertilizer = db.relationship("Fertilizer")
+    biostimulant = db.relationship("Biostimulant")
     unit = db.relationship("Unit")
 
     __table_args__ = (
@@ -112,16 +122,23 @@ class PlanMaterial(db.Model):
             "quantity > 0", name="ck_plan_material_quantity_positive"
         ),
         db.CheckConstraint(
-            "(seed_id IS NOT NULL AND product_id IS NULL) OR "
-            "(seed_id IS NULL AND product_id IS NOT NULL)",
+            "(seed_id IS NOT NULL AND product_id IS NULL AND fertilizer_id IS NULL AND biostimulant_id IS NULL) OR "
+            "(seed_id IS NULL AND product_id IS NOT NULL AND fertilizer_id IS NULL AND biostimulant_id IS NULL) OR "
+            "(seed_id IS NULL AND product_id IS NULL AND fertilizer_id IS NOT NULL AND biostimulant_id IS NULL) OR "
+            "(seed_id IS NULL AND product_id IS NULL AND fertilizer_id IS NULL AND biostimulant_id IS NOT NULL)",
             name="ck_plan_material_one_source",
         ),
     )
 
     @property
     def material_key(self):
-        if self.seed_id is not None and self.product_id is None:
-            return f"seed:{self.seed_id}"
-        if self.product_id is not None and self.seed_id is None:
-            return f"product:{self.product_id}"
-        raise ValueError("Некоректне джерело матеріалу.")
+        source_ids = (
+            ("seed", self.seed_id), ("product", self.product_id),
+            ("fertilizer", self.fertilizer_id),
+            ("biostimulant", self.biostimulant_id),
+        )
+        populated = [(source, value) for source, value in source_ids
+                     if value is not None]
+        if len(populated) != 1:
+            raise ValueError("Некоректне джерело матеріалу.")
+        return f"{populated[0][0]}:{populated[0][1]}"

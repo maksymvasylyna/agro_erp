@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "base.html" import erp_navigation %}
+{% block title %}{{ action }} — {{ kind.title }}{% endblock %}
+{% block header %}{{ action }}: {{ kind.title }}{% endblock %}
+{% block content %}
+{{ erp_navigation(url_for(namespace ~ '.index'), url_for('index')) }}
+<form method="post" class="card shadow-sm p-4" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="row g-3">
+    {% for name in ['name','manufacturer','category','unit','container','formulation_name'] %}
+    {% set field = form[name] %}
+    <div class="col-lg-6">
+      {{ field.label(class="form-label fw-semibold") }}
+      {{ field(class="form-control" if name in ['name','container','formulation_name'] else "form-select") }}
+      {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    </div>
+    {% endfor %}
+    {% if kind.directory == 'fertilizer' %}
+    <div class="col-lg-6">
+      {{ form.nutrient_formula.label(class="form-label fw-semibold") }}
+      {{ form.nutrient_formula(class="form-control", placeholder="Наприклад, NPK 10-20-20 + Zn") }}
+    </div>
+    {% else %}
+    <div class="col-lg-6">
+      {{ form.active_basis.label(class="form-label fw-semibold") }}
+      {{ form.active_basis(class="form-control", placeholder="Амінокислоти, водорості, гумати…") }}
+    </div>
+    {% endif %}
+    <div class="col-12">
+      {{ form.composition.label(class="form-label fw-semibold") }}
+      {{ form.composition(class="form-control", rows=3) }}
+    </div>
+    <div class="col-12">
+      {{ form.function_tags.label(class="form-label fw-semibold") }}
+      {{ form.function_tags(class="form-select", size=6, multiple=true) }}
+      <div class="form-text">Можна обрати декілька. Антистресова дія — властивість, не окрема товарна категорія.</div>
+    </div>
+    <div class="col-lg-6">{{ form.source_url.label(class="form-label") }}{{ form.source_url(class="form-control", placeholder="https://…") }}</div>
+    <div class="col-lg-6">{{ form.source_note.label(class="form-label") }}{{ form.source_note(class="form-control", rows=2) }}</div>
+    {% for field in [form.composition,form.nutrient_formula,form.active_basis,form.function_tags,form.source_url,form.source_note] %}
+      {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+    {% endfor %}
+    <div class="col-12 d-flex gap-2">
+      <button type="submit" class="btn btn-success">💾 Зберегти</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for(namespace ~ '.index') }}">Скасувати</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

@@ -5,6 +5,9 @@ class Category(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     name = db.Column(db.String(100), nullable=False, unique=True)
+    # Each category belongs to exactly one TMC dictionary. Existing IDs stay.
+    directory = db.Column(db.String(32), nullable=False, default="product",
+                          server_default="product", index=True)
 
     def __repr__(self):
         return f"<Category {self.name}>"

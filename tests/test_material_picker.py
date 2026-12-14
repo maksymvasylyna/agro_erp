@@ -137,10 +137,10 @@ class MaterialPickerTests(unittest.TestCase):
             [f"product:{self.product.id}"]
         )
 
-    def test_fertilizers_are_only_explicit_product_categories(self):
+    def test_fertilizers_have_their_own_source_instead_of_a_product_category_hack(self):
         results = self.get(source="fertilizer")["items"]
-        self.assertEqual([r["name"] for r in results],
-                         ["Стартове мікродобриво М-111"])
+        self.assertEqual(results, [])
+        # Old products remain in the original catalog until separately audited.
         self.assertEqual(len(self.get(source="product")["items"]), 2)
         self.assertEqual(len(self.get(source="all")["items"]), 4)
         self.assertNotIn("ARCHIVED MATERIAL 4014",

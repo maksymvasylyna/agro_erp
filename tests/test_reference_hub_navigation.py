@@ -30,8 +30,8 @@ class ReferenceHubNavigationTests(unittest.TestCase):
             self.assertNotIn('🏠 На головну', html)
             self.assertNotIn('border-success', html)
             self.assertEqual(html.count('class="container mt-4"'), 1)
-            self.assertEqual(html.count('class="card h-100 border-0 tile-card position-relative"'), 14)
-            self.assertEqual(html.count('class="stretched-link"'), 14)
+            self.assertEqual(html.count('class="card h-100 border-0 tile-card position-relative"'), 16)
+            self.assertEqual(html.count('class="stretched-link"'), 16)
 
     def test_home_redesign_preserves_all_six_links_and_season_controls(self):
         from flask import url_for
@@ -72,7 +72,7 @@ class ReferenceHubNavigationTests(unittest.TestCase):
             html = client.get("/reference").get_data(as_text=True)
             for link in links:
                 self.assertIn(f'href="{link}"', html)
-            self.assertEqual(html.count('aria-label="Відкрити довідник'), 14)
+            self.assertEqual(html.count('aria-label="Відкрити довідник'), 16)
 
 
 if __name__ == "__main__":

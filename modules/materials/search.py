@@ -15,7 +15,7 @@ from modules.materials.registry import material_registry
 MAX_PAGE_SIZE = 40
 MAX_PAGE_NUMBER = 1000
 MAX_FACET_OPTIONS = 200
-SOURCES = frozenset({"all", "seed", "product", "fertilizer"})
+SOURCES = frozenset({"all", "seed", "product", "fertilizer", "biostimulant"})
 
 NUMERIC_FILTERS = ("category_id", "group_id", "manufacturer_id", "unit_id", "fao")
 TEXT_FILTERS = ("crop", "kind", "maturity")
@@ -38,7 +38,8 @@ VISIBLE_FACETS = {
     "seed": frozenset({"manufacturers", "units", "crops", "kinds",
                        "maturities", "fao_values"}),
     "product": frozenset({"categories", "groups", "manufacturers", "units"}),
-    "fertilizer": frozenset({"categories", "groups", "manufacturers", "units"}),
+    "fertilizer": frozenset({"categories", "manufacturers", "units"}),
+    "biostimulant": frozenset({"categories", "manufacturers", "units"}),
 }
 
 
@@ -83,7 +84,7 @@ def parse_search_params(args):
 
     if source == "seed" and any(k in selected for k in ("category_id", "group_id")):
         raise ValueError("Фільтри препаратів недоступні для насіння.")
-    if source in ("product", "fertilizer") and any(
+    if source in ("product", "fertilizer", "biostimulant") and any(
         k in selected for k in ("crop", "kind", "maturity", "fao")
     ):
         raise ValueError("Фільтри насіння недоступні для продуктів.")
@@ -100,12 +101,8 @@ def _filtered_query(registry, params, *, without=None):
     stmt = select(registry)
     if params.source == "seed":
         stmt = stmt.where(registry.c.source == "seed")
-    elif params.source in ("product", "fertilizer"):
-        stmt = stmt.where(registry.c.source == "product")
-    if params.source == "fertilizer":
-        # Virtual group, backed only by explicitly named product categories.
-        # Do not infer fertilizer identity from application or other metadata.
-        stmt = stmt.where(registry.c.category_name.ilike("%добрив%"))
+    elif params.source in ("product", "fertilizer", "biostimulant"):
+        stmt = stmt.where(registry.c.source == params.source)
     stmt = stmt.where(registry.c.is_archived.is_(False))
     if params.q:
         pattern = _contains(params.q)
