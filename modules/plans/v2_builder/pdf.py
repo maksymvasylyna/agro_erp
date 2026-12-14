@@ -132,7 +132,7 @@ def plan_pdf(plan, label):
     return _response(elements, f"AgroERP_plan_{plan.id}_{plan.season.year}.pdf")
 
 
-def summary_pdf(*, season, stage, rows, company=None, culture=None):
+def summary_pdf(*, season, stage, rows, company=None, culture=None, manufacturer=None):
     styles = _styles()
     elements = [
         _p(f"Зведена потреба в ТМЦ — сезон {season.year}", styles["title"]),
@@ -141,6 +141,7 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
             f"Підприємство: {company or 'Усі'}    Культура: {culture or 'Усі'}",
             styles["body"],
         ),
+        _p(f"Виробник: {manufacturer or 'Усі'}", styles["body"]),
         Spacer(1, 14),
     ]
     table_rows = [[_p(text, styles["header"]) for text in
