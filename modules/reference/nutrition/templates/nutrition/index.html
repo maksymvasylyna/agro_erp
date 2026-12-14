@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "base.html" import erp_navigation %}
+{% block title %}{{ kind.title }} — AnnA{% endblock %}
+{% block header %}{{ kind.icon }} {{ kind.title }}{% endblock %}
+{% block content %}
+{{ erp_navigation(url_for('reference.index'), url_for('index')) }}
+<div class="erp-reference-page">
+  <div class="d-flex gap-2 flex-wrap align-items-center mb-3">
+    <p class="text-muted small mb-0 me-auto">Окремий довідник AnnA. Категорія визначає основний тип, додаткові функції не змінюють належність.</p>
+    {% if erp_is_admin %}
+    <a href="{{ url_for(namespace ~ '.create') }}" class="btn btn-primary">➕ Додати запис</a>
+    {% endif %}
+  </div>
+  <div class="d-flex gap-2 mb-3 flex-wrap">
+    <a class="btn btn-sm {{ 'btn-primary' if archive == 'active' else 'btn-outline-primary' }}" href="{{ url_for(namespace ~ '.index', archived='active') }}">Актуальні ({{ active_count }})</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if archive == 'archived' else 'btn-outline-secondary' }}" href="{{ url_for(namespace ~ '.index', archived='archived') }}">Архів ({{ archive_count }})</a>
+    <a class="btn btn-sm {{ 'btn-secondary' if archive == 'all' else 'btn-outline-secondary' }}" href="{{ url_for(namespace ~ '.index', archived='all') }}">Усі</a>
+  </div>
+  <form method="get" class="row g-2 align-items-end mb-3">
+    <input type="hidden" name="archived" value="{{ archive }}">
+    <div class="col-md-5">
+      <label class="form-label" for="nutrition-search">Назва або склад</label>
+      <input id="nutrition-search" type="search" class="form-control" name="q" value="{{ q }}" maxlength="120">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="nutrition-category">Категорія</label>
+      <select class="form-select" name="category_id" id="nutrition-category">
+        <option value="">Усі категорії</option>
+        {% for id, name in categories %}
+        <option value="{{ id }}" {% if id == category_id %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="nutrition-manufacturer">Виробник</label>
+      <select class="form-select" name="manufacturer_id" id="nutrition-manufacturer">
+        <option value="">Усі виробники</option>
+        {% for id, name in manufacturers %}
+        <option value="{{ id }}" {% if id == manufacturer_id %}selected{% endif %}>{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-1 d-grid"><button class="btn btn-primary">Знайти</button></div>
+    <div class="col-12"><a class="btn btn-sm btn-outline-secondary" href="{{ url_for(namespace ~ '.index', archived=archive) }}">Скинути фільтри</a></div>
+  </form>
+  <div class="table-responsive">
+  <table class="table table-hover table-bordered align-middle erp-reference-table">
+    <thead><tr><th>ID</th><th>Торгова назва</th><th>Категорія</th><th>Виробник</th><th>{{ kind.extra_title }}</th><th>Склад</th><th>Од.</th><th>Тара</th><th>Додаткові функції</th><th>Дії</th></tr></thead>
+    <tbody>
+    {% for item in items %}
+    <tr class="{{ 'text-muted' if item.is_archived else '' }}">
+      <td>{{ item.id }}</td>
+      <td class="text-start fw-semibold">{{ item.name }} {% if item.is_archived %}<span class="badge bg-secondary">Архів</span>{% endif %}</td>
+      <td>{{ item.category.name if item.category else '—' }}</td>
+      <td>{{ item.manufacturer.name if item.manufacturer else '—' }}</td>
+      <td>{{ item[kind.extra] or '—' }}</td>
+      <td class="text-start small" style="min-width:200px;white-space:normal">{{ item.composition or '—' }}</td>
+      <td>{{ item.unit.name if item.unit else '—' }}</td>
+      <td>{{ item.container }}</td>
+      <td class="text-start">{{ ', '.join(item.functional_labels) or '—' }}</td>
+      <td>{% if erp_is_admin %}
+        <div class="d-flex gap-2 flex-wrap">
+          <a class="btn btn-sm btn-outline-primary" href="{{ url_for(namespace ~ '.edit', item_id=item.id) }}">Редагувати</a>
+          <form method="post" action="{{ url_for(namespace ~ ('.restore' if item.is_archived else '.archive'), item_id=item.id) }}">
+            {{ action_form.hidden_tag() }}
+            <button class="btn btn-sm btn-outline-secondary" type="submit">{{ 'Відновити' if item.is_archived else 'Архівувати' }}</button>
+          </form>
+        </div>
+      {% else %}—{% endif %}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="10" class="text-muted py-4">Товарів за вибраними умовами поки немає.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endblock %}
