@@ -1,0 +1,27 @@
+name: Alfa Smart Agro 2026 safe catalog import check
+on:
+  pull_request:
+    paths:
+      - "modules/reference/products/import_alfa.py"
+      - "modules/reference/products/alfa_catalog_2026.review.json"
+      - "tests/test_alfa_catalog_import.py"
+      - ".github/workflows/alfa-import-check.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "sqlite:///:memory:"
+      SECRET_KEY: "alfa-ci-only"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Importer syntax
+        run: python -m py_compile modules/reference/products/import_alfa.py
+      - name: Source composition and package check
+        run: python -m modules.reference.products.import_alfa --check
+      - name: Dedicated offline Alfa catalog tests
+        run: python -m unittest discover -s tests -p "test_alfa_catalog_import.py" -v
