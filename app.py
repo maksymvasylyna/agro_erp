@@ -115,6 +115,20 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Alfa Smart Agro import FAILED; transaction rolled back")
+        # One-off ADAMA 2026 import, additive only. Disabled unless both flags set.
+        if (os.getenv("AGROERP_IMPORT_ADAMA_2026_ONCE")
+                == "IMPORT_ADAMA_80_SKUS_2026"):
+            import json
+            from modules.reference.products.import_adama import (
+                SOURCE as adama_source, apply as apply_adama,
+            )
+            try:
+                adama_payload = json.loads(adama_source.read_text(encoding="utf-8"))
+                adama_report = apply_adama(adama_payload)
+                app.logger.warning("ADAMA guarded import: %s", adama_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("ADAMA import FAILED; transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
