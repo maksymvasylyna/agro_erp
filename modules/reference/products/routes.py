@@ -146,7 +146,7 @@ def edit(id):
         from modules.reference.categories.models import Category
         from sqlalchemy import or_
         form.category.query_factory = lambda: Category.query.filter(
-            or_(Category.directory == "product",
+            or_((Category.directory == "product") & (Category.is_deprecated.is_(False)),
                 Category.id == product.category_id)
         ).order_by(Category.name).all()
     if form.validate_on_submit():
