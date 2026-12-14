@@ -81,10 +81,10 @@
             <td colspan="7" class="bg-light">
               <div class="fw-semibold mb-2">Потреба за підприємствами — {{ row.name }}</div>
               <table class="table table-sm table-bordered mb-0">
-                <thead><tr><th>Підприємство</th><th class="text-end">Розрахункова потреба ({{ row.unit_name }})</th></tr></thead>
+                <thead><tr><th>Підприємство</th><th class="text-end">Розрахункова потреба ({{ row.unit_name }})</th><th class="text-end">До закупівлі ({{ row.unit_name }})</th></tr></thead>
                 <tbody>
                   {% for item in row.companies %}
-                  <tr><td>{{ item.company_name }}</td><td class="text-end">{{ item.quantity|v2_number }}</td></tr>
+                  <tr><td>{{ item.company_name }}</td><td class="text-end">{{ item.quantity|v2_number }}</td><td class="text-end fw-semibold">{{ item.purchase_quantity|v2_pack }}</td></tr>
                   {% endfor %}
                 </tbody>
               </table>
