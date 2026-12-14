@@ -67,7 +67,7 @@ class MaterialRegistryTests(unittest.TestCase):
         self.ctx.pop()
 
     def test_typed_keys_avoid_id_collisions_across_directories(self):
-        self.assertEqual(MATERIAL_SOURCES, {"seed", "product"})
+        self.assertEqual(MATERIAL_SOURCES, {"seed", "product", "fertilizer", "biostimulant"})
         self.assertEqual(self.product.id, self.seed.id)  # separate source IDs
         product = resolve_material(f"product:{self.product.id}")
         seed = resolve_material(f"seed:{self.seed.id}")
@@ -163,7 +163,7 @@ class MaterialRegistryTests(unittest.TestCase):
             f"seed:{self.archived_seed.id}", include_archived=True
         ))
         for args in ({"limit": 0}, {"limit": 101}, {"offset": -1},
-                     {"source": "fertilizer"}, {"limit": True}):
+                     {"source": "not_a_source"}, {"limit": True}):
             with self.subTest(args=args), self.assertRaises(ValueError):
                 list_materials(**args)
 
