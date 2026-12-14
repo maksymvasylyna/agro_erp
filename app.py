@@ -131,7 +131,7 @@ def create_app():
                 app.logger.exception("ADAMA import FAILED; transaction rolled back")
         # Corteva 2026 (manufacturer-card verified subset). Two-key one-time import.
         if (os.getenv("AGROERP_IMPORT_CORTEVA_2026_ONCE")
-                == "IMPORT_CORTEVA_42_VERIFIED_SKUS_2026"):
+                == "IMPORT_CORTEVA_54_VERIFIED_SKUS_2026"):
             import json
             from modules.reference.products.import_corteva import (
                 SOURCE as corteva_source, apply as apply_corteva,
