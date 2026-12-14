@@ -84,6 +84,22 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Ukravit guarded import FAILED; transaction rolled back")
+        # Bayer 2026 guarded one-time additive import.
+        # Never alters or archives the 263 Syngenta + Ukravit baseline.
+        if (os.getenv("AGROERP_IMPORT_BAYER_2026_ONCE")
+                == "IMPORT_BAYER_75_PACK_VARIANTS_2026"):
+            import json
+            from modules.reference.products.import_bayer import (
+                SOURCE as bayer_source, apply as apply_bayer,
+            )
+            try:
+                bayer_payload = json.loads(
+                    bayer_source.read_text(encoding="utf-8"))
+                bayer_result = apply_bayer(bayer_payload)
+                app.logger.warning("Bayer guarded import: %s", bayer_result)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Bayer guarded import FAILED; transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested

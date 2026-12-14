@@ -1,0 +1,27 @@
+name: Bayer 2026 controlled import validation
+on:
+  pull_request:
+    paths:
+      - "modules/reference/products/import_bayer.py"
+      - "modules/reference/products/bayer_catalog_2026.review.json"
+      - "tests/test_bayer_import.py"
+      - ".github/workflows/bayer-import-check.yml"
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "sqlite:///:memory:"
+      SECRET_KEY: "bayer-catalog-ci"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Python syntax
+        run: python -m py_compile modules/reference/products/import_bayer.py
+      - name: Validate all 75 product variants without DB writes
+        run: python -m modules.reference.products.import_bayer --check
+      - name: Run standalone Bayer tests
+        run: python -m unittest discover -s tests -p "test_bayer_import.py" -v
