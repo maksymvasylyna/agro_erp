@@ -34,6 +34,7 @@ from modules.reference.cultures.models import Culture
 from modules.plans.v2_builder.reporting import (
     DRAFT, READY, STAGE_OPTIONS, field_info, plan_rows, plan_stage, material_labels, format2, format_pack,
     plan_with_operations, season_plan_query, stage_label, summary_rows,
+    summary_company_breakdown,
 )
 from modules.plans.v2_builder.pdf import plan_pdf, summary_pdf
 
@@ -546,36 +547,76 @@ def _summary_filters():
     for raw, value in (("company_id", company), ("culture_id", culture)):
         if request.args.get(raw) and (value is None or value < 1):
             abort(400, description=f"Некоректний параметр {raw}.")
-    return stage, company, culture
+    manufacturer = (request.args.get("manufacturer") or "").strip()
+    if len(manufacturer) > 200:
+        abort(400, description="Некоректний параметр виробника.")
+    return stage, company, culture, manufacturer
 
 
 def _v2_summary_content():
     season = current()
-    stage, company_id, culture_id = _summary_filters()
+    stage, company_id, culture_id, manufacturer = _summary_filters()
+
+    breakdown = summary_company_breakdown(
+        season, stage=stage, culture_id=culture_id
+    )
+    # Show only companies with at least one planned material in this
+    # season, stage and culture. Do not include empty field-season entries.
+    company_names = {
+        item["company_id"]: item["company_name"]
+        for entries in breakdown.values() for item in entries
+    }
+    companies = [
+        {"id": ident, "name": name}
+        for ident, name in sorted(company_names.items(),
+                                 key=lambda entry: (entry[1].casefold(), entry[0]))
+    ]
+
     rows = summary_rows(
         season, stage=stage, company_id=company_id, culture_id=culture_id
     )
-    # Dropdowns derive only from the active season, not from old years.
-    companies = (
-        Company.query.filter(
-            Company.id.in_(db.session.query(FieldSeason.company_id).filter(
-                FieldSeason.season_id == season.id
-            ))
-        ).order_by(Company.name).all()
+    # Manufacturer facets are derived from real aggregated materials, not
+    # every manufacturer in the reference dictionaries.
+    manufacturers = sorted(
+        {row["manufacturer_name"] for row in rows},
+        key=str.casefold,
     )
+    if manufacturer:
+        rows = [row for row in rows if row["manufacturer_name"] == manufacturer]
+
+    for row in rows:
+        companies_for_material = breakdown.get(
+            (row["material_key"], row["unit_id"]), []
+        )
+        row["companies"] = [
+            company_row for company_row in companies_for_material
+            if company_id is None or company_row["company_id"] == company_id
+        ]
+        # Company quantities are unrounded, and sum to the visible aggregate.
+        assert sum((x["quantity"] for x in row["companies"]),
+                   Decimal("0")) == row["quantity"]
+
+    # Culture choices also depend on plans carrying materials (rather than
+    # all field records). Preserve any explicitly selected culture.
     cultures = (
         Culture.query.filter(
             Culture.id.in_(
                 db.session.query(FieldPlanting.culture_id)
                 .join(FieldSeason, FieldPlanting.field_season_id == FieldSeason.id)
-                .filter(FieldSeason.season_id == season.id)
+                .join(Plan, (Plan.field_id == FieldSeason.field_id) &
+                            (Plan.season_id == FieldSeason.season_id))
+                .join(PlanOperation, PlanOperation.plan_id == Plan.id)
+                .join(PlanMaterial, PlanMaterial.operation_id == PlanOperation.id)
+                .filter(Plan.season_id == season.id,
+                        Plan.status.in_((DRAFT, READY)))
             )
         ).order_by(Culture.name).all()
     )
     return {
-        "season": season, "stage": stage,
-        "rows": rows,
+        "season": season, "stage": stage, "rows": rows,
         "company_id": company_id, "culture_id": culture_id,
+        "manufacturer": manufacturer,
+        "manufacturers": manufacturers,
         "companies": companies, "cultures": cultures,
     }
 
@@ -592,11 +633,12 @@ def summary():
 @v2_bp.get("/summary/pdf")
 def export_summary_pdf():
     data = _v2_summary_content()
-    company = next((x.name for x in data["companies"]
-                    if x.id == data["company_id"]), None)
+    company = next((x["name"] for x in data["companies"]
+                    if x["id"] == data["company_id"]), None)
     culture = next((x.name for x in data["cultures"]
                     if x.id == data["culture_id"]), None)
     return summary_pdf(
         season=data["season"], stage=data["stage"],
         rows=data["rows"], company=company, culture=culture,
+        manufacturer=data["manufacturer"] or None,
     )
