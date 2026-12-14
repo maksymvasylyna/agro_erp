@@ -479,6 +479,59 @@ class V2ReportsTests(unittest.TestCase):
         self.assertEqual(pdf.status_code, 200)
         self.assertTrue(pdf.data.startswith(b"%PDF-"))
 
+    def test_company_purchase_rounding_is_sum_of_each_payers_full_packages(self):
+        """Rounding after cross-company aggregation would understate purchasing."""
+        from modules.reference.companies.models import Company
+        product = db.session.get(Product, self.ids["product"])
+        product.container = "5 л"
+        second = FieldSeason.query.filter_by(
+            field_id=self.ids["legacy_field"], season_id=self.ids["season"]).one()
+        payer = Company(name="TEST друга юридична особа", cluster_id=second.cluster_id)
+        db.session.add(payer)
+        db.session.flush()
+        second.company_id = payer.id
+        db.session.commit()
+
+        first_plan = self.created(payload=self.payload(self.operation(
+            self.ids["spray"], self.material("product", product.id, "0.15"))))
+        second_plan = self.created(field_id=self.ids["legacy_field"],
+                                   payload=self.payload(self.operation(
+            self.ids["spray"], self.material("product", product.id, "0.11"))))
+        for plan in (first_plan, second_plan):
+            self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        for plan in (first_plan, second_plan):
+            self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
+
+        row = next(item for item in summary_rows(first_plan.season)
+                   if item["material_key"] == f"product:{product.id}")
+        self.assertEqual(row["quantity"], Decimal("17.875"))
+        self.assertEqual(row["pack_size"], Decimal("5"))
+        self.assertEqual(sorted(x["purchase_quantity"] for x in row["companies"]),
+                         [Decimal("10"), Decimal("15")])
+        self.assertEqual(row["purchase_quantity"], Decimal("25"))
+        # The old, incorrect global-first rounding produces only 20 litres.
+        self.assertEqual(((row["quantity"] / Decimal("5")).to_integral_value(
+            rounding="ROUND_CEILING") * Decimal("5")), Decimal("20"))
+
+        html = self.client.get("/v2/plans/summary").get_data(as_text=True)
+        self.assertIn("До закупівлі (л)", html)
+        self.assertIn("TEST друга юридична особа", html)
+        from unittest.mock import patch
+        from reportlab.platypus import Table
+        from modules.plans.v2_builder.pdf import summary_pdf
+        with patch("modules.plans.v2_builder.pdf._response",
+                   side_effect=lambda elements, filename: elements):
+            pdf_elements = summary_pdf(season=first_plan.season,
+                                       stage="approved", rows=[row])
+        table = next(item for item in pdf_elements if isinstance(item, Table))
+        self.assertEqual(len(table._cellvalues), 4)
+        self.assertEqual(table._cellvalues[1][-1].getPlainText(), "25.00")
+        self.assertEqual(
+            sorted(cell[-1].getPlainText() for cell in table._cellvalues[2:]),
+            ["10.00", "15.00"],
+        )
+
     def test_summary_packaging_rounds_aggregated_materials_and_keeps_plan_quantities(self):
         product = db.session.get(Product, self.ids["product"])
         product.container = "5 л"
