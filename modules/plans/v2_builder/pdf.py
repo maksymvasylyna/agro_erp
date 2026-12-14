@@ -155,16 +155,16 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None, manufacturer
             _p(format_pack(row["pack_size"]) if row["pack_size"] is not None else "Не визначено", styles["small"]),
             _p(format_pack(row["purchase_quantity"]), styles["small"]),
         ])
-        # Mirror the expandable on-screen company breakdown in the export.
-        # Company quantities are calculated needs, not independently rounded
-        # purchase quantities (packaging is rounded only for the total row).
+        # Company purchases are individually rounded to full packages,
+        # while total purchase is the sum of company purchase quantities.
         for company_row in row.get("companies", []):
             table_rows.append([
                 _p("    ↳ " + company_row["company_name"], styles["small"]),
                 _p("—", styles["small"]), _p("—", styles["small"]),
                 _p(row["unit_name"], styles["small"]),
                 _p(format2(company_row["quantity"]), styles["small"]),
-                _p("—", styles["small"]), _p("—", styles["small"]),
+                _p("—", styles["small"]),
+                _p(format_pack(company_row["purchase_quantity"]), styles["small"]),
             ])
     if len(table_rows) == 1:
         table_rows.append([
