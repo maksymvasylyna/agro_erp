@@ -453,6 +453,7 @@ class V2ReportsTests(unittest.TestCase):
         self.assertIn("112.50", html)
         self.assertIn("115.00", html)
         self.assertIn("Тара / фасування", html)
+        self.assertNotIn("<th>Довідник</th>", html)
         self.assertIn("До закупівлі", html)
         self.assertNotIn("Кількість планів", html)
         self.assertNotIn("Рядків ТМЦ", html)
@@ -465,6 +466,9 @@ class V2ReportsTests(unittest.TestCase):
         with patch("modules.plans.v2_builder.pdf._response", side_effect=lambda elements, filename: elements):
             elements = summary_pdf(season=first.season, stage="approved", rows=rows)
         self.assertEqual(sum(isinstance(el, Table) for el in elements), 1)
+        pdf_table = next(el for el in elements if isinstance(el, Table))
+        self.assertEqual(len(pdf_table._cellvalues[0]), 7)
+        self.assertNotIn("Довідник", [cell.getPlainText() for cell in pdf_table._cellvalues[0]])
         self.assertFalse(any("Підсумки за одиницями виміру" in el.getPlainText()
                              for el in elements if isinstance(el, Paragraph)))
         nav = re.search(r'<nav class="erp-page-nav[^>]*>(.*?)</nav>', html, re.S)
