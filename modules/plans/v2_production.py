@@ -36,6 +36,13 @@ def activate_if_enabled(app):
         if result["status"] != "not_requested":
             app.logger.warning("AgroERP V2 PostgreSQL migration: %s", result)
 
+        # The independently managed nutrition catalogs must already exist.
+        # Extend the existing V2 material FKs without touching plan rows.
+        from modules.reference.nutrition.planning_schema import ensure_plan_sources
+        nutrition_plan_report = ensure_plan_sources()
+        if nutrition_plan_report["status"] != "sqlite_create_all":
+            app.logger.warning("Nutrition plan material upgrade: %s", nutrition_plan_report)
+
         with db.engine.connect() as connection:
             version = int(connection.execute(text("SHOW server_version_num")).scalar_one())
             database = connection.execute(text("SELECT current_database()")).scalar_one()
