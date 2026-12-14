@@ -202,6 +202,23 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Ukravit Asgard correction aborted")
+        # Full Ukravit 2026 two-pass naming audit: approved 7 names/12 SKUs.
+        # Explicit two-key flag; product IDs and original Ukrainian audit intact.
+        if (os.getenv("AGROERP_UKRAVIT_FULL_AUDIT_ONCE")
+                == "APPLY_UKRAVIT_12_SKU_FULL_AUDIT_20261214"):
+            import json
+            from modules.reference.products.correct_ukravit_names_full_audit_v3 import (
+                SOURCE as full_ukravit_source, apply as apply_full_ukravit_review,
+            )
+            try:
+                ukravit_review_payload = json.loads(
+                    full_ukravit_source.read_text(encoding="utf-8"))
+                ukravit_review_report = apply_full_ukravit_review(
+                    ukravit_review_payload)
+                app.logger.warning("Ukravit full names audit: %s", ukravit_review_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Ukravit full names audit correction failed")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
