@@ -245,6 +245,22 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Alfa Hummer name correction aborted")
+        # FMC / ФМС Україна 2026: 37 names, 49 catalogue packs.
+        # Only 48 source-reviewed packs enter active products; Cedelis on registration hold.
+        # Requires separate two-key approval and records source Ukrainian + Latin names.
+        if (os.getenv("AGROERP_IMPORT_FMC_2026_ONCE")
+                == "IMPORT_FMC_48_SOURCE_VERIFIED_SKUS_2026"):
+            import json
+            from modules.reference.products.import_fmc import (
+                SOURCE as fmc_source, apply as apply_fmc_2026,
+            )
+            try:
+                fmc_payload = json.loads(fmc_source.read_text(encoding="utf-8"))
+                fmc_import_report = apply_fmc_2026(fmc_payload)
+                app.logger.warning("FMC 2026 guarded import: %s", fmc_import_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("FMC 2026 import FAILED; transaction rolled back")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
