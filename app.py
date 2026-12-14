@@ -261,6 +261,19 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("FMC 2026 import FAILED; transaction rolled back")
+        # Two explicitly approved FMC Latin trade spellings only:
+        # Codaside -> Codacide (ID 685), Semaphore -> Semafor (ID 690).
+        if (os.getenv("AGROERP_FMC_TWO_NAMES_ONCE")
+                == "FIX_ONLY_FMC_685_690_NAMES_20261214"):
+            from modules.reference.products.fix_fmc_latin_names_20261214 import (
+                apply as apply_fmc_two_names_2026,
+            )
+            try:
+                fmc_two_names_report = apply_fmc_two_names_2026()
+                app.logger.warning("FMC 2 trade names corrected: %s", fmc_two_names_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("FMC 2 trade names correction aborted")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
