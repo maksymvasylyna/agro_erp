@@ -435,6 +435,30 @@ class V2ReportsTests(unittest.TestCase):
                                  Decimal("0")), row["quantity"])
             self.assertTrue(all(part["company_name"] for part in components))
 
+        # PDF must always include the company detail, whether or not the
+        # browser-side disclosure is open.
+        from unittest.mock import patch
+        from reportlab.platypus import Table
+        from modules.plans.v2_builder.pdf import summary_pdf
+        pdf_rows = [dict(row, companies=breakdown[(row["material_key"], row["unit_id"])])
+                    for row in expected]
+        with patch("modules.plans.v2_builder.pdf._response",
+                   side_effect=lambda elements, filename: elements):
+            elements = summary_pdf(season=plan.season, stage="approved", rows=pdf_rows)
+        material_table = next(el for el in elements if isinstance(el, Table))
+        self.assertEqual(
+            len(material_table._cellvalues),
+            1 + len(pdf_rows) + sum(len(row["companies"]) for row in pdf_rows),
+        )
+        for company_rows in breakdown.values():
+            for part in company_rows:
+                self.assertTrue(any(
+                    part["company_name"] in cell[0].getPlainText()
+                    and any(str(part["quantity"].quantize(Decimal("0.01"))) ==
+                            col.getPlainText() for col in cell)
+                    for cell in material_table._cellvalues[1:]
+                ))
+
         html = self.client.get("/v2/plans/summary").get_data(as_text=True)
         self.assertIn('id="v2-manufacturer"', html)
         self.assertIn('id="v2-needs-company-1"', html)
