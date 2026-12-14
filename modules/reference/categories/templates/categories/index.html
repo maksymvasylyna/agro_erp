@@ -5,8 +5,8 @@
 
 {% block before_table %}
   <p class="text-muted small mb-3">
-    Категорії використовуються у довідниках продуктів та насіння.
-    Нові категорії автоматично доступні під час створення або редагування продукту.
+    Категорії належать одному з чотирьох довідників: ЗЗР, насіння, добрива або біостимулятори.
+    Нові категорії доступні лише у своєму довіднику.
     Категорії, до яких прив'язані продукти або насіння, не можна видаляти.
   </p>
 {% endblock %}
@@ -28,23 +28,29 @@
 {% block table_headers %}
   <th>ID</th>
   <th>Назва категорії</th>
-  <th>Продуктів</th><th>Насіння</th>
+  <th>Довідник</th>
+  <th>ЗЗР</th><th>Насіння</th><th>Добрива</th><th>Біостимулятори</th>
   <th>Дії</th>
 {% endblock %}
 
 {% block table_rows %}
   {% for category in categories %}
     {% set number_of_products = product_counts.get(category.id, 0) %}
+    {% set number_of_seeds = seed_counts.get(category.id, 0) %}
+    {% set number_of_fertilizers = fertilizer_counts.get(category.id, 0) %}
+    {% set number_of_biostimulants = biostimulant_counts.get(category.id, 0) %}
     <tr>
       <td>{{ category.id }}</td>
       <td class="text-start fw-semibold">{{ category.name }}</td>
-      <td>{{ number_of_products }}</td><td>{{ seed_counts.get(category.id, 0) }}</td>
+      <td>{{ {'product':'Продукти (ЗЗР)','seed':'Насіння','fertilizer':'Добрива','biostimulant':'Біостимулятори'}.get(category.directory, 'Невизначено') }}</td>
+      <td>{{ number_of_products }}</td><td>{{ number_of_seeds }}</td>
+      <td>{{ number_of_fertilizers }}</td><td>{{ number_of_biostimulants }}</td>
       <td>
         <div class="d-flex flex-wrap justify-content-center gap-2">
           <a href="{{ url_for('categories.edit', id=category.id) }}"
              class="btn btn-sm btn-primary"
              aria-label="Редагувати категорію {{ category.name }}">Редагувати</a>
-          {% if number_of_products or seed_counts.get(category.id, 0) %}
+          {% if number_of_products or number_of_seeds or number_of_fertilizers or number_of_biostimulants %}
             <button type="button" class="btn btn-sm btn-outline-danger" disabled
                     title="Категорія використовується ТМЦ">Видалити</button>
           {% else %}
@@ -58,6 +64,6 @@
       </td>
     </tr>
   {% else %}
-    <tr><td colspan="5" class="text-muted">Категорій за вибраним запитом немає.</td></tr>
+    <tr><td colspan="8" class="text-muted">Категорій за вибраним запитом немає.</td></tr>
   {% endfor %}
 {% endblock %}
