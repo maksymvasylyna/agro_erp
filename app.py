@@ -219,6 +219,19 @@ def create_app():
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Ukravit full names audit correction failed")
+        # Audited two-pass Alfa Smart Agro 2026 name review.
+        # Changes ONLY approved Latin product names; preserves SKU IDs and FKs.
+        if (os.getenv("AGROERP_ALFA_2026_NAMES_ONCE")
+                == "APPLY_34_ALFA_SKUS_20261214"):
+            from modules.reference.products.correct_alfa_names_2026_v1 import (
+                apply as apply_alfa_names_2026_review,
+            )
+            try:
+                alfa_names_report = apply_alfa_names_2026_review()
+                app.logger.warning("Alfa 2026 names review: %s", alfa_names_report)
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Alfa 2026 names review aborted")
         # Guarded one-time import from the verified 2027 history source.
         # This is inert unless the operator explicitly sets its one-use flag.
         from modules.reference.fields.import_structure_2027 import import_if_requested
