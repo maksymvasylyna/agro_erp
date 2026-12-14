@@ -29,7 +29,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Avido",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Авіценна",
@@ -48,7 +51,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Avicenna",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Авіценна Плюс",
@@ -67,7 +73,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Avicenna Plus",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Венцедор",
@@ -86,7 +95,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Vencedor",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Кантаріс",
@@ -105,7 +117,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Cantharis",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Клондайк",
@@ -124,7 +139,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Klondike",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Командор Гранд",
@@ -143,7 +161,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Komandor Hrand",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Командор Екстра",
@@ -162,7 +183,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Komandor Ekstra",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Стеліум Ультра",
@@ -181,7 +205,10 @@
       "source_section": "Протравники",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Stellium Ultra",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Альвіус",
@@ -200,7 +227,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alvius",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Бентазон",
@@ -219,7 +249,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Bentazon",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Бригадир",
@@ -238,7 +271,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Brigadyr",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Гетьман",
@@ -257,7 +293,10 @@
       "source_section": "Гербіциди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Hetman",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Дикамба",
@@ -276,7 +315,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Dykamba",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Маїс",
@@ -295,7 +337,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,1",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Mais",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Піралід",
@@ -314,7 +359,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Piralid",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Прометрин",
@@ -333,7 +381,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Prometryn",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Стар",
@@ -352,7 +403,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Star",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Антизлак",
@@ -371,7 +425,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Antyzlak",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Верітан",
@@ -390,7 +447,10 @@
       "source_section": "Гербіциди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Veritan",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Гладіатор",
@@ -409,7 +469,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Gladiator",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Еледжі",
@@ -428,7 +491,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Eledzhi",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Елсвін",
@@ -447,7 +513,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Elsvin",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Еталон",
@@ -466,7 +535,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Etalon",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Кайман",
@@ -485,7 +557,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Kaiman",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Кампус",
@@ -504,7 +579,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Campus",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Конкур",
@@ -523,7 +601,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Konkur",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Контролер",
@@ -542,7 +623,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,6",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Kontroler",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Левіас",
@@ -561,7 +645,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Levias",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Лендинг",
@@ -580,7 +667,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Landing",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Лівендор",
@@ -599,7 +689,10 @@
       "source_section": "Гербіциди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Livendor",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Лобера",
@@ -618,7 +711,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Lobera",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Містард",
@@ -637,7 +733,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Mistard",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Оскар Пауер",
@@ -656,7 +755,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Oscar Power",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Оскар Преміум",
@@ -675,7 +777,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Oscar Premium",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Отаман",
@@ -694,7 +799,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Otaman",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Отаман Екстра",
@@ -713,7 +821,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Otaman Ekstra",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Рамзес",
@@ -732,7 +843,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Ramses",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Сантал",
@@ -751,7 +865,10 @@
       "source_section": "Гербіциди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Santal",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Сігур",
@@ -770,7 +887,10 @@
       "source_section": "Гербіциди",
       "pack_size": "2,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Sigur",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Сокар",
@@ -789,7 +909,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Sokar",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Тейп Екстра",
@@ -808,7 +931,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Tape Extra",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Триатлон",
@@ -827,7 +953,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Triathlon",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Триатлон Прайм",
@@ -846,7 +975,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Triathlon Prime",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Тривіум",
@@ -865,7 +997,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Trivium",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Хаммер",
@@ -884,7 +1019,10 @@
       "source_section": "Гербіциди",
       "pack_size": "0,5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Khammer",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Хаммер Дуо",
@@ -903,7 +1041,10 @@
       "source_section": "Гербіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Hammer Duo",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Юкон",
@@ -922,7 +1063,10 @@
       "source_section": "Гербіциди",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Yukon",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Адарайв",
@@ -941,7 +1085,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Adaraiv",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Мідь",
@@ -960,7 +1107,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "10",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Mid",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Стандарт",
@@ -979,7 +1129,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Standart",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Тебузол",
@@ -998,7 +1151,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Tebuzol",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Амікон",
@@ -1017,7 +1173,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Amicon",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Анелас",
@@ -1036,7 +1195,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Anelas",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Артіс Плюс",
@@ -1055,7 +1217,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Artis Plus",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Баррет",
@@ -1074,7 +1239,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Barrett",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Болівар Форте",
@@ -1093,7 +1261,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Bolivar Forte",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Варос",
@@ -1112,7 +1283,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Varos",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Десфілар",
@@ -1131,7 +1305,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Desfilar",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "ДОК Про",
@@ -1150,7 +1327,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "1",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "DOK Pro",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Камелот",
@@ -1169,7 +1349,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Camelot",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Кваліфай",
@@ -1188,7 +1371,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Qualify",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Корвізар М",
@@ -1207,7 +1393,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Korvizar M",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Кросбі",
@@ -1226,7 +1415,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Crosby",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Манес",
@@ -1245,7 +1437,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Manes",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Релевант",
@@ -1264,7 +1459,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Relevant",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Ставарро",
@@ -1283,7 +1481,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Stavarro",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Танарт",
@@ -1302,7 +1503,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Tanart",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Тезис",
@@ -1321,7 +1525,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Tezys",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Теквіл",
@@ -1340,7 +1547,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Tekvil",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Теламус",
@@ -1359,7 +1569,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Telamus",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Фенікс",
@@ -1378,7 +1591,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Phoenix",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Фенікс Дуо",
@@ -1397,7 +1613,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Phoenix Duo",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Хеллер",
@@ -1416,7 +1635,10 @@
       "source_section": "Фунгіциди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Heller",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Актуал",
@@ -1435,7 +1657,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Aktual",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Амбір",
@@ -1454,7 +1679,10 @@
       "source_section": "Інсектециди",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Ambir",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Арданіс",
@@ -1473,10 +1701,13 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Ardanis",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
-      "name": "Віапес",
+      "name": "Віарес",
       "category": "Інсектециди",
       "group": "Засоби захисту рослин",
       "manufacturer": "Alfa Smart Agro",
@@ -1487,12 +1718,15 @@
       "composition": "ацетаміприд 300 г/л",
       "registration_status": "Не перевірялась",
       "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
-      "source_note": "Друкована с. 198. Назва у PDF на картці «Віапес»; у змісті/OCR могла бути спотворена як «Віарес».",
-      "product_key": "ALFA|Віапес|Інсектециди|5 л",
+      "source_note": "Друкована с. 198. Назва у PDF на картці «Віапес»; у змісті/OCR могла бути спотворена як «Віарес».. Розбіжність: у друкованому тексті PDF «Віапес», у покажчику каталогу та на офіційному сайті «Віарес»; прийнято останній варіант.",
+      "product_key": "ALFA|Віарес|Інсектециди|5 л",
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Viares",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Залп",
@@ -1511,7 +1745,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Zalp",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Логус",
@@ -1530,7 +1767,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Logus",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Лонгас",
@@ -1549,7 +1789,10 @@
       "source_section": "Інсектециди",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Longas",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Наповал",
@@ -1568,7 +1811,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Napoval",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Нокаут Екстра",
@@ -1587,7 +1833,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Knockout Extra",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Разит",
@@ -1606,7 +1855,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Razyt",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Синтак",
@@ -1625,7 +1877,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Syntax",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "СуперБізон",
@@ -1644,7 +1899,10 @@
       "source_section": "Інсектециди",
       "pack_size": "10",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "SuperBizon",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Флайп",
@@ -1663,7 +1921,10 @@
       "source_section": "Інсектециди",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Flype",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Альфа-Етафон",
@@ -1682,7 +1943,10 @@
       "source_section": "Морфорегулятори",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Etafon",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Грейвіс",
@@ -1701,7 +1965,10 @@
       "source_section": "Морфорегулятори",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Hreivis",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Дикват",
@@ -1720,7 +1987,10 @@
       "source_section": "Десиканти",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Dykvat",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфа-Дикват Форте",
@@ -1739,7 +2009,10 @@
       "source_section": "Десиканти",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfa-Dykvat Forte",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Евадро",
@@ -1758,7 +2031,10 @@
       "source_section": "Десиканти",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Evadro",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Альфалип",
@@ -1777,7 +2053,10 @@
       "source_section": "Прилипачі",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfalip",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Альфалип Екстра",
@@ -1796,7 +2075,10 @@
       "source_section": "Прилипачі",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Alfalip Extra",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Елістер",
@@ -1815,7 +2097,10 @@
       "source_section": "Прилипачі",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Elister",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Бустер",
@@ -1834,7 +2119,10 @@
       "source_section": "Прилипачі",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Booster",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Омега Екстра",
@@ -1853,7 +2141,10 @@
       "source_section": "Прилипачі",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Omega Extra",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Піноль",
@@ -1872,7 +2163,10 @@
       "source_section": "Прилипачі",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Pinol",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Сігма",
@@ -1891,7 +2185,10 @@
       "source_section": "Прилипачі",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Sigma",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Цивік",
@@ -1910,7 +2207,10 @@
       "source_section": "Прилипачі",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Tsyvik",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Джин",
@@ -1929,7 +2229,10 @@
       "source_section": "Фуміганти",
       "pack_size": "1",
       "pack_unit": "кг",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Dzhyn",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Номайс",
@@ -1948,7 +2251,10 @@
       "source_section": "Родентициди",
       "pack_size": "1",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nomais",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "VECTA ACTION",
@@ -1967,7 +2273,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "VECTA ACTION",
+      "latin_review_status": "original_latin_brand_2026_pdf",
+      "latin_review_source": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf"
     },
     {
       "name": "VECTA AMINO",
@@ -1986,7 +2295,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "VECTA AMINO",
+      "latin_review_status": "original_latin_brand_2026_pdf",
+      "latin_review_source": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf"
     },
     {
       "name": "VECTA SEAWEED",
@@ -2005,7 +2317,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "VECTA SEAWEED",
+      "latin_review_status": "original_latin_brand_2026_pdf",
+      "latin_review_source": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf"
     },
     {
       "name": "VECTA PMAX",
@@ -2024,7 +2339,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "VECTA PMAX",
+      "latin_review_status": "original_latin_brand_2026_pdf",
+      "latin_review_source": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf"
     },
     {
       "name": "VECTA KMAX",
@@ -2043,7 +2361,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "VECTA KMAX",
+      "latin_review_status": "original_latin_brand_2026_pdf",
+      "latin_review_source": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf"
     },
     {
       "name": "VECTA COMBIPLUS",
@@ -2062,7 +2383,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "5",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "VECTA COMBIPLUS",
+      "latin_review_status": "original_latin_brand_2026_pdf",
+      "latin_review_source": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf"
     },
     {
       "name": "Найс Бор",
@@ -2081,7 +2405,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nice Bor",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Найс Молібден",
@@ -2100,7 +2427,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nice Molybdenum",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Найс Марганець Про",
@@ -2119,7 +2449,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nice Marhanets Pro",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Найс Цинк",
@@ -2138,7 +2471,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nice Zinc",
+      "latin_review_status": "manufacturer_en_title_reviewed",
+      "latin_review_source": "https://alfasmartagro.com/en/catalog/"
     },
     {
       "name": "Найс Злаки",
@@ -2157,7 +2493,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nice Zlaky",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     },
     {
       "name": "Найс Технічні",
@@ -2176,7 +2515,10 @@
       "source_section": "Мікродобрива",
       "pack_size": "20",
       "pack_unit": "л",
-      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано"
+      "import_check": "ЗВІРЕНО ДЖЕРЕЛО; ще не імпортовано",
+      "canonical_latin_name": "Nice Tekhnichni",
+      "latin_review_status": "transliteration_or_brand_spelling_not_independently_confirmed",
+      "latin_review_source": ""
     }
   ]
 }
