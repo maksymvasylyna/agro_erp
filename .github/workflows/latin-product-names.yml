@@ -1,0 +1,27 @@
+name: Latin product names 2026 safe normalization
+on:
+  pull_request:
+    paths:
+      - "modules/reference/products/latin_names_20261214.review.json"
+      - "modules/reference/products/normalize_latin_names.py"
+      - "tests/test_latin_product_names.py"
+      - ".github/workflows/latin-product-names.yml"
+  workflow_dispatch:
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    env:
+      DATABASE_URL: "sqlite:///:memory:"
+      SECRET_KEY: "latin-product-names-ci-only"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements.txt
+      - name: Syntax
+        run: python -m py_compile modules/reference/products/normalize_latin_names.py
+      - name: Manifest count and Latin-only validation
+        run: python -m modules.reference.products.normalize_latin_names --check
+      - name: Dedicated reversible-rename tests
+        run: python -m unittest discover -s tests -p "test_latin_product_names.py" -v
