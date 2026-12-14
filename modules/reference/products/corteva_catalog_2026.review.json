@@ -18,7 +18,8 @@
     "Blue N 30000000 CFU/g special handling",
     "No changes to the prior 532 products",
     "8 additional official 2026 SAT seed-treatment products / 12 packages verified from manufacturer PDF; existing 39 official-card-verified products retained",
-    "Current full-crop portfolio beyond verified subset requires ongoing audit; do not label this manufacturer catalogue exhaustive"
+    "Current full-crop portfolio beyond verified subset requires ongoing audit; do not label this manufacturer catalogue exhaustive",
+    "Additional currently published Corteva Ukraine cards: Divikston, Bioforge and Lumidapt Impact (4 SKUs); all verified on product pages"
   ],
   "products": [
     {
@@ -1046,6 +1047,82 @@
       "pack_size": 5,
       "pack_unit": "л",
       "import_check": "ЗВІРЕНО: Corteva SAT 2026; технічний тест перед імпортом"
+    },
+    {
+      "name": "Дівікстон",
+      "category": "Гербіциди",
+      "group": "Засоби захисту рослин",
+      "manufacturer": "Corteva",
+      "unit": "л",
+      "container": "3 л",
+      "formulation_code": "EC",
+      "formulation_name": "Концентрат емульсії",
+      "composition": "флорпірауксифен-бензил 25 г/л",
+      "registration_status": "Не перевірялась",
+      "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/divikstone.html",
+      "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+      "product_key": "CORTEVA|Дівікстон|Гербіциди|3 л",
+      "source_section": "Офіційні картки виробника",
+      "pack_size": 3,
+      "pack_unit": "л",
+      "import_check": "ЗВІРЕНО з виробником; очікує тест імпортера"
+    },
+    {
+      "name": "Біофордж",
+      "category": "Біостимулятори та мікродобрива",
+      "group": "Стимулятори росту",
+      "manufacturer": "Corteva",
+      "unit": "л",
+      "container": "1 л",
+      "formulation_code": "",
+      "formulation_name": "Рідкий біостимулятор",
+      "composition": "N 2 %; K₂O 3 %",
+      "registration_status": "Не перевірялась",
+      "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/bioforge.html",
+      "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+      "product_key": "CORTEVA|Біофордж|Біостимулятори та мікродобрива|1 л",
+      "source_section": "Офіційні картки виробника",
+      "pack_size": 1,
+      "pack_unit": "л",
+      "import_check": "ЗВІРЕНО з виробником; очікує тест імпортера"
+    },
+    {
+      "name": "Біофордж",
+      "category": "Біостимулятори та мікродобрива",
+      "group": "Стимулятори росту",
+      "manufacturer": "Corteva",
+      "unit": "л",
+      "container": "5 л",
+      "formulation_code": "",
+      "formulation_name": "Рідкий біостимулятор",
+      "composition": "N 2 %; K₂O 3 %",
+      "registration_status": "Не перевірялась",
+      "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/bioforge.html",
+      "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+      "product_key": "CORTEVA|Біофордж|Біостимулятори та мікродобрива|5 л",
+      "source_section": "Офіційні картки виробника",
+      "pack_size": 5,
+      "pack_unit": "л",
+      "import_check": "ЗВІРЕНО з виробником; очікує тест імпортера"
+    },
+    {
+      "name": "Лумідапт Імпакт",
+      "category": "Біостимулятори та мікродобрива",
+      "group": "Стимулятори росту",
+      "manufacturer": "Corteva",
+      "unit": "л",
+      "container": "10 л",
+      "formulation_code": "",
+      "formulation_name": "Рідкий біостимулятор для обробки насіння",
+      "composition": "K₂O 2 %; N 0.5 %; B 0.001 %; Cu 0.45 %; Mn 0.69 %; Zn 1.01 %",
+      "registration_status": "Не перевірялась",
+      "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/lumidapt-ympact.html",
+      "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+      "product_key": "CORTEVA|Лумідапт Імпакт|Біостимулятори та мікродобрива|10 л",
+      "source_section": "Офіційні картки виробника",
+      "pack_size": 10,
+      "pack_unit": "л",
+      "import_check": "ЗВІРЕНО з виробником; очікує тест імпортера"
     }
   ]
 }
