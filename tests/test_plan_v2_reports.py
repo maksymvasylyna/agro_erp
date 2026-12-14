@@ -421,6 +421,40 @@ class V2ReportsTests(unittest.TestCase):
         self.assertIn("182.50", all_html)
         self.assertEqual(Treatment.query.count(), 0)
 
+    def test_summary_company_breakdown_and_manufacturer_facet(self):
+        from modules.plans.v2_builder.reporting import summary_company_breakdown
+        plan = self.created()
+        self.assertEqual(self.post_action(plan.id, "submit").status_code, 302)
+        self.activate_demo_admin()
+        self.assertEqual(self.post_action(plan.id, "approve").status_code, 302)
+        breakdown = summary_company_breakdown(plan.season)
+        expected = summary_rows(plan.season)
+        for row in expected:
+            components = breakdown[(row["material_key"], row["unit_id"])]
+            self.assertEqual(sum((part["quantity"] for part in components),
+                                 Decimal("0")), row["quantity"])
+            self.assertTrue(all(part["company_name"] for part in components))
+
+        html = self.client.get("/v2/plans/summary").get_data(as_text=True)
+        self.assertIn('id="v2-manufacturer"', html)
+        self.assertIn('id="v2-needs-company-1"', html)
+        self.assertIn("Потреба за підприємствами", html)
+        self.assertNotIn("<th>Довідник</th>", html)
+        manufacturer = next(row["manufacturer_name"] for row in expected
+                            if row["manufacturer_name"] != "—")
+        response = self.client.get("/v2/plans/summary", query_string={
+            "manufacturer": manufacturer,
+        })
+        self.assertEqual(response.status_code, 200)
+        filtered = response.get_data(as_text=True)
+        self.assertIn(manufacturer, filtered)
+        self.assertIn("Експорт PDF", filtered)
+        pdf = self.client.get("/v2/plans/summary/pdf", query_string={
+            "manufacturer": manufacturer,
+        })
+        self.assertEqual(pdf.status_code, 200)
+        self.assertTrue(pdf.data.startswith(b"%PDF-"))
+
     def test_summary_packaging_rounds_aggregated_materials_and_keeps_plan_quantities(self):
         product = db.session.get(Product, self.ids["product"])
         product.container = "5 л"
