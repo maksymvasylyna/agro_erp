@@ -29,6 +29,7 @@
   <th>ID</th>
   <th>Назва категорії</th>
   <th>Довідник</th>
+  <th>Стан</th>
   <th>ЗЗР</th><th>Насіння</th><th>Добрива</th><th>Біостимулятори</th>
   <th>Дії</th>
 {% endblock %}
@@ -43,6 +44,7 @@
       <td>{{ category.id }}</td>
       <td class="text-start fw-semibold">{{ category.name }}</td>
       <td>{{ {'product':'Продукти (ЗЗР)','seed':'Насіння','fertilizer':'Добрива','biostimulant':'Біостимулятори'}.get(category.directory, 'Невизначено') }}</td>
+      <td>{% if category.is_deprecated %}<span class="badge bg-secondary">Історична</span>{% else %}<span class="badge bg-light text-dark">Активна</span>{% endif %}</td>
       <td>{{ number_of_products }}</td><td>{{ number_of_seeds }}</td>
       <td>{{ number_of_fertilizers }}</td><td>{{ number_of_biostimulants }}</td>
       <td>
@@ -64,6 +66,6 @@
       </td>
     </tr>
   {% else %}
-    <tr><td colspan="8" class="text-muted">Категорій за вибраним запитом немає.</td></tr>
+    <tr><td colspan="9" class="text-muted">Категорій за вибраним запитом немає.</td></tr>
   {% endfor %}
 {% endblock %}
