@@ -1029,439 +1029,439 @@
       "manufacturer": "Bayer",
       "old_name": "Авіатор Xpro",
       "new_name": "Aviator Xpro",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Аденго",
-      "new_name": "Adenho",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Adengo",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Альєтт",
-      "new_name": "Aliett",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Aliette",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Антракол",
-      "new_name": "Antrakol",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Antracol",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Атлантіс Стар",
       "new_name": "Atlantis Star",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Барітон Супер",
       "new_name": "Bariton Super",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Бекано",
-      "new_name": "Bekano",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Becano",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Белт",
       "new_name": "Belt",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Бетанал Експерт",
-      "new_name": "Betanal Ekspert",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Betanal Expert",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Бетанал максПро",
-      "new_name": "Betanal maksPro",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Betanal maxPro",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "БіоПауер",
-      "new_name": "BioPauer",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "BioPower",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Біскайя",
-      "new_name": "Biskaiia",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Biscaya",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Ваєго",
-      "new_name": "Vaieho",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Vayego",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Веранго Прайм",
-      "new_name": "Veranho Praim",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Verango Prime",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Гаучо Ево",
-      "new_name": "Haucho Evo",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Gaucho Evo",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Гаучо Плюс",
-      "new_name": "Haucho Plius",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Gaucho Plus",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Гроділ Максі",
-      "new_name": "Hrodil Maksi",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Grodyl Maxi",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Деларо Форте",
       "new_name": "Delaro Forte",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Децис 100",
-      "new_name": "Detsys 100",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Decis 100",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Еместо Квантум",
-      "new_name": "Emesto Kvantum",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Emesto Quantum",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Еместо Сільвер",
       "new_name": "Emesto Silver",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Зенкор Ліквід",
-      "new_name": "Zenkor Likvid",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sencor Liquid",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Інпут Classic",
       "new_name": "Input Classic",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Інфініто",
       "new_name": "Infinito",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Каліпсо",
-      "new_name": "Kalipso",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Calypso",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Камбаліо Прайм",
-      "new_name": "Kambalio Praim",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kambalio Prime",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Камбаліо Смарт",
       "new_name": "Kambalio Smart",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Каюніс",
-      "new_name": "Kaiunis",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kayunis",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Конвізо 1",
-      "new_name": "Konvizo 1",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Conviso One",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Коннект",
-      "new_name": "Konnekt",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Connect",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Конфідор",
-      "new_name": "Konfidor",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Confidor",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Ламардор Про",
       "new_name": "Lamardor Pro",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Лаудіс",
       "new_name": "Laudis",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Луна Експіріенс",
-      "new_name": "Luna Ekspiriens",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Luna Experience",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Луна Кер",
-      "new_name": "Luna Ker",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Luna Care",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Луна Сенсейшн",
-      "new_name": "Luna Senseishn",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Luna Sensation",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "МайсТер Пауер",
-      "new_name": "MaisTer Pauer",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "MaisTer Power",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Медісон",
-      "new_name": "Medison",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Madison",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Мерлін",
       "new_name": "Merlin",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Мерлін Флекс Дуо",
-      "new_name": "Merlin Fleks Duo",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Merlin Flex Duo",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Меро",
       "new_name": "Mero",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Мовенто",
       "new_name": "Movento",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Модесто Плюс",
-      "new_name": "Modesto Plius",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Modesto Plus",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Мушкет Універсал",
-      "new_name": "Mushket Universal",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Musket Universal",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Натіво",
       "new_name": "Nativo",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Оберон Рапід",
       "new_name": "Oberon Rapid",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Пончо Бета",
       "new_name": "Poncho Beta",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Превікур Енерджі",
-      "new_name": "Previkur Enerdzhi",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Previcur Energy",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Пропульс",
-      "new_name": "Propuls",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Propulse",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Протеус",
       "new_name": "Proteus",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Пума Супер",
       "new_name": "Puma Super",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Раундап Екстра",
-      "new_name": "Raundap Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Roundup Extra",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Раундап Енерджі",
-      "new_name": "Raundap Enerdzhi",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Roundup Energy",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Раундап Макс",
-      "new_name": "Raundap Maks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Roundup Max",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Раундап Пауер",
-      "new_name": "Raundap Pauer",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Roundup Power",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Редіго М",
-      "new_name": "Rediho M",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Redigo M",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Серенада ACO",
-      "new_name": "Serenada ACO",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Serenade ASO",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Сіванто Енерджі",
-      "new_name": "Sivanto Enerdzhi",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sivanto Energy",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Сіванто Прайм",
-      "new_name": "Sivanto Praim",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Sivanto Prime",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Скайвей Xpro",
-      "new_name": "Skaivei Xpro",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Skyway Xpro",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Скала",
-      "new_name": "Skala",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Scala",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Солігор",
-      "new_name": "Solihor",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Soligor",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Тельдор",
       "new_name": "Teldor",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Тілмор",
       "new_name": "Tilmor",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Фалькон",
-      "new_name": "Falkon",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Falcon",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Фанданго",
-      "new_name": "Fandanho",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Fandango",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Февер",
       "new_name": "Fever",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Флінт",
       "new_name": "Flint",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Фокс",
-      "new_name": "Foks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Fox",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Фолікур",
-      "new_name": "Folikur",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Folicur",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Харнес",
-      "new_name": "Kharnes",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Harness",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Церон",
-      "new_name": "Tseron",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Cerone",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Bayer",
       "old_name": "Челендж",
-      "new_name": "Chelendzh",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Challenge",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
