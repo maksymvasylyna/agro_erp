@@ -21,10 +21,11 @@ from modules.reference.manufacturers.models import Manufacturer
 from modules.reference.groups.models import Group
 from modules.reference.products.models import Product
 from modules.reference.seeds.models import Seed
+from modules.reference.nutrition.models import Fertilizer, Biostimulant
 from modules.reference.units.models import Unit
 
 
-MATERIAL_SOURCES = frozenset({"product", "seed"})
+MATERIAL_SOURCES = frozenset({"product", "seed", "fertilizer", "biostimulant"})
 
 
 def material_registry():
@@ -90,7 +91,44 @@ def material_registry():
         .outerjoin(Category, Seed.category_id == Category.id)
         .outerjoin(Manufacturer, Seed.manufacturer_id == Manufacturer.id)
     )
-    return union_all(products, seeds).subquery("material_registry")
+    # Four independent catalog sources. Each retains its original typed ID;
+    # commercial variants and archive status are read live, never copied.
+    def nutrition_select(model, source_name, directory_label, code_column):
+        return (
+            select(
+                literal(source_name).label("source"),
+                model.id.label("source_id"),
+                (literal(source_name + ":") + cast(model.id, String)).label("material_key"),
+                model.name.label("name"),
+                model.unit_id.label("unit_id"),
+                Unit.name.label("unit_name"),
+                model.category_id.label("category_id"),
+                Category.name.label("category_name"),
+                Manufacturer.name.label("manufacturer_name"),
+                model.manufacturer_id.label("manufacturer_id"),
+                cast(literal(None), Integer).label("group_id"),
+                literal(directory_label).label("group_name"),
+                cast(literal(None), String).label("crop"),
+                cast(literal(None), String).label("kind"),
+                cast(literal(None), String).label("maturity"),
+                cast(literal(None), Integer).label("fao"),
+                code_column.label("code"),
+                model.composition.label("composition"),
+                model.container.label("container"),
+                model.is_archived.label("is_archived"),
+            )
+            .select_from(model)
+            .outerjoin(Unit, model.unit_id == Unit.id)
+            .outerjoin(Category, model.category_id == Category.id)
+            .outerjoin(Manufacturer, model.manufacturer_id == Manufacturer.id)
+        )
+    fertilizers = nutrition_select(
+        Fertilizer, "fertilizer", "Добрива", Fertilizer.nutrient_formula
+    )
+    biostimulants = nutrition_select(
+        Biostimulant, "biostimulant", "Біостимулятори", Biostimulant.active_basis
+    )
+    return union_all(products, seeds, fertilizers, biostimulants).subquery("material_registry")
 
 
 def list_materials(*, source=None, include_archived=False, limit=50, offset=0):
