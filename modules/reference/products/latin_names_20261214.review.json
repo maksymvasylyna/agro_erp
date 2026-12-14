@@ -2,7 +2,7 @@
   "version": "2026-12-14-v1",
   "base_active_products": 590,
   "total_to_rename": 404,
-  "brand_review_status": "PENDING",
+  "brand_review_status": "BRAND_MAPPING_AND_TRANSLITERATION_REVIEW",
   "source": "Production Anna PostgreSQL, exact current product names per manufacturer",
   "rows": [
     {
@@ -417,43 +417,43 @@
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Бентазон",
       "new_name": "Alfa-Bentazon",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Бригадир",
-      "new_name": "Alfa-Bryhadyr",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Alfa-Brigadyr",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Гетьман",
       "new_name": "Alfa-Hetman",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Дикамба",
       "new_name": "Alfa-Dykamba",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Дикват",
       "new_name": "Alfa-Dykvat",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Дикват Форте",
       "new_name": "Alfa-Dykvat Forte",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Етафон",
       "new_name": "Alfa-Etafon",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -471,43 +471,43 @@
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Маїс",
       "new_name": "Alfa-Mais",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Мідь",
       "new_name": "Alfa-Mid",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Піралід",
       "new_name": "Alfa-Piralid",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Прометрин",
       "new_name": "Alfa-Prometryn",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Стандарт",
       "new_name": "Alfa-Standart",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Стар",
       "new_name": "Alfa-Star",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Альфа-Тебузол",
       "new_name": "Alfa-Tebuzol",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -776,38 +776,38 @@
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Найс Бор",
-      "new_name": "Nais Bor",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nice Bor",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Найс Злаки",
-      "new_name": "Nais Zlaky",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nice Zlaky",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Найс Марганець Про",
-      "new_name": "Nais Marhanets Pro",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nice Marhanets Pro",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Найс Молібден",
-      "new_name": "Nais Molibden",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nice Molibden",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Найс Технічні",
-      "new_name": "Nais Tekhnichni",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nice Tekhnichni",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Найс Цинк",
-      "new_name": "Nais Tsynk",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Nice Tsynk",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -830,20 +830,20 @@
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Омега Екстра",
-      "new_name": "Omeha Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Omega Extra",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Оскар Пауер",
-      "new_name": "Oskar Pauer",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Oscar Power",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Оскар Преміум",
-      "new_name": "Oskar Premium",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Oscar Premium",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -944,8 +944,8 @@
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Тейп Екстра",
-      "new_name": "Teip Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Tape Extra",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -968,8 +968,8 @@
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Триатлон Прайм",
-      "new_name": "Tryatlon Praim",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Triatlon Prime",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -986,8 +986,8 @@
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Фенікс Дуо",
-      "new_name": "Feniks Duo",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Phoenix Duo",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -1004,8 +1004,8 @@
     {
       "manufacturer": "Alfa Smart Agro",
       "old_name": "Хаммер Дуо",
-      "new_name": "Khammer Duo",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Hammer Duo",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Alfa Smart Agro",
@@ -1766,20 +1766,20 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Агент",
-      "new_name": "Ahent",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Agent",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Агростар",
-      "new_name": "Ahrostar",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Agrostar",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Айворі Плюс",
-      "new_name": "Aivori Plius",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Ivory Plus",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -1802,20 +1802,20 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Антиколорад Макс",
-      "new_name": "Antykolorad Maks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Antykolorad Max",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Антисапа",
       "new_name": "Antysapa",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Антисапа Ліквід",
-      "new_name": "Antysapa Likvid",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Antysapa Liquid",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -1826,8 +1826,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "АС-Селектив",
-      "new_name": "AS-Selektyv",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "AC-Selectiv",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -1838,14 +1838,14 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "АЦ Люкс",
-      "new_name": "ATs Liuks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "AC Lux",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "АЦ Люкс Ліквід",
-      "new_name": "ATs Liuks Likvid",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "AC Lux Liquid",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -1940,14 +1940,14 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Гліфовіт",
-      "new_name": "Hlifovit",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Glyphovit",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Гліфовіт Екстра",
-      "new_name": "Hlifovit Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Glyphovit Extra",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -1958,14 +1958,14 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Голд Стар",
-      "new_name": "Hold Star",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Gold Star",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Голд Стар Екстра",
-      "new_name": "Hold Star Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Gold Star Extra",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -1976,8 +1976,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Датоніт Голд",
-      "new_name": "Datonit Hold",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Datonit Gold",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2006,8 +2006,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Десикант Ейр",
-      "new_name": "Desykant Eir",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Desykant Air",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2018,8 +2018,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Джек Пот",
-      "new_name": "Dzhek Pot",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Jack Pot",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2084,8 +2084,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Інспір Голд",
-      "new_name": "Inspir Hold",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Inspire Gold",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2114,8 +2114,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Квін Стар Макс",
-      "new_name": "Kvin Star Maks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Queen Star Max",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2174,8 +2174,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Люкс Максі",
-      "new_name": "Liuks Maksi",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Lux Maxi",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2252,8 +2252,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Селеніт Макс",
-      "new_name": "Selenit Maks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Selenit Max",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2330,14 +2330,14 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Ті Рекс",
-      "new_name": "Ti Reks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "T-Rex",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
       "old_name": "Топ Ефект",
-      "new_name": "Top Efekt",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Top Effect",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2366,8 +2366,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Унікаль Макс",
-      "new_name": "Unikal Maks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Unikal Max",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2384,8 +2384,8 @@
     {
       "manufacturer": "Ukravit",
       "old_name": "Феномен Прайм",
-      "new_name": "Fenomen Praim",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Fenomen Prime",
+      "method": "brand_preferred_review"
     },
     {
       "manufacturer": "Ukravit",
@@ -2429,5 +2429,11 @@
       "new_name": "Tsilytel",
       "method": "ua_transliteration_pending_brand_review"
     }
+  ],
+  "notes": [
+    "Only products.name will be updated, no product IDs will change.",
+    "Manufacturer-specific preferred spelling for global brands; standardized Ukrainian transliteration for Ukrainian brands not having an independently verified Latin label.",
+    "Every original Cyrillic name preserved in product_name_latin_audit keyed by product ID.",
+    "No migrations of ingredient descriptions, categories, manufacturer names, or units."
   ]
 }
