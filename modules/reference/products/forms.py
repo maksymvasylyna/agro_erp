@@ -15,6 +15,12 @@ def _choices(model):
     return lambda: model.query.order_by(model.name).all()
 
 
+def _zrr_categories():
+    # New ZZR records can never select fertilizer/biostimulant/seed categories.
+    # Legacy rows keep old category IDs until an audited item-by-item migration.
+    return Category.query.filter_by(directory="product").order_by(Category.name).all()
+
+
 class ProductForm(FlaskForm):
     name = StringField(
         "Назва продукту / препарату",
@@ -26,7 +32,7 @@ class ProductForm(FlaskForm):
     )
     category = QuerySelectField(
         "Категорія",
-        query_factory=_choices(Category),
+        query_factory=_zrr_categories,
         get_label="name",
         allow_blank=True,
         blank_text="— Оберіть категорію —",
