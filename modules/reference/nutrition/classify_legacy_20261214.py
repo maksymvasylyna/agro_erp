@@ -306,7 +306,7 @@ def apply_reviewed_migration():
                  original_category_id,original_group_id,classification_reason,
                  evidence_url,source_snapshot,ingredient_snapshot)
                 VALUES (:id,:op,:directory,:target,:old_category,:old_group,
-                        :reason,:evidence,:snapshot,:ingredients)
+                        :reason,:evidence,CAST(:snapshot AS jsonb),CAST(:ingredients AS jsonb))
             """), {
                 "id":source_id,"op":OPERATION,"directory":directory,"target":target_id,
                 "old_category":e["category_id"],"old_group":e["group_id"],
