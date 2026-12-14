@@ -37,7 +37,7 @@ EXPECTED_BY_CATEGORY = {
     "Ад’юванти та коректори води": 3,
     "Протравники": 3,
 }
-NON_QUANTITATIVE = {"Amalisto", "Codaside", "All Clear Extra"}
+NON_QUANTITATIVE = {"Amalisto", "Codacide", "All Clear Extra"}
 
 
 def validate(payload):
