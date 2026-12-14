@@ -54,8 +54,8 @@
       const source = visibleSource();
       el.seeds.hidden = source !== "seed";
       el.seeds.classList.toggle("d-none", source !== "seed");
-      el.products.hidden = !["product", "fertilizer"].includes(source);
-      el.products.classList.toggle("d-none", !["product", "fertilizer"].includes(source));
+      el.products.hidden = !["product", "fertilizer", "biostimulant"].includes(source);
+      el.products.classList.toggle("d-none", !["product", "fertilizer", "biostimulant"].includes(source));
     }
 
     function isActiveFilter(filter) {
@@ -63,7 +63,7 @@
       const source = visibleSource();
       if (filter.closest("[data-picker-seed-filters]")) return source === "seed";
       if (filter.closest("[data-picker-product-filters]")) {
-        return ["product", "fertilizer"].includes(source);
+        return ["product", "fertilizer", "biostimulant"].includes(source);
       }
       return true;
     }
@@ -103,7 +103,10 @@
       for (const material of result.items) {
         const row = document.createElement("tr");
         appendCell(row, material.name, "fw-semibold");
-        appendCell(row, material.source === "seed" ? "Насіння" : "Продукти");
+        appendCell(row, ({
+        "seed": "Насіння", "product": "Продукти (ЗЗР)",
+        "fertilizer": "Добрива", "biostimulant": "Біостимулятори"
+      })[material.source] || material.source);
         appendCell(row, material.category_name);
         appendCell(row, material.manufacturer_name);
         appendCell(row, material.unit_name);
