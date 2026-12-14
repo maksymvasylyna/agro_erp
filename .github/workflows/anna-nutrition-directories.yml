@@ -1,0 +1,39 @@
+name: AnnA nutrition dictionaries and four-source planning acceptance
+
+on:
+  pull_request:
+    paths:
+      - "modules/reference/nutrition/**"
+      - "modules/reference/categories/**"
+      - "modules/materials/**"
+      - "modules/plans/**"
+      - "register_blueprints.py"
+      - "app.py"
+      - "tests/test_nutrition_directories.py"
+      - ".github/workflows/anna-nutrition-directories.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  nutrition-four-sources:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Check JS syntax
+        run: |
+          node --check static/js/material_picker.js
+          node --check static/js/plan_v2_builder.js
+      - name: Test catalog CRUD, taxonomy scope, archival and four source plan
+        env:
+          DATABASE_URL: "sqlite:///:memory:"
+          SECRET_KEY: "nutrition-four-directories-test-secret-2026"
+          ADMIN_PASSWORD: "nutrition-only-demo-admin-password-2026"
+        run: python -m unittest discover -s tests -p "test_nutrition_directories.py" -v
