@@ -168,7 +168,7 @@ def packaging_size(raw, unit_name):
 
 
 def packaging_requirement(quantity, *, source, unit_id, unit_name, metadata, seed_packaging):
-    """Round after aggregation, in the same unit, using the current dictionary."""
+    """Round a supplied quantity up to whole packages in its canonical unit."""
     if metadata.get("unit_id") != unit_id:
         return {"pack_size": None, "purchase_quantity": None}
     raw = seed_packaging if source == "seed" else metadata.get("container")
@@ -192,7 +192,7 @@ def format_pack(value):
     return format(value, "f") if value.as_tuple().exponent < -2 else format2(value)
 
 
-def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
+def summary_rows(season, *, stage="approved", company_id=None, culture_id=None, company_breakdown=None):
     """Aggregate one material once per operation, without area/crop join fanout.
 
     Group by typed source FK (seed/product) and unit FK. Never sum quantities
@@ -271,16 +271,44 @@ def summary_rows(season, *, stage="approved", company_id=None, culture_id=None):
     metadata_by_key = resolve_materials(
         (material_key(item) for item in aggregated), include_archived=True
     )
+    # Purchase quantities are rounded independently for each paying company.
+    # The resulting procurement total is the sum of these rounded quantities.
+    if company_breakdown is None:
+        company_breakdown = summary_company_breakdown(
+            season, stage=stage, culture_id=culture_id
+        )
     results = []
     for item in aggregated:
         source, source_id = typed_source(item)
         metadata = metadata_by_key.get(material_key(item), {})
         quantity = Decimal(str(item.quantity))
+        company_entries = [
+            dict(company) for company in company_breakdown.get(
+                (material_key(item), item.unit_id), []
+            )
+            if company_id is None or company["company_id"] == company_id
+        ]
         packaging = packaging_requirement(
             quantity, source=source, unit_id=item.unit_id, unit_name=item.unit_name,
             metadata=metadata, seed_packaging=item.seed_packaging,
         )
+        purchase_total = Decimal("0")
+        for company in company_entries:
+            company_packaging = packaging_requirement(
+                company["quantity"], source=source, unit_id=item.unit_id,
+                unit_name=item.unit_name, metadata=metadata,
+                seed_packaging=item.seed_packaging,
+            )
+            company["purchase_quantity"] = company_packaging["purchase_quantity"]
+            if company["purchase_quantity"] is None:
+                purchase_total = None
+            elif purchase_total is not None:
+                purchase_total += company["purchase_quantity"]
+        if sum((x["quantity"] for x in company_entries), Decimal("0")) != quantity:
+            raise ValueError("Розбіжність потреби між підприємствами та зведенням.")
+        packaging["purchase_quantity"] = purchase_total if company_entries else None
         results.append({
+            "companies": company_entries,
             **packaging,
             "category_name": metadata.get("category_name") or "—",
             "manufacturer_name": metadata.get("manufacturer_name") or "—",
