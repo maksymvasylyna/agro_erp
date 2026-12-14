@@ -1466,302 +1466,302 @@
     {
       "manufacturer": "Corteva",
       "old_name": "N-Лок Макс",
-      "new_name": "N-Lok Maks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "N-Lock Max",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Айказ",
       "new_name": "Aikaz",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Аканто Плюс",
-      "new_name": "Akanto Plius",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Acanto Plus",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Баксіга",
-      "new_name": "Baksiha",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Baxiga",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Белкар",
       "new_name": "Belkar",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Белкар Флекс",
-      "new_name": "Belkar Fleks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Belkar Flex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Біофордж",
-      "new_name": "Biofordzh",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "BioForge",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Блу N",
-      "new_name": "Blu N",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Blue N",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Вербен",
       "new_name": "Verben",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Віволт",
       "new_name": "Vivolt",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Віован",
       "new_name": "Viovan",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Геліантекс",
-      "new_name": "Helianteks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Heliantex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Геліантекс Про",
-      "new_name": "Helianteks Pro",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Heliantex Pro",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Джеронімо",
-      "new_name": "Dzheronimo",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Geronimo",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Дівікстон",
       "new_name": "Divikston",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Дітан М-45",
-      "new_name": "Ditan M-45",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Dithane M-45",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Зорвек Вінабрія",
-      "new_name": "Zorvek Vinabriia",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Zorvec Vinabria",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Зорвек Інкантія",
-      "new_name": "Zorvek Inkantiia",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Zorvec Inkantia",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Квелекс",
-      "new_name": "Kveleks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Quelex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Кордус Флекс",
-      "new_name": "Kordus Fleks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Cordus Flex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Косайд 2000",
-      "new_name": "Kosaid 2000",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kocide 2000",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Косайд 4000",
-      "new_name": "Kosaid 4000",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Kocide 4000",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Курзат Р",
-      "new_name": "Kurzat R",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Curzate R",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лонтрел",
       "new_name": "Lontrel",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лортама",
       "new_name": "Lortama",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лумівія",
-      "new_name": "Lumiviia",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Lumivia",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лумідапт Імпакт",
-      "new_name": "Lumidapt Impakt",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Lumidapt Impact",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Луміпоса",
       "new_name": "Lumiposa",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лумісена",
       "new_name": "Lumisena",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лумітрео",
       "new_name": "Lumitreo",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Луміфлекс",
-      "new_name": "Lumifleks",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Lumiflex",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Лумішур",
       "new_name": "Lumishur",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Паллас",
       "new_name": "Pallas",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Паллас Екстра",
-      "new_name": "Pallas Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Pallas Extra",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Пріма",
       "new_name": "Prima",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Пріма Інтенс",
-      "new_name": "Prima Intens",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Prima Intense",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Радіант",
       "new_name": "Radiant",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Ріджбек",
-      "new_name": "Ridzhbek",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Ridgeback",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Слаш",
       "new_name": "Slash",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Старане Преміум",
       "new_name": "Starane Premium",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Стімулейт",
-      "new_name": "Stimuleit",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Stimulate",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Суррендер",
       "new_name": "Surrender",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Талендо",
       "new_name": "Talendo",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Таліус",
       "new_name": "Talius",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Танос",
       "new_name": "Tanos",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Тібарі",
       "new_name": "Tibari",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Тітус",
       "new_name": "Titus",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Тітус Екстра",
-      "new_name": "Titus Ekstra",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Titus Extra",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Трансформ",
       "new_name": "Transform",
-      "method": "ua_transliteration_pending_brand_review"
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Corteva",
       "old_name": "Центуріон Профі",
-      "new_name": "Tsenturion Profi",
-      "method": "ua_transliteration_pending_brand_review"
+      "new_name": "Centurion Profi",
+      "method": "brand_restore_reviewed"
     },
     {
       "manufacturer": "Ukravit",
