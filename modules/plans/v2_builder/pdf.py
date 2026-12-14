@@ -144,10 +144,11 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
         Spacer(1, 14),
     ]
     table_rows = [[_p(text, styles["header"]) for text in
-                   ("ТМЦ", "Виробник", "Категорія", "Од. виміру", "Розрахункова потреба", "Тара / фасування", "До закупівлі")]]
+                   ("Довідник", "ТМЦ", "Виробник", "Категорія", "Од. виміру", "Розрахункова потреба", "Тара", "До закупівлі")]]
     for row in rows:
         table_rows.append([
-            _p(row["name"], styles["small"]), _p(row["manufacturer_name"], styles["small"]), _p(row["category_name"], styles["small"]),
+            _p(row["type"], styles["small"]), _p(row["name"], styles["small"]),
+            _p(row["manufacturer_name"], styles["small"]), _p(row["category_name"], styles["small"]),
             _p(row["unit_name"], styles["small"]),
             _p(format2(row["quantity"]), styles["small"]),
             _p(format_pack(row["pack_size"]) if row["pack_size"] is not None else "Не визначено", styles["small"]),
@@ -156,9 +157,10 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
     if len(table_rows) == 1:
         table_rows.append([
             _p("Немає позицій", styles["small"]), _p("—", styles["small"]),
+            _p("—", styles["small"]),
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]),
         ])
-    elements.append(_table(table_rows, [190, 110, 125, 66, 103, 92, 86]))
+    elements.append(_table(table_rows, [80, 150, 100, 125, 66, 103, 90, 77]))
     return _response(elements, f"AgroERP_needs_{season.year}_{stage}.pdf")
