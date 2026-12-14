@@ -1,13 +1,16 @@
 {% extends 'reference/_index_base.html' %}
 
-{% block title_text %}Продукти та препарати{% endblock %}
+{% block title_text %}Продукти (ЗЗР){% endblock %}
 {% block header_text %}Продукти та препарати{% endblock %}
 
 {% block before_table %}
   <p class="text-muted small mb-2">
-    Довідник препаратів: назва, категорія, виробник, препаративна форма,
+    Довідник ЗЗР: назва, категорія, виробник, препаративна форма,
     діючі речовини, одиниця виміру та тара.
   </p>
+  <p class="small text-warning mb-3">Частина раніше імпортованих добрив і біостимуляторів залишається тут
+    до перевірки складу та контрольованого перенесення. Нові позиції додавайте
+    до відповідних окремих довідників.</p>
   <div class="d-flex flex-wrap gap-2 mb-3">
     <a class="btn btn-sm {{ 'btn-primary' if archived == 'active' else 'btn-outline-primary' }}"
        href="{{ url_for('products.index', archived='active') }}">Актуальний перелік ({{ active_count }})</a>
