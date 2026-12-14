@@ -210,6 +210,15 @@ class NutritionPlanningTests(unittest.TestCase):
         self.assertEqual(by_type["Біостимулятори"]["quantity"], Decimal("24.750"))
         self.assertEqual(by_type["Продукти (ЗЗР)"]["quantity"], Decimal("16.500"))
         self.assertEqual(by_type["Насіння"]["quantity"], Decimal("82.500"))
+        # User-facing summary and generated PDF must accept all four sources.
+        html = self.client.get("/v2/plans/summary?stage=ready")
+        self.assertEqual(html.status_code, 200)
+        for category in ("Добрива", "Біостимулятори", "Продукти (ЗЗР)", "Насіння"):
+            self.assertIn(category, html.get_data(as_text=True))
+        pdf = self.client.get("/v2/plans/summary/pdf?stage=ready")
+        self.assertEqual(pdf.status_code, 200)
+        self.assertTrue(pdf.data.startswith(b"%PDF"))
+
 
 
 if __name__ == "__main__":
