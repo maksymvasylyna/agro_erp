@@ -162,5 +162,5 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None):
             _p("—", styles["small"]), _p("—", styles["small"]),
             _p("—", styles["small"]),
         ])
-    elements.append(_table(table_rows, [80, 150, 100, 125, 66, 103, 90, 77]))
+    elements.append(_table(table_rows, [74, 148, 99, 124, 64, 100, 88, 75]))
     return _response(elements, f"AgroERP_needs_{season.year}_{stage}.pdf")
