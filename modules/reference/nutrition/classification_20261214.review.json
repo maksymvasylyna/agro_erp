@@ -1,0 +1,1073 @@
+{
+  "version": 1,
+  "review_date": "2026-12-14",
+  "operation": "anna_nutrition_classification_36_v1",
+  "policy": "Do not change original commercial name, pack, unit, ingredients or registration claim; keep archived originals and a complete SQL audit snapshot.",
+  "classification_counts": {
+    "fertilizer": 20,
+    "biostimulant": 15,
+    "product": 1
+  },
+  "records": [
+    {
+      "expected": {
+        "id": 70,
+        "name": "BOROPLUS",
+        "manufacturer_id": 3,
+        "category_id": 20,
+        "group_id": 6,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "бор у комплексі (склад уточнити)",
+        "formulation_name": "Рідкий препарат / уточнити",
+        "formulation_code": "РК",
+        "source_url": "https://www.lnz.com.ua/uploads/sengenta2026zzr.pdf",
+        "registration_status": "Потребує звірки з Держреєстром",
+        "source_note": "Каталог Syngenta 2026; наявність у каталозі ≠ підтверджена чинна реєстрація; перевірити склад",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Борне мікродобриво; відсутню кількісну специфікацію бору не вигадувати.",
+        "evidence_url": "https://www.syngenta.ua/product/crop-protection/mikroelementy/boroplyusr",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 71,
+        "name": "BREXIL MIX",
+        "manufacturer_id": 3,
+        "category_id": 20,
+        "group_id": 6,
+        "unit_id": 3,
+        "container": "5 кг",
+        "composition": "MgO 6%; Fe 0,6%; Mn 0,7%; Zn 5%; B 1,2%; Cu 0,8%; Mo 1%",
+        "formulation_name": "Водорозчинні гранули",
+        "formulation_code": "WG",
+        "source_url": "https://www.lnz.com.ua/uploads/sengenta2026zzr.pdf",
+        "registration_status": "Потребує звірки з Держреєстром",
+        "source_note": "Каталог Syngenta 2026; наявність у каталозі ≠ підтверджена чинна реєстрація",
+        "ingredient_count": 7,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Мікроелементний листковий коректор живлення, не біостимулятор.",
+        "evidence_url": "https://www.syngenta.ua/product/crop-protection/mikroelementy/breksiltm-miks",
+        "nutrient_formula": "MgO 6%; Fe 0,6%; Mn 0,7%; Zn 5%; B 1,2%; Cu 0,8%; Mo 1%"
+      }
+    },
+    {
+      "expected": {
+        "id": 72,
+        "name": "BREXIL ZN",
+        "manufacturer_id": 3,
+        "category_id": 20,
+        "group_id": 6,
+        "unit_id": 3,
+        "container": "5 кг",
+        "composition": "Zn у комплексі з LSA",
+        "formulation_name": "Водорозчинні гранули",
+        "formulation_code": "WG",
+        "source_url": "https://www.lnz.com.ua/uploads/sengenta2026zzr.pdf",
+        "registration_status": "Потребує звірки з Держреєстром",
+        "source_note": "Каталог Syngenta 2026; наявність у каталозі ≠ підтверджена чинна реєстрація",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Мікроелементний листковий коректор живлення, не біостимулятор.",
+        "evidence_url": "https://www.syngenta.ua/product/crop-protection/mikroelementy/breksiltm-miks",
+        "nutrient_formula": "Zn у комплексі з LSA"
+      }
+    },
+    {
+      "expected": {
+        "id": 73,
+        "name": "ISABION",
+        "manufacturer_id": 3,
+        "category_id": 20,
+        "group_id": 6,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "амінокислоти й пептиди",
+        "formulation_name": "Рідкий препарат / уточнити",
+        "formulation_code": "РК",
+        "source_url": "https://www.lnz.com.ua/uploads/sengenta2026zzr.pdf",
+        "registration_status": "Потребує звірки з Держреєстром",
+        "source_note": "Каталог Syngenta 2026; наявність у каталозі ≠ підтверджена чинна реєстрація",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Амінокислотні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": "Амінокислоти та пептиди",
+        "reason": "Syngenta класифікує ISABION як біостимулятор; амінокислотна основа.",
+        "evidence_url": "https://www.syngenta.ua/product/crop-protection/izabion-r",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 74,
+        "name": "QUANTIS",
+        "manufacturer_id": 3,
+        "category_id": 20,
+        "group_id": 6,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "вільні амінокислоти; органічні сполуки (склад уточнити)",
+        "formulation_name": "Рідкий препарат / уточнити",
+        "formulation_code": "РК",
+        "source_url": "https://www.lnz.com.ua/uploads/sengenta2026zzr.pdf",
+        "registration_status": "Потребує звірки з Держреєстром",
+        "source_note": "Каталог Syngenta 2026; наявність у каталозі ≠ підтверджена чинна реєстрація; перевірити склад",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Комплексні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": "Амінокислоти й органічні сполуки (точний склад потребує уточнення)",
+        "reason": "Syngenta офіційно визначає QUANTIS як біостимулятор-антистресант.",
+        "evidence_url": "https://www.syngenta.ua/product/crop-protection/kvantisr",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 493,
+        "name": "VECTA ACTION",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "N 3.03 %; P₂O₅ 10.57 %; K₂O 3.61 %; Fe 0.25 %; Zn 0.25 %; B 0.08 %; Cu 0.08 %; Mo 0.07 %; Mn 0.016 %; Вільні L-амінокислоти 4.92 %; Полісахариди 7.46 %; Фітогормони 0.09 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 252. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 12,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Комплексні біостимулятори",
+        "functions": [
+          "rooting",
+          "growth",
+          "antistress"
+        ],
+        "basis": "L-амінокислоти 4.92 %; полісахариди 7.46 %; фітогормони 0.09 %",
+        "reason": "Основна функція за офіційною карткою — біостимуляція проростання й коренеутворення. Увага: картка вебсайту містить інше фасування, ніж вихідний імпорт; 5 л не змінюємо без звірки.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/vecta-action/",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 494,
+        "name": "VECTA AMINO",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "N 5.13 %; P₂O₅ 2.56 %; K₂O 1.75 %; Вільні L-амінокислоти 29.91 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 253. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 4,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Амінокислотні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": "Вільні L-амінокислоти 29.91 %",
+        "reason": "Alfa Smart Agro описує продукт як біостимулятор-антистресант.",
+        "evidence_url": "https://alfasmartagro.com/",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 495,
+        "name": "VECTA SEAWEED",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "Екстракт Ascophyllum nodosum та Laminaria 25.9 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 254. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Екстракти водоростей",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": "Екстракт Ascophyllum nodosum та Laminaria 25.9 %",
+        "reason": "Продукт на основі водоростей, головне призначення — стресостійкість і стимуляція.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/vecta-seaweed/",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 496,
+        "name": "VECTA PMAX",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "N 5.36 %; P₂O₅ 16 %; K₂O 0.88 %; Mn 0.48 %; Zn 0.48 %; Cu 0.48 %; Вільні L-амінокислоти 4.48 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 255. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 7,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Фосфорні добрива",
+        "functions": [
+          "rooting"
+        ],
+        "basis": null,
+        "reason": "У формулі переважає доступний фосфор P₂O₅ 16 %; амінокислоти мають додаткову роль.",
+        "evidence_url": "https://alfasmartagro.com/",
+        "nutrient_formula": "N 5.36 %; P₂O₅ 16 %; K₂O 0.88 %; Mn 0.48 %; Zn 0.48 %; Cu 0.48 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 497,
+        "name": "VECTA KMAX",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "N 2.87 %; K₂O 15.5 %; Вільні L-амінокислоти 6.2 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 256. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 3,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Калійні добрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Основний компонент — калій K₂O 15.5 %, амінокислоти — супутні.",
+        "evidence_url": "https://alfasmartagro.com/",
+        "nutrient_formula": "N 2.87 %; K₂O 15.5 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 498,
+        "name": "VECTA COMBIPLUS",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "N 3 %; Fe 1.75 %; Mn 0.91 %; Zn 0.62 %; B 0.36 %; Cu 0.31 %; Mo 0.22 %; Вільні L-амінокислоти 5 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 257. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 8,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Основне призначення — комплекс мікроелементів Fe/Mn/Zn/B/Cu/Mo.",
+        "evidence_url": "https://alfasmartagro.com/",
+        "nutrient_formula": "N 3 %; Fe 1.75 %; Mn 0.91 %; Zn 0.62 %; B 0.36 %; Cu 0.31 %; Mo 0.22 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 499,
+        "name": "Nice Bor",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "20 л",
+        "composition": "NH₂ 4.7 %; B 11 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 259. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Лінійка Nice — позакореневі мікродобрива із задекларованими поживними елементами.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/",
+        "nutrient_formula": "NH₂ 4.7 %; B 11 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 500,
+        "name": "Nice Molybdenum",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "20 л",
+        "composition": "NH₄ 4.5 %; Mo 3 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 260. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Лінійка Nice — позакореневі мікродобрива із задекларованими поживними елементами.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/",
+        "nutrient_formula": "NH₄ 4.5 %; Mo 3 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 501,
+        "name": "Nice Marhanets Pro",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "20 л",
+        "composition": "N 3.5 %; SO₃ 7 %; Mn 5 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 261. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 3,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Лінійка Nice — позакореневі мікродобрива із задекларованими поживними елементами.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/",
+        "nutrient_formula": "N 3.5 %; SO₃ 7 %; Mn 5 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 502,
+        "name": "Nice Zinc",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "20 л",
+        "composition": "NH₄ 3 %; SO₃ 7.5 %; Zn 6 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 262. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 3,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Лінійка Nice — позакореневі мікродобрива із задекларованими поживними елементами.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/",
+        "nutrient_formula": "NH₄ 3 %; SO₃ 7.5 %; Zn 6 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 503,
+        "name": "Nice Zlaky",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "20 л",
+        "composition": "N 10 %; SO₃ 8 %; MgO 3.5 %; B 0.1 %; Fe 0.3 %; Zn 2 %; Mn 0.7 %; Cu 0.5 %; Mo 0.005 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 263. За каталогом масові %, не плутати із г/л",
+        "ingredient_count": 9,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Лінійка Nice — позакореневі мікродобрива із задекларованими поживними елементами.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/",
+        "nutrient_formula": "N 10 %; SO₃ 8 %; MgO 3.5 %; B 0.1 %; Fe 0.3 %; Zn 2 %; Mn 0.7 %; Cu 0.5 %; Mo 0.005 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 504,
+        "name": "Nice Tekhnichni",
+        "manufacturer_id": 24,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "20 л",
+        "composition": "N 10 %; SO₃ 7.4 %; MgO 3 %; B 1.5 %; Cu 0.5 %; Zn 0.5 %; Mn 0.5 %; Fe 0.1 %; Mo 0.001 %",
+        "formulation_name": "Рідке добриво (код форми виробником не наведено)",
+        "formulation_code": null,
+        "source_url": "https://alfasmartagro.com/wp-content/uploads/2025/10/katalog-zzr_alfa-smart-agro_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "Друкована с. 264. Масові % за таблицею виробника; не плутати з г/л. Не призначати FRAC/IRAC.",
+        "ingredient_count": 9,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Лінійка Nice — позакореневі мікродобрива із задекларованими поживними елементами.",
+        "evidence_url": "https://alfasmartagro.com/catalog/microfertilizer/",
+        "nutrient_formula": "N 10 %; SO₃ 7.4 %; MgO 3 %; B 1.5 %; Cu 0.5 %; Zn 0.5 %; Mn 0.5 %; Fe 0.1 %; Mo 0.001 %"
+      }
+    },
+    {
+      "expected": {
+        "id": 569,
+        "name": "Amino Xerion",
+        "manufacturer_id": 25,
+        "category_id": 18,
+        "group_id": 7,
+        "unit_id": 3,
+        "container": "1 кг",
+        "composition": "вільні L-амінокислоти 80 %",
+        "formulation_name": "Гранули, що диспергуються у воді",
+        "formulation_code": "WG",
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 122. Амінокислотний антистресант: вміст 80%; група «Стимулятори росту».",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Амінокислотні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": "Вільні L-амінокислоти 80 %",
+        "reason": "ADAMA визначає продукт як амінокислотний антистресант; 1 та 5 кг — окремі SKU.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 570,
+        "name": "Amino Xerion",
+        "manufacturer_id": 25,
+        "category_id": 18,
+        "group_id": 7,
+        "unit_id": 3,
+        "container": "5 кг",
+        "composition": "вільні L-амінокислоти 80 %",
+        "formulation_name": "Гранули, що диспергуються у воді",
+        "formulation_code": "WG",
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 122. Амінокислотний антистресант: вміст 80%; група «Стимулятори росту».",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Амінокислотні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": "Вільні L-амінокислоти 80 %",
+        "reason": "ADAMA визначає продукт як амінокислотний антистресант; 1 та 5 кг — окремі SKU.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 572,
+        "name": "Expert Grow",
+        "manufacturer_id": 25,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "1 л",
+        "composition": "K₂O 3.5 %; органічний вуглець (C) 9.6 %; екстракт Ascophyllum nodosum 25 %",
+        "formulation_name": "Розчинний концентрат",
+        "formulation_code": "SL",
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 126. % маси, не г/л",
+        "ingredient_count": 3,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Екстракти водоростей",
+        "functions": [
+          "antistress",
+          "rooting",
+          "growth"
+        ],
+        "basis": "Екстракт Ascophyllum nodosum 25 %; природні фітогормональні сполуки",
+        "reason": "ADAMA: біостимулятор-антистресант на основі екстракту водоростей (хоча описує як органо-мінеральне добриво).",
+        "evidence_url": "https://www.adama.com/ukraine/ua/crop-protection/biologicals/expertgrow",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 573,
+        "name": "Expert Grow",
+        "manufacturer_id": 25,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "K₂O 3.5 %; органічний вуглець (C) 9.6 %; екстракт Ascophyllum nodosum 25 %",
+        "formulation_name": "Розчинний концентрат",
+        "formulation_code": "SL",
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 126. % маси, не г/л",
+        "ingredient_count": 3,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Екстракти водоростей",
+        "functions": [
+          "antistress",
+          "rooting",
+          "growth"
+        ],
+        "basis": "Екстракт Ascophyllum nodosum 25 %; природні фітогормональні сполуки",
+        "reason": "ADAMA: біостимулятор-антистресант на основі екстракту водоростей (хоча описує як органо-мінеральне добриво).",
+        "evidence_url": "https://www.adama.com/ukraine/ua/crop-protection/biologicals/expertgrow",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 578,
+        "name": "Scudero 6-25-25",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "N 60 г/л; P₂O₅ 250 г/л; K₂O 250 г/л; B 0.15 г/л; Fe 0.35 г/л; Cu 0.20 г/л; Mn 0.35 г/л; Zn 0.20 г/л; Mo 0.05 г/л",
+        "formulation_name": "Рідке комплексне добриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 152.",
+        "ingredient_count": 9,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Комплексні добрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Рідке комплексне NPK із заявленими N 60, P₂O₅ 250, K₂O 250 г/л.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "N 60 г/л; P₂O₅ 250 г/л; K₂O 250 г/л; B 0.15 г/л; Fe 0.35 г/л; Cu 0.20 г/л; Mn 0.35 г/л; Zn 0.20 г/л; Mo 0.05 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 579,
+        "name": "Scudero Multi",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "N 123.1 г/л; P₂O₅ 36.9 г/л; K₂O 24.6 г/л; B 3.69 г/л; Cu 2.46 г/л; Mn 2.46 г/л; Zn 36.9 г/л; Mo 1.23 г/л",
+        "formulation_name": "Рідке мікродобриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 154.",
+        "ingredient_count": 8,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "ADAMA Scudero: коригувальне живлення мікроелементами, не біостимулятор.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "N 123.1 г/л; P₂O₅ 36.9 г/л; K₂O 24.6 г/л; B 3.69 г/л; Cu 2.46 г/л; Mn 2.46 г/л; Zn 36.9 г/л; Mo 1.23 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 580,
+        "name": "Scudero Boron",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "B 150 г/л",
+        "formulation_name": "Рідке мікродобриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 156.",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "ADAMA Scudero: коригувальне живлення мікроелементами, не біостимулятор.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "B 150 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 581,
+        "name": "Scudero Boron",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "1000 л",
+        "composition": "B 150 г/л",
+        "formulation_name": "Рідке мікродобриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 156.",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "ADAMA Scudero: коригувальне живлення мікроелементами, не біостимулятор.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "B 150 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 582,
+        "name": "Scudero CaB",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "Ca 137.5 г/л; B 24.8 г/л",
+        "formulation_name": "Рідке мікродобриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 158. Еквівалент CaO 184.2 г/л не друга діюча речовина CaO 184,2 г/л є оксидним еквівалентом Ca 137,5 г/л, не друга діюча речовина.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Кальцієві добрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Скудеро CaB: основний поживний елемент кальцій, додатково бор; CaO не дублювати як другий компонент.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "Ca 137.5 г/л; B 24.8 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 583,
+        "name": "Scudero CaB",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "1000 л",
+        "composition": "Ca 137.5 г/л; B 24.8 г/л",
+        "formulation_name": "Рідке мікродобриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 158. Еквівалент CaO 184.2 г/л не друга діюча речовина CaO 184,2 г/л є оксидним еквівалентом Ca 137,5 г/л, не друга діюча речовина.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Кальцієві добрива",
+        "functions": [],
+        "basis": null,
+        "reason": "Скудеро CaB: основний поживний елемент кальцій, додатково бор; CaO не дублювати як другий компонент.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "Ca 137.5 г/л; B 24.8 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 584,
+        "name": "Scudero Zn+",
+        "manufacturer_id": 25,
+        "category_id": 7,
+        "group_id": 3,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "N 120 г/л; Zn 200 г/л",
+        "formulation_name": "Рідке мікродобриво",
+        "formulation_code": null,
+        "source_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "registration_status": "Не перевірялась",
+        "source_note": "ADAMA Ukraine 2026, друкована с. 160.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Мікродобрива",
+        "functions": [],
+        "basis": null,
+        "reason": "ADAMA Scudero: коригувальне живлення мікроелементами, не біостимулятор.",
+        "evidence_url": "https://www.adama.com/ukraine/sites/adama_ukraine/files/documents/2026-02/ADAMA_CATALOG_2026.pdf",
+        "nutrient_formula": "N 120 г/л; Zn 200 г/л"
+      }
+    },
+    {
+      "expected": {
+        "id": 623,
+        "name": "Blue N",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 3,
+        "container": "1 кг",
+        "composition": "Methylobacterium symbioticum 30000000 КУО/г",
+        "formulation_name": "Водорозчинний порошок",
+        "formulation_code": "SP",
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/blue-n.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Антидоти, кислотні еквіваленти та формуляційні компоненти окремо від діючих речовин Виробник Corteva Agriscience, картка 2026. Випуск лише після тесту.",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Мікробні біостимулятори",
+        "functions": [
+          "nutrition_uptake"
+        ],
+        "basis": "Methylobacterium symbioticum 30000000 КУО/г",
+        "reason": "Corteva Blue N: мікробна фіксація атмосферного азоту; не мінеральне добриво.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/blue-n.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 624,
+        "name": "Blue N",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 3,
+        "container": "3 кг",
+        "composition": "Methylobacterium symbioticum 30000000 КУО/г",
+        "formulation_name": "Водорозчинний порошок",
+        "formulation_code": "SP",
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/blue-n.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Антидоти, кислотні еквіваленти та формуляційні компоненти окремо від діючих речовин Виробник Corteva Agriscience, картка 2026. Випуск лише після тесту.",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Мікробні біостимулятори",
+        "functions": [
+          "nutrition_uptake"
+        ],
+        "basis": "Methylobacterium symbioticum 30000000 КУО/г",
+        "reason": "Corteva Blue N: мікробна фіксація атмосферного азоту; не мінеральне добриво.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/blue-n.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 625,
+        "name": "Stimulate",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "кінетин 92.7 мг/л; індоліл-3-масляна кислота 51.5 мг/л; гіберелова кислота 51.5 мг/л",
+        "formulation_name": "Концентрат емульсії",
+        "formulation_code": "EC",
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/stimulate.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Антидоти, кислотні еквіваленти та формуляційні компоненти окремо від діючих речовин Виробник Corteva Agriscience, картка 2026. Випуск лише після тесту.",
+        "ingredient_count": 3,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "product",
+        "category": "Регулятори росту",
+        "functions": [
+          "growth"
+        ],
+        "basis": "Кінетин 92.7 мг/л; індоліл-3-масляна кислота 51.5 мг/л; гіберелова кислота 51.5 мг/л",
+        "reason": "ЗАЛИШИТИ В ЗЗР: Corteva прямо називає Stimulate регулятором росту, гормональні діючі речовини; змінити лише категорію.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/stimulate.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 626,
+        "name": "N-Lock Max",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "нітрапірин 300 г/л",
+        "formulation_name": "Мікрокапсульована суспензія",
+        "formulation_code": "CS",
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/n-lock.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Не переносити дублі кислотного еквівалента чи антидотів Виробник Corteva Agriscience, картка 2026. Випуск лише після тесту.",
+        "ingredient_count": 1,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "fertilizer",
+        "category": "Стабілізатори азоту",
+        "functions": [
+          "nitrogen_stabilization"
+        ],
+        "basis": null,
+        "reason": "N-Lock Max — нітрапірин 300 г/л, інгібітор нітрифікації; НЕ NPK-добриво та НЕ біостимулятор.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/n-lock.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 640,
+        "name": "BioForge",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "1 л",
+        "composition": "N 2 %; K₂O 3 %",
+        "formulation_name": "Рідкий біостимулятор",
+        "formulation_code": null,
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/bioforge.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Комплексні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": null,
+        "reason": "Corteva BioForge: біостимулятор для антистресового захисту; задекларовані N/K зберегти у складі, не вигадувати активну основу.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/bioforge.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 641,
+        "name": "BioForge",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "5 л",
+        "composition": "N 2 %; K₂O 3 %",
+        "formulation_name": "Рідкий біостимулятор",
+        "formulation_code": null,
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/bioforge.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+        "ingredient_count": 2,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Комплексні біостимулятори",
+        "functions": [
+          "antistress",
+          "recovery"
+        ],
+        "basis": null,
+        "reason": "Corteva BioForge: біостимулятор для антистресового захисту; задекларовані N/K зберегти у складі, не вигадувати активну основу.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/bioforge.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 642,
+        "name": "Lumidapt Impact",
+        "manufacturer_id": 26,
+        "category_id": 20,
+        "group_id": 7,
+        "unit_id": 2,
+        "container": "10 л",
+        "composition": "K₂O 2 %; N 0.5 %; B 0.001 %; Cu 0.45 %; Mn 0.69 %; Zn 1.01 %",
+        "formulation_name": "Рідкий біостимулятор для обробки насіння",
+        "formulation_code": null,
+        "source_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/lumidapt-ympact.html",
+        "registration_status": "Не перевірялась",
+        "source_note": "Відкритий офіційний продуктовий опис Corteva Україна; концентрації звірені з карткою виробника.",
+        "ingredient_count": 6,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Комплексні біостимулятори",
+        "functions": [
+          "antistress",
+          "rooting"
+        ],
+        "basis": null,
+        "reason": "Corteva визначає Lumidapt Ympact як біостимулятор обробки насіння. У старій базі написання Impact — перевірити латиницю окремо, зараз не змінювати.",
+        "evidence_url": "https://www.corteva.com/ua/products-and-solutions/crop-protection/lumidapt-ympact.html",
+        "nutrient_formula": null
+      }
+    },
+    {
+      "expected": {
+        "id": 684,
+        "name": "Amalisto",
+        "manufacturer_id": 27,
+        "category_id": 20,
+        "group_id": 6,
+        "unit_id": 2,
+        "container": "1 л",
+        "composition": "екстракт Kappaphycus alvarezii (концентрацію не наведено); органічний калій 3.1 %",
+        "formulation_name": "Розчинний концентрат",
+        "formulation_code": "SL",
+        "source_url": "https://admin.fmc.com.ua/media/fmc_catalog_2026.pdf",
+        "registration_status": "Потребує звірки з Держреєстром",
+        "source_note": "Друкована с. 88; офіційний каталог FMC 2026. Фасування виробника: 1 л.",
+        "ingredient_count": 0,
+        "is_archived": false
+      },
+      "decision": {
+        "directory": "biostimulant",
+        "category": "Екстракти водоростей",
+        "functions": [
+          "antistress",
+          "growth"
+        ],
+        "basis": "Екстракт Kappaphycus alvarezii; сульфатовані галактоолігосахариди; органічний калій 3.1 %",
+        "reason": "FMC Amalisto: органічний біостимулятор на основі червоних водоростей.",
+        "evidence_url": "https://www.fmc.com.ua/uk/біостимулятори-та-мікроелементи/амалісто",
+        "nutrient_formula": null
+      }
+    }
+  ]
+}
