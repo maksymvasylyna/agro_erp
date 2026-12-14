@@ -33,7 +33,7 @@ GATE = "BAYER_2026_SOURCE_AUDITED"
 IMPORT_KEY = "bayer_ua_catalog_2026_v1"
 REQUIRED = ("name", "category", "group", "manufacturer", "unit",
             "container", "formulation_name", "composition", "source_url")
-COMPOSITION = re.compile(r"^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(г/л|г/кг|мг/л|мг/кг|%)$", re.I)
+COMPOSITION = re.compile(r"^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(г/л|г/кг|мг/л|мг/кг|%|КУО/мл)$", re.I)
 PACK = re.compile(r"^(\d+(?:[.,]\d+)?)\s*(л|кг)$", re.I)
 
 
