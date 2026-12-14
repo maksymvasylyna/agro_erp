@@ -23,7 +23,7 @@ class CortevaCatalogTests(unittest.TestCase):
 
     def test_no_unverified_brands(self):
         names = {r["name"] for r in self.rows}
-        for name in ("Карібу","Вареон","Тібарі"):
+        for name in ("Карібу","Вареон"):
             self.assertNotIn(name, names)
 
     def test_packaging_and_special_ingredients(self):
@@ -36,6 +36,16 @@ class CortevaCatalogTests(unittest.TestCase):
         self.assertIn("30000000 КУО/г",by["Блу N"]["composition"])
         self.assertIn("90 %",by["Віволт"]["composition"])
         self.assertNotIn("Bioactive",by["Косайд 2000"]["composition"])
+
+    def test_2026_seed_treatment_product_details(self):
+        def pack(name):
+            return {r["container"] for r in self.rows if r["name"] == name}
+        self.assertEqual(pack("Лумівія"), {"10 л", "200 л"})
+        self.assertEqual(pack("Лумішур"), {"113,56 л"})
+        self.assertEqual(pack("Лумітрео"), {"4,7 л"})
+        self.assertEqual(pack("Луміпоса"), {"10 л", "200 л"})
+        self.assertEqual(pack("Тібарі"), {"5 л"})
+        self.assertEqual(pack("Лумісена"), {"10 л", "200 л"})
 
     def test_existing_532_protected(self):
         s=(ROOT/"modules/reference/products/import_corteva.py").read_text(encoding="utf-8")
