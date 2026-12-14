@@ -56,22 +56,27 @@ def ensure_plan_sources():
         """)).scalar_one()
         if bad:
             raise RuntimeError(f"Found {bad} invalid material source rows; aborting")
-        conn.execute(text("""
-            DO $$
-            BEGIN
-              IF EXISTS (
-                SELECT 1 FROM pg_constraint
-                WHERE conname = 'ck_plan_material_one_source'
-                  AND conrelid = 'public.plan_operation_materials'::regclass
-              ) THEN
+        # Do not drop/recreate the constraint on every gunicorn worker boot.
+        current_check = conn.execute(text("""
+            SELECT pg_get_constraintdef(oid) FROM pg_constraint
+            WHERE conname='ck_plan_material_one_source'
+              AND conrelid='public.plan_operation_materials'::regclass
+        """)).scalar()
+        check_expression = (
+            "num_nonnulls(seed_id, product_id, fertilizer_id, biostimulant_id)"
+        )
+        if (not current_check or
+                check_expression not in " ".join(current_check.split())):
+            if current_check:
+                conn.execute(text("""
+                    ALTER TABLE public.plan_operation_materials
+                    DROP CONSTRAINT ck_plan_material_one_source
+                """))
+            conn.execute(text("""
                 ALTER TABLE public.plan_operation_materials
-                  DROP CONSTRAINT ck_plan_material_one_source;
-              END IF;
-              ALTER TABLE public.plan_operation_materials
                 ADD CONSTRAINT ck_plan_material_one_source
-                CHECK (num_nonnulls(seed_id,product_id,fertilizer_id,biostimulant_id) = 1);
-            END $$;
-        """))
+                CHECK (num_nonnulls(seed_id,product_id,fertilizer_id,biostimulant_id)=1)
+            """))
         new_rows = conn.execute(text(
             "SELECT count(*) FROM public.plan_operation_materials"
         )).scalar_one()
