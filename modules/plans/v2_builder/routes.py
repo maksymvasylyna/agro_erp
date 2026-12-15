@@ -108,6 +108,7 @@ def _plan_to_payload(plan):
                     "unit_name": material.unit_name_snapshot,
                     "unit_id": material.unit_id,
                     "rate": str(material.rate),
+                    "application_area": str(material.application_area),
                     "quantity": str(material.quantity),
                 }
                 for material in operation.materials
