@@ -72,7 +72,7 @@
               <thead class="table-light">
                 <tr>
                   <th>Матеріал</th><th>Виробник</th><th>Категорія</th>
-                  <th class="text-end">Норма / га</th><th>Од. виміру</th>
+                  <th class="text-end">Норма / га</th><th class="text-end">Площа, га</th><th>Од. виміру</th>
                   <th class="text-end">Потреба</th>
                 </tr>
               </thead>
@@ -84,6 +84,7 @@
                     <td>{{ source.manufacturer.name if source and source.manufacturer else '—' }}</td>
                     <td>{{ source.category.name if source and source.category else '—' }}</td>
                     <td class="text-end">{{ material.rate|v2_number }}</td>
+                    <td class="text-end">{{ material.application_area|v2_number }}</td>
                     <td>{{ material.unit_name_snapshot }}</td>
                     <td class="text-end fw-semibold">{{ material.quantity|v2_number }}</td>
                   </tr>
