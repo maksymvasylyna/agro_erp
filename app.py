@@ -1,7 +1,8 @@
 import sys, os
+from time import perf_counter
 sys.path.append(os.path.abspath(os.path.dirname(__file__)))
 
-from flask import Flask, render_template, flash, redirect, request, url_for
+from flask import Flask, render_template, flash, redirect, request, url_for, g
 from datetime import timedelta
 from sqlalchemy.exc import IntegrityError
 from urllib.parse import urlparse
@@ -23,6 +24,24 @@ def create_app():
 
     db.init_app(app)
     register_blueprints(app)
+
+    @app.before_request
+    def _start_navigation_timing():
+        # Lightweight diagnostics: never log query strings or request bodies.
+        g._request_started_at = perf_counter()
+
+    @app.after_request
+    def _report_navigation_timing(response):
+        started = getattr(g, "_request_started_at", None)
+        if started is not None:
+            elapsed_ms = (perf_counter() - started) * 1000
+            response.headers["Server-Timing"] = f"app;dur={elapsed_ms:.1f}"
+            if elapsed_ms >= 1200 and request.method == "GET":
+                app.logger.warning(
+                    "Slow page: %s %s status=%s duration_ms=%.0f",
+                    request.method, request.path, response.status_code, elapsed_ms
+                )
+        return response
 
     @app.context_processor
     def inject_admin_context():
