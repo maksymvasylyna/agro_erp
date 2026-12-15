@@ -70,7 +70,7 @@ def _hectares(plan):
     )
 
 
-def _prepare_materials(items, hectares, *, lookup=resolve_material):
+def _prepare_materials(items, hectares, *, lookup=resolve_material, allow_partial_area=False):
     if not isinstance(items, (list, tuple)) or len(items) > MAX_LINES:
         raise OperationValidationError(
             f"Для однієї операції можна задати до {MAX_LINES} ТМЦ."
@@ -90,7 +90,25 @@ def _prepare_materials(items, hectares, *, lookup=resolve_material):
             raw.get("rate"), max_value=MAX_RATE,
             precision=RATE_PRECISION, label="норма ТМЦ"
         )
-        quantity = (hectares * rate).quantize(
+        # Single-field editing may override the applied area per material.
+        # Bulk templates always use the full area of each target field.
+        if allow_partial_area:
+            applied_area = _decimal(
+                raw.get("application_area", hectares),
+                max_value=Decimal("10000000000"),
+                precision=Decimal("0.01"), label="площа застосування"
+            )
+            if applied_area > hectares:
+                raise OperationValidationError(
+                    "Площа застосування ТМЦ перевищує площу поля."
+                )
+        else:
+            if raw.get("application_area") not in (None, ""):
+                raise OperationValidationError(
+                    "Площу застосування у шаблоні змінювати не можна."
+                )
+            applied_area = hectares
+        quantity = (applied_area * rate).quantize(
             QUANTITY_PRECISION, rounding=ROUND_HALF_UP
         )
         if not 0 < quantity <= MAX_QUANTITY:
@@ -108,6 +126,7 @@ def _prepare_materials(items, hectares, *, lookup=resolve_material):
             material_name_snapshot=material["name"],
             unit_name_snapshot=material["unit_name"],
             rate=rate,
+            application_area=applied_area,
             quantity=quantity,
         ))
     return prepared
@@ -130,7 +149,7 @@ def append_operation(*, plan_id, treatment_type_id, items=None):
     if len(operations) >= MAX_OPERATIONS:
         raise OperationValidationError("Перевищено максимальну кількість операцій.")
     hectares = _hectares(plan)
-    lines = _prepare_materials(items if items is not None else [], hectares)
+    lines = _prepare_materials(items if items is not None else [], hectares, allow_partial_area=True)
     next_position = operations[-1].position + 1 if operations else 1
     operation = PlanOperation(
         plan_id=plan.id, treatment_type_id=treatment_type_id,
@@ -215,7 +234,7 @@ def replace_plan_operations(*, plan_id, operations):
         material_payload = raw.get("materials")
         if not isinstance(material_payload, list):
             raise OperationValidationError("Некоректний перелік ТМЦ операції.")
-        lines = _prepare_materials(material_payload, hectares)
+        lines = _prepare_materials(material_payload, hectares, allow_partial_area=True)
         used_material_ids = set()
         material_pairs = []
         for info, line in zip(material_payload, lines):
@@ -285,6 +304,7 @@ def replace_plan_operations(*, plan_id, operations):
                 old.biostimulant_id = line.biostimulant_id
                 old.unit_id = line.unit_id
                 old.rate = line.rate
+                old.application_area = line.application_area
                 old.quantity = line.quantity
                 # Retain original audit labels for unchanged source ID.
                 if old_source_key != line.material_key:
