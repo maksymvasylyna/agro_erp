@@ -1,21 +1,32 @@
 """One selected harvest season controls all Planning screens and actions."""
-from flask import abort, session
+from flask import abort, g, session
 from modules.reference.fields.season_models import Season
 
 
 def context():
+    """Reuse the same season lookup within one HTTP request.
+
+    The previous implementation re-queried seasons whenever a route and its
+    view helpers both called context/current, and rewrote the session cookie
+    even when the active year did not change.
+    """
+    cached = getattr(g, "_planning_season_context", None)
+    if cached is not None:
+        return cached
     seasons = Season.query.order_by(Season.year.desc()).all()
     chosen = session.get("harvest_year")
     season = next((s for s in seasons if s.year == chosen), None)
     if season is None:
         season = seasons[0] if seasons else None
-    if season is not None:
+    if season is not None and chosen != season.year:
         session["harvest_year"] = season.year
-    return {
+    cached = {
         "seasons": seasons,
         "season": season,
         "active_year": season.year if season else None,
     }
+    g._planning_season_context = cached
+    return cached
 
 
 def current():
