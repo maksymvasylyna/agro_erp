@@ -15,6 +15,7 @@
   const payloadField = document.getElementById("v2-plan-payload");
   const saveButton = document.getElementById("v2-save-plan");
   const area = Number(String(form.dataset.fieldArea || "0").replace(",", "."));
+  const bulk = form.dataset.bulk === "true";
   let activeOperation = null;
 
   function showError(text) {
@@ -46,9 +47,12 @@
     const input = row.querySelector("[data-material-rate]");
     const rate = Number(input.dataset.exactRate || input.value);
     const total = row.querySelector("[data-material-quantity]");
+    const areaInput = row.querySelector("[data-material-area]");
+    const hectares = areaInput ? Number(areaInput.value) : area;
     total.textContent = Number.isFinite(rate) && rate > 0 &&
-      rate <= 1000000 && Number.isFinite(area) && area > 0
-      ? (Math.round((rate * area + Number.EPSILON) * 100) / 100).toFixed(2)
+      rate <= 1000000 && Number.isFinite(hectares) && hectares > 0 &&
+      (!areaInput || hectares <= area)
+      ? (Math.round((rate * hectares + Number.EPSILON) * 100) / 100).toFixed(2)
       : "—";
   }
 
@@ -81,6 +85,12 @@
       rate.dataset.exactRate = String(material.rate);
     }
     rate.addEventListener("input", () => { delete rate.dataset.exactRate; calculate(row); });
+    const areaInput = row.querySelector("[data-material-area]");
+    if (areaInput) {
+      areaInput.value = material.application_area !== undefined && material.application_area !== null
+        ? String(material.application_area) : String(area);
+      areaInput.addEventListener("input", () => calculate(row));
+    }
     row.querySelector("[data-remove-material]").addEventListener("click", () => {
       row.remove();
       updateEmpty(operation);
@@ -142,6 +152,7 @@
         ...(row.dataset.materialId ? {id: Number(row.dataset.materialId)} : {}),
         material_key: row.dataset.materialKey,
         rate: row.querySelector("[data-material-rate]").dataset.exactRate || row.querySelector("[data-material-rate]").value,
+        ...(!bulk ? {application_area: row.querySelector("[data-material-area]").value} : {}),
       })),
     }));
   }
@@ -155,7 +166,7 @@
       return;
     }
     if (!form.reportValidity()) {
-      showError("Заповніть вид обробітку та коректні норми ТМЦ.");
+      showError("Перевірте вид обробітку, норму та площу застосування ТМЦ.");
       event.preventDefault();
       return;
     }
