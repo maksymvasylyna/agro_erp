@@ -136,7 +136,7 @@
       </td>
       <td>
         {% if bulk_rows %}
-          <span class="text-muted" data-material-area-display title="Для кожного плану — повна площа відповідного поля">Повна площа поля</span>
+          <span class="text-muted" data-material-area-display title="Для кожного плану — повна площа відповідного поля">{{ total_area|v2_number }} га (сума полів)</span>
         {% else %}
           <input class="form-control form-control-sm" data-material-area
                  aria-label="Площа застосування ТМЦ, гектар"
