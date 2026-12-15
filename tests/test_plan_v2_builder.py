@@ -305,6 +305,46 @@ class V2BuilderTests(unittest.TestCase):
         self.assertIn("82.50", view)
         self.assertIn("49.50", view)
 
+    def test_single_field_material_areas_can_differ_and_bulk_areas_cannot(self):
+        # A 100% field material and a partial experimental material may coexist.
+        payload = self.payload(self.operation(
+            self.ids["spray"],
+            {**self.material("product", self.ids["product"], "0.6"),
+             "application_area": "25.00"},
+            {**self.material("seed", self.ids["seed"], "1"),
+             "application_area": "82.50"},
+        ))
+        response = self.save(payload)
+        self.assertEqual(response.status_code, 302, response.get_data(as_text=True))
+        plan = Plan.query.one()
+        lines = plan.operations[0].materials
+        self.assertEqual(lines[0].application_area, Decimal("25.00"))
+        self.assertEqual(lines[0].quantity, Decimal("15.000"))
+        self.assertEqual(lines[1].application_area, Decimal("82.50"))
+        self.assertEqual(lines[1].quantity, Decimal("82.500"))
+
+        # Editing preserves applied hectares and recomputes from the saved rate.
+        page = self.client.get(self.endpoint()).get_data(as_text=True)
+        self.assertIn("application_area", page)
+        invalid = self.payload(self.operation(
+            self.ids["spray"],
+            {**self.material("product", self.ids["product"], "0.6"),
+             "application_area": "82.51"},
+        ))
+        rejected = self.save(invalid)
+        self.assertEqual(rejected.status_code, 200)
+        db.session.expire_all()
+        self.assertEqual(Plan.query.one().operations[0].materials[0].quantity,
+                         Decimal("15.000"))
+
+        # Templates never accept a custom applied area, even if forged client-side.
+        from modules.plans.operation_service import OperationValidationError, _prepare_materials
+        with self.assertRaises(OperationValidationError):
+            _prepare_materials(
+                [{**self.material("product", self.ids["product"], "0.6"),
+                  "application_area": "25.00"}], Decimal("82.50"),
+            )
+
     def test_bulk_template_creates_separate_plans_and_correct_quantities(self):
         ids = [str(self.ids["field"]), str(self.ids["legacy_field"])]
         data = {"field_ids": ids, "season_id": str(self.ids["season"])}
