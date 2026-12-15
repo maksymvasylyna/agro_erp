@@ -105,7 +105,8 @@ def plan_pdf(plan, label):
     for op in plan.operations:
         rows = [[
             _p("ТМЦ", styles["header"]), _p("Виробник", styles["header"]), _p("Категорія", styles["header"]),
-            _p("Норма / га", styles["header"]), _p("Од.", styles["header"]),
+            _p("Норма / га", styles["header"]), _p("Площа, га", styles["header"]),
+            _p("Од.", styles["header"]),
             _p("Потреба", styles["header"]),
         ]]
         for line in op.materials:
@@ -114,20 +115,22 @@ def plan_pdf(plan, label):
                 _p(material_labels(line)["manufacturer_name"], styles["small"]),
                 _p(material_labels(line)["category_name"], styles["small"]),
                 _p(format2(line.rate), styles["small"]),
+                _p(format2(line.application_area), styles["small"]),
                 _p(line.unit_name_snapshot, styles["small"]),
                 _p(format2(line.quantity), styles["small"]),
             ])
         if len(rows) == 1:
             rows.append([_p("Без ТМЦ", styles["small"]),
                          _p("—", styles["small"]), _p("—", styles["small"]),
-                         _p("—", styles["small"]), _p("—", styles["small"]), _p("—", styles["small"])])
+                         _p("—", styles["small"]), _p("—", styles["small"]),
+                         _p("—", styles["small"]), _p("—", styles["small"])])
         # Do not KeepTogether a complete operation: a large material table
         # must split across pages rather than trigger a LayoutError.
         elements.append(KeepTogether([
             _p(f"{op.position}. {op.treatment_type.name}", styles["body"]),
             Spacer(1, 5),
         ]))
-        elements.append(_table(rows, [215, 115, 145, 85, 65, 90]))
+        elements.append(_table(rows, [190, 105, 125, 80, 85, 60, 75]))
         elements.append(Spacer(1, 13))
     return _response(elements, f"AgroERP_plan_{plan.id}_{plan.season.year}.pdf")
 
