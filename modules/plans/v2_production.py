@@ -36,6 +36,11 @@ def activate_if_enabled(app):
         if result["status"] != "not_requested":
             app.logger.warning("AgroERP V2 PostgreSQL migration: %s", result)
 
+        from scripts.migrate_v2_material_area import ensure_material_application_area
+        area_report = ensure_material_application_area()
+        if area_report["status"] != "already_applied":
+            app.logger.warning("V2 material area: %s", area_report)
+
         # The independently managed nutrition catalogs must already exist.
         # Extend the existing V2 material FKs without touching plan rows.
         from modules.reference.nutrition.planning_schema import ensure_plan_sources
@@ -66,6 +71,7 @@ def activate_if_enabled(app):
                 "ck_plan_material_one_source",
                 "ck_plan_material_rate_positive",
                 "ck_plan_material_quantity_positive",
+                "ck_plan_material_application_area_positive",
             }
             if not required_checks.issubset(checks):
                 raise RuntimeError("V2 production check constraints are incomplete.")
