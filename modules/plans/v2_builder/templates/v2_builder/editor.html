@@ -50,7 +50,7 @@
     <div class="alert alert-danger" role="alert">{{ error_message }}</div>
   {% endif %}
 
-  <form method="POST" id="v2-plan-form" data-field-area="{{ total_area if bulk_rows else record.area }}" {% if bulk_rows %}action="{{ url_for('v2_builder.bulk_save') }}"{% endif %}>
+  <form method="POST" id="v2-plan-form" data-bulk="{{ 'true' if bulk_rows else 'false' }}" data-field-area="{{ total_area if bulk_rows else record.area }}" {% if bulk_rows %}action="{{ url_for('v2_builder.bulk_save') }}"{% endif %}>
     {{ form.hidden_tag() }}
     <input type="hidden" name="season_id" value="{{ season.id }}">
     {% if bulk_rows %}{% for row in bulk_rows %}<input type="hidden" name="field_ids" value="{{ row.field_id }}">{% endfor %}{% endif %}
@@ -108,6 +108,7 @@
                 <th style="min-width:200px">Найменування ТМЦ</th>
                 <th>Виробник</th><th>Категорія</th>
                 <th style="min-width:120px">Норма на га</th>
+                <th style="min-width:120px">Площа, га</th>
                 <th>Одиниця</th>
                 <th>{{ 'Загальна потреба' if bulk_rows else 'Потреба на поле' }}</th>
                 <th></th>
@@ -132,6 +133,15 @@
                aria-label="Норма витрати ТМЦ на гектар"
                type="number" min="0.000001" max="1000000"
                step="0.000001" required placeholder="0,00">
+      </td>
+      <td>
+        {% if bulk_rows %}
+          <span class="text-muted" data-material-area-display title="Для кожного плану — повна площа відповідного поля">Повна площа поля</span>
+        {% else %}
+          <input class="form-control form-control-sm" data-material-area
+                 aria-label="Площа застосування ТМЦ, гектар"
+                 type="number" min="0.01" max="{{ record.area }}" step="0.01" required>
+        {% endif %}
       </td>
       <td data-material-unit></td>
       <td data-material-quantity>—</td>
