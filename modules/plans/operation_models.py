@@ -98,6 +98,7 @@ class PlanMaterial(db.Model):
     )
     # Decimal avoids float rounding and no conversion between units is inferred.
     rate = db.Column(db.Numeric(18, 6), nullable=False)
+    application_area = db.Column(db.Numeric(14, 2), nullable=False)
     quantity = db.Column(db.Numeric(22, 3), nullable=False)
     # Audit snapshots: later directory renames do not rewrite historical lines.
     material_name_snapshot = db.Column(db.String(255), nullable=False)
@@ -118,6 +119,7 @@ class PlanMaterial(db.Model):
             "position > 0", name="ck_plan_material_position_positive"
         ),
         db.CheckConstraint("rate > 0", name="ck_plan_material_rate_positive"),
+        db.CheckConstraint("application_area > 0", name="ck_plan_material_application_area_positive"),
         db.CheckConstraint(
             "quantity > 0", name="ck_plan_material_quantity_positive"
         ),
