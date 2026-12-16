@@ -135,8 +135,24 @@ def plan_pdf(plan, label):
     return _response(elements, f"AgroERP_plan_{plan.id}_{plan.season.year}.pdf")
 
 
-def summary_pdf(*, season, stage, rows, company=None, culture=None, manufacturer=None):
+def summary_pdf(*, season, stage, rows, company=None, culture=None,
+                manufacturer=None, expanded=None):
+    """Export the visible summary hierarchy, in the same order as the HTML.
+
+    expanded contains one-based row positions from the filtered table.
+    Missing expanded (direct PDF URL) means all positions stay collapsed.
+    """
     styles = _styles()
+    navy = colors.HexColor("#193b69")
+    pale_blue = colors.HexColor("#ecf2f8")
+    gold = colors.HexColor("#d8ae4d")
+    soft_blue = colors.HexColor("#f8fafc")
+    grid = colors.HexColor("#dce5ef")
+    from reportlab.lib.styles import ParagraphStyle
+    name_style = ParagraphStyle(
+        "v2SummaryName", parent=styles["small"], textColor=navy,
+        fontName=FONT, leading=11,
+    )
     elements = [
         _p(f"Зведена потреба в ТМЦ — сезон {season.year}", styles["title"]),
         _p(f"Стан планів: {stage_label(stage)}", styles["body"]),
@@ -147,34 +163,74 @@ def summary_pdf(*, season, stage, rows, company=None, culture=None, manufacturer
         _p(f"Виробник: {manufacturer or 'Усі'}", styles["body"]),
         Spacer(1, 14),
     ]
-    table_rows = [[_p(text, styles["header"]) for text in
-                   ("ТМЦ", "Виробник", "Категорія", "Од. виміру", "Розрахункова потреба", "Тара", "До закупівлі")]]
-    for row in rows:
+    headers = ("Найменування ТМЦ", "Виробник", "Категорія",
+               "Од. виміру", "Розрахункова потреба",
+               "Тара / фасування", "До закупівлі")
+    table_rows = [[_p(text, styles["header"]) for text in headers]]
+    details = set(expanded or ())
+    expanded_ranges = []
+    for index, row in enumerate(rows, start=1):
+        is_expanded = index in details
         table_rows.append([
-            _p(row["name"], styles["small"]),
-            _p(row["manufacturer_name"], styles["small"]), _p(row["category_name"], styles["small"]),
+            _p(("▾ " if is_expanded else "▸ ") + row["name"], name_style),
+            _p(row["manufacturer_name"], styles["small"]),
+            _p(row["category_name"], styles["small"]),
             _p(row["unit_name"], styles["small"]),
             _p(format2(row["quantity"]), styles["small"]),
-            _p(format_pack(row["pack_size"]) if row["pack_size"] is not None else "Не визначено", styles["small"]),
-            _p(format_pack(row["purchase_quantity"]), styles["small"]),
+            _p(format_pack(row["pack_size"]) if row["pack_size"] is not None
+               else "Не визначено", styles["small"]),
+            _p(format_pack(row["purchase_quantity"]), name_style),
         ])
-        # Company purchases are individually rounded to full packages,
-        # while total purchase is the sum of company purchase quantities.
+        if not is_expanded:
+            continue
+        header_index = len(table_rows)
+        table_rows.append([
+            _p("Потреба за підприємствами — " + row["name"], name_style),
+            "", "", "", "", "", "",
+        ])
+        subhead_index = len(table_rows)
+        table_rows.append([
+            _p("Підприємство", styles["header"]), "", "",
+            _p("Розрахункова потреба (" + row["unit_name"] + ")", styles["header"]),
+            "", _p("До закупівлі (" + row["unit_name"] + ")", styles["header"]),
+            "",
+        ])
         for company_row in row.get("companies", []):
             table_rows.append([
-                _p("    ↳ " + company_row["company_name"], styles["small"]),
-                _p("—", styles["small"]), _p("—", styles["small"]),
-                _p(row["unit_name"], styles["small"]),
-                _p(format2(company_row["quantity"]), styles["small"]),
-                _p("—", styles["small"]),
-                _p(format_pack(company_row["purchase_quantity"]), styles["small"]),
+                _p(company_row["company_name"], styles["small"]), "", "",
+                _p(format2(company_row["quantity"]), styles["small"]), "",
+                _p(format_pack(company_row["purchase_quantity"]), name_style), "",
             ])
+        expanded_ranges.append((header_index, subhead_index, len(table_rows) - 1))
+
     if len(table_rows) == 1:
         table_rows.append([
-            _p("Немає позицій", styles["small"]), _p("—", styles["small"]),
-            _p("—", styles["small"]),
-            _p("—", styles["small"]), _p("—", styles["small"]),
-            _p("—", styles["small"]), _p("—", styles["small"]),
+            _p("За обраними параметрами потреби немає.", styles["small"]),
+            "", "", "", "", "", "",
         ])
-    elements.append(_table(table_rows, [170, 105, 133, 70, 110, 95, 89]))
+    pdf_table = _table(table_rows, [170, 105, 133, 70, 110, 95, 89])
+    styling = [
+        ("BACKGROUND", (0, 0), (-1, 0), pale_blue),
+        ("LINEBELOW", (0, 0), (-1, 0), 1.4, gold),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]
+    for start, subhead, end in expanded_ranges:
+        styling.extend([
+            ("SPAN", (0, start), (-1, start)),
+            ("BACKGROUND", (0, start), (-1, end), soft_blue),
+            ("SPAN", (0, subhead), (2, subhead)),
+            ("SPAN", (3, subhead), (4, subhead)),
+            ("SPAN", (5, subhead), (6, subhead)),
+            ("BACKGROUND", (0, subhead), (-1, subhead), pale_blue),
+        ])
+        for row_index in range(subhead + 1, end + 1):
+            styling.extend([
+                ("SPAN", (0, row_index), (2, row_index)),
+                ("SPAN", (3, row_index), (4, row_index)),
+                ("SPAN", (5, row_index), (6, row_index)),
+            ])
+    if not rows:
+        styling.append(("SPAN", (0, 1), (-1, 1)))
+    pdf_table.setStyle(TableStyle(styling))
+    elements.append(pdf_table)
     return _response(elements, f"AgroERP_needs_{season.year}_{stage}.pdf")
