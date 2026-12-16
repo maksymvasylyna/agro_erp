@@ -444,20 +444,24 @@ class V2ReportsTests(unittest.TestCase):
                     for row in expected]
         with patch("modules.plans.v2_builder.pdf._response",
                    side_effect=lambda elements, filename: elements):
-            elements = summary_pdf(season=plan.season, stage="approved", rows=pdf_rows)
+            collapsed_elements = summary_pdf(
+                season=plan.season, stage="approved", rows=pdf_rows)
+            elements = summary_pdf(
+                season=plan.season, stage="approved", rows=pdf_rows, expanded={1})
+        collapsed = next(el for el in collapsed_elements if isinstance(el, Table))
+        self.assertEqual(len(collapsed._cellvalues), 1 + len(pdf_rows))
         material_table = next(el for el in elements if isinstance(el, Table))
         self.assertEqual(
             len(material_table._cellvalues),
-            1 + len(pdf_rows) + sum(len(row["companies"]) for row in pdf_rows),
+            1 + len(pdf_rows) + 2 + len(pdf_rows[0]["companies"]),
         )
-        for company_rows in breakdown.values():
-            for part in company_rows:
-                self.assertTrue(any(
-                    part["company_name"] in cell[0].getPlainText()
-                    and any(str(part["quantity"].quantize(Decimal("0.01"))) ==
-                            col.getPlainText() for col in cell)
-                    for cell in material_table._cellvalues[1:]
-                ))
+        for part in pdf_rows[0]["companies"]:
+            self.assertTrue(any(
+                part["company_name"] in cell[0].getPlainText()
+                and str(part["quantity"].quantize(Decimal("0.01"))) ==
+                    cell[3].getPlainText()
+                for cell in material_table._cellvalues[1:]
+            ))
 
         html = self.client.get("/v2/plans/summary").get_data(as_text=True)
         self.assertIn('id="v2-manufacturer"', html)
@@ -523,14 +527,21 @@ class V2ReportsTests(unittest.TestCase):
         with patch("modules.plans.v2_builder.pdf._response",
                    side_effect=lambda elements, filename: elements):
             pdf_elements = summary_pdf(season=first_plan.season,
-                                       stage="approved", rows=[row])
+                                       stage="approved", rows=[row], expanded={1})
         table = next(item for item in pdf_elements if isinstance(item, Table))
-        self.assertEqual(len(table._cellvalues), 4)
+        self.assertEqual(len(table._cellvalues), 6)
         self.assertEqual(table._cellvalues[1][-1].getPlainText(), "25.00")
         self.assertEqual(
-            sorted(cell[-1].getPlainText() for cell in table._cellvalues[2:]),
+            sorted(cell[5].getPlainText() for cell in table._cellvalues[4:]),
             ["10.00", "15.00"],
         )
+
+    def test_summary_pdf_collapse_state_is_validated(self):
+        # Invalid or forged row positions must never change the exported data.
+        for raw in ("x", "0", "1,,2", "1,-2", "999999"):
+            response = self.client.get("/v2/plans/summary/pdf",
+                                       query_string={"expanded": raw})
+            self.assertEqual(response.status_code, 400)
 
     def test_summary_packaging_rounds_aggregated_materials_and_keeps_plan_quantities(self):
         product = db.session.get(Product, self.ids["product"])
