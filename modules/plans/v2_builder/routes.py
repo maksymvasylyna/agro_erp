@@ -628,8 +628,18 @@ def export_summary_pdf():
                     if x["id"] == data["company_id"]), None)
     culture = next((x.name for x in data["cultures"]
                     if x.id == data["culture_id"]), None)
+    # One-based indexes reflect the server-rendered order of filtered rows.
+    # When omitted, PDF shows the collapsed table exactly as the initial UI.
+    import re
+    expanded_raw = request.args.get("expanded", "")
+    if len(expanded_raw) > 5000 or (expanded_raw and not re.fullmatch(r"[1-9][0-9]*(?:,[1-9][0-9]*)*", expanded_raw)):
+        abort(400, description="Некоректний перелік розгорнутих ТМЦ.")
+    expanded = set(int(index) for index in expanded_raw.split(",") if index)
+    if any(index > len(data["rows"]) for index in expanded):
+        abort(400, description="Вибраної позиції ТМЦ у зведенні немає.")
     return summary_pdf(
         season=data["season"], stage=data["stage"],
         rows=data["rows"], company=company, culture=culture,
         manufacturer=data["manufacturer"] or None,
+        expanded=expanded,
     )
