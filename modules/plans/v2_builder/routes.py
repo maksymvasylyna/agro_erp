@@ -643,3 +643,254 @@ def export_summary_pdf():
         manufacturer=data["manufacturer"] or None,
         expanded=expanded,
     )
+
+
+# Group corrections of ready plans: preview first, then signed, stale-checked
+# transactional application. Only the matched material row is changed.
+def _correction_load(season, ids, lock=False):
+    plans_query = Plan.query.filter(Plan.season_id == season.id, Plan.id.in_(ids))
+    field_ids = [row[0] for row in plans_query.with_entities(Plan.field_id).all()]
+    if len(field_ids) != len(ids):
+        abort(409, description="Деякі плани вже недоступні в цьому сезоні.")
+    records_query = FieldSeason.query.filter(
+        FieldSeason.season_id == season.id, FieldSeason.field_id.in_(field_ids))
+    if lock:
+        records_query.order_by(FieldSeason.id).with_for_update().all()
+        plans = _existing_v2_batch_for_action(season, ids, load_operations=True)
+    else:
+        plans = plans_query.options(
+            selectinload(Plan.treatments),
+            selectinload(Plan.operations).selectinload(PlanOperation.materials),
+        ).order_by(Plan.id).all()
+    records = records_query.options(
+        joinedload(FieldSeason.field), joinedload(FieldSeason.company),
+        selectinload(FieldSeason.plantings).joinedload(FieldPlanting.culture),
+    ).populate_existing().all()
+    if len(plans) != len(ids) or any(p.status != READY or p.is_approved or p.treatments for p in plans):
+        abort(409, description="Обрані плани повинні бути готовими, незатвердженими та нового формату.")
+    by_field = {r.field_id: r for r in records}
+    if any(p.field_id not in by_field or len(by_field[p.field_id].plantings) != 1 for p in plans):
+        abort(409, description="Для кожного плану потрібне поле з однією культурою поточного сезону.")
+    return [(p, by_field[p.field_id]) for p in plans]
+
+
+def _correction_params():
+    action = request.form.get("correction_action")
+    if action not in ("replace", "rate", "add", "delete"):
+        raise OperationValidationError("Оберіть дію.")
+    old = (request.form.get("old_key") or "").strip() if action != "add" else ""
+    new = (request.form.get("new_key") or "").strip() if action in ("replace", "add") else ""
+    raw_type = request.form.get("operation_type") or ""
+    try:
+        op_type = int(raw_type) if raw_type else None
+    except ValueError:
+        raise OperationValidationError("Некоректний вид обробітку.") from None
+    if op_type is not None and (op_type < 1 or db.session.get(TreatmentType, op_type) is None):
+        raise OperationValidationError("Невідомий вид обробітку.")
+    rate = (request.form.get("new_rate") or "").strip().replace(",", ".")
+    if action == "delete":
+        rate = ""
+    if (action != "add" and not old) or (action in ("replace", "add") and not new):
+        raise OperationValidationError("Оберіть потрібні ТМЦ.")
+    if action == "replace" and old == new:
+        raise OperationValidationError("Для зміни норми використайте окрему дію.")
+    if action == "add" and op_type is None:
+        raise OperationValidationError("Для додавання оберіть вид обробітку.")
+    if action in ("add", "rate") and not rate:
+        raise OperationValidationError("Вкажіть нову норму.")
+    if len(old) > 64 or len(new) > 64 or len(rate) > 40:
+        raise OperationValidationError("Некоректні параметри коригування.")
+    return {"action": action, "old": old, "new": new, "op_type": op_type, "rate": rate}
+
+
+def _correction_calculate(pairs, params):
+    import hashlib
+    from modules.materials.registry import resolve_materials
+    from modules.plans.operation_service import (
+        _decimal, _prepare_materials, MAX_RATE, RATE_PRECISION, MAX_LINES,
+    )
+    action, old, new, op_type, raw_rate = (
+        params[k] for k in ("action", "old", "new", "op_type", "rate"))
+    keys = [k for k in (old, new) if k]
+    catalog = resolve_materials(keys, include_archived=True)
+    target = catalog.get(new) if new else None
+    if action in ("replace", "add") and (
+            not target or target["is_archived"] or not target["unit_id"] or not target["unit_name"]):
+        raise OperationValidationError("Нова ТМЦ відсутня, архівована або без одиниці виміру.")
+    if action != "add" and old not in catalog:
+        raise OperationValidationError("Поточну ТМЦ не знайдено.")
+    if action == "replace" and old.split(":")[0] != new.split(":")[0]:
+        raise OperationValidationError("Замінюйте ТМЦ лише в межах одного довідника.")
+    chosen_rate = _decimal(raw_rate, max_value=MAX_RATE, precision=RATE_PRECISION,
+                           label="нова норма") if raw_rate else None
+    if action in ("add", "rate") and chosen_rate is None:
+        raise OperationValidationError("Вкажіть нову норму.")
+    changes, preview, fingerprint = [], [], []
+    for plan, record in pairs:
+        row = {"plan_id": plan.id, "field": record.field.name,
+               "company": record.company.name, "area": str(record.area),
+               "culture": record.plantings[0].culture.name,
+               "reason": "", "before": "", "after": "", "operation": ""}
+        fingerprint.append([plan.id, record.id, str(record.area),
+                            record.plantings[0].culture_id, plan.status, plan.is_approved,
+                            [[o.id, o.position, o.treatment_type_id,
+                              [[m.id, m.position, m.material_key, m.unit_id,
+                                m.material_name_snapshot, m.unit_name_snapshot,
+                                str(m.rate), str(m.application_area), str(m.quantity)]
+                               for m in o.materials]] for o in plan.operations]])
+        operations = [o for o in plan.operations if op_type is None or o.treatment_type_id == op_type]
+        matches = [(o, m) for o in operations for m in o.materials if m.material_key == old]
+        operation, existing, prepared = None, None, None
+        try:
+            if action == "add":
+                if len(operations) != 1:
+                    raise OperationValidationError("Вид обробітку відсутній або повторюється.")
+                operation = operations[0]
+                if any(m.material_key == new for m in operation.materials):
+                    raise OperationValidationError("ТМЦ вже є в операції.")
+                if len(operation.materials) >= MAX_LINES:
+                    raise OperationValidationError("Досягнуто ліміт рядків операції.")
+            else:
+                if len(matches) != 1:
+                    raise OperationValidationError("ТМЦ не знайдено." if not matches else
+                                                   "Кілька збігів — уточніть вид обробітку.")
+                operation, existing = matches[0]
+                row["before"] = f"{existing.material_name_snapshot}: {format(existing.rate, 'f')} {existing.unit_name_snapshot}/га; {existing.quantity} {existing.unit_name_snapshot}"
+            row["operation"] = operation.treatment_type.name
+            if action == "replace":
+                if any(m.id != existing.id and m.material_key == new for m in operation.materials):
+                    raise OperationValidationError("Нова ТМЦ уже є в цій операції.")
+                if target["unit_id"] != existing.unit_id and chosen_rate is None:
+                    raise OperationValidationError("Інша одиниця виміру — вкажіть нову норму.")
+            if action != "delete":
+                key = new if action in ("add", "replace") else old
+                rate = chosen_rate if chosen_rate is not None else existing.rate
+                applied_area = existing.application_area if existing else record.area
+                metadata = catalog.get(key)
+                if not metadata or metadata["is_archived"]:
+                    raise OperationValidationError("ТМЦ архівована.")
+                if action == "rate" and metadata["unit_id"] != existing.unit_id:
+                    raise OperationValidationError("Одиницю ТМЦ змінено в довіднику — потрібне індивідуальне редагування.")
+                prepared = _prepare_materials(
+                    [{"material_key": key, "rate": rate, "application_area": applied_area}],
+                    Decimal(str(record.area)), lookup=lambda k: catalog.get(k),
+                    allow_partial_area=True)[0]
+                if action == "rate" and prepared.rate == existing.rate:
+                    raise OperationValidationError("Норма вже має таке значення.")
+                row["after"] = f"{prepared.material_name_snapshot}: {format(prepared.rate, 'f')} {prepared.unit_name_snapshot}/га; {prepared.quantity} {prepared.unit_name_snapshot}"
+            else:
+                row["after"] = "Видалити тільки цей рядок ТМЦ"
+            changes.append((operation, existing, prepared))
+        except OperationValidationError as error:
+            row["reason"] = str(error)
+        preview.append(row)
+    # Include the calculated outcomes and current catalog metadata in the signed
+    # preview so a changed rate, area, name, unit, or catalog state invalidates it.
+    encoded = json.dumps([params, fingerprint, preview], ensure_ascii=False,
+                         sort_keys=True, separators=(",", ":"))
+    digest = hashlib.sha256(encoded.encode("utf-8")).hexdigest()
+    return changes, preview, digest
+
+
+def _correction_serializer():
+    from itsdangerous import URLSafeTimedSerializer
+    return URLSafeTimedSerializer(current_app.secret_key, salt="anna-ready-correction-v1")
+
+
+def _correction_form(season, pairs, error=None):
+    from modules.materials.registry import resolve_materials
+    choices = {}
+    rows = []
+    types = {}
+    for plan, record in pairs:
+        keys = set()
+        for operation in plan.operations:
+            types[operation.treatment_type_id] = operation.treatment_type.name
+            for material in operation.materials:
+                keys.add(material.material_key)
+                choices[material.material_key] = material.material_name_snapshot
+        rows.append({"id": plan.id, "field": record.field.name, "company": record.company.name,
+                     "culture": record.plantings[0].culture.name, "area": record.area,
+                     "keys": sorted(keys)})
+    meta = resolve_materials(choices, include_archived=True)
+    options = [{"key": key, "label": " · ".join(filter(None, [
+        name, meta.get(key, {}).get("manufacturer_name"),
+        meta.get(key, {}).get("unit_name"), key]))} for key, name in choices.items()]
+    return render_template("v2_builder/bulk_correction.html", form=SaveV2PlanForm(),
+                           rows=rows, choices=sorted(options, key=lambda x: x["label"].casefold()),
+                           types=sorted(types.items(), key=lambda x: x[1].casefold()),
+                           error=error, **context())
+
+
+@v2_bp.post("/ready/correct/select")
+def correction_select():
+    season = _verify_transition(admin=True)
+    ids = _bulk_ids(request.form.getlist("plan_ids"))
+    return _correction_form(season, _correction_load(season, ids))
+
+
+@v2_bp.post("/ready/correct/preview")
+def correction_preview():
+    season = _verify_transition(admin=True)
+    ids = _bulk_ids(request.form.getlist("plan_ids"))
+    pairs = _correction_load(season, ids)
+    try:
+        params = _correction_params()
+        changes, preview, digest = _correction_calculate(pairs, params)
+    except OperationValidationError as error:
+        return _correction_form(season, pairs, str(error)), 400
+    token = _correction_serializer().dumps(
+        {"season": season.id, "ids": ids, "params": params, "digest": digest})
+    return render_template("v2_builder/bulk_correction.html", form=SaveV2PlanForm(),
+                           preview=preview, token=token, change_count=len(changes),
+                           changed_area=sum((Decimal(r["area"]) for r in preview if not r["reason"]), Decimal("0")),
+                           **context())
+
+
+@v2_bp.post("/ready/correct/apply")
+def correction_apply():
+    import hmac
+    from itsdangerous import BadSignature
+    season = _verify_transition(admin=True)
+    token = request.form.get("preview_token", "")
+    if len(token) > 50000:
+        abort(400)
+    try:
+        data = _correction_serializer().loads(token, max_age=900)
+    except BadSignature:
+        abort(409, description="Попередній перегляд застарів. Створіть його заново.")
+    if data["season"] != season.id:
+        abort(409, description="Сезон змінився.")
+    ids = _bulk_ids(data["ids"])
+    pairs = _correction_load(season, ids, lock=True)
+    try:
+        changes, preview, digest = _correction_calculate(pairs, data["params"])
+        if not hmac.compare_digest(digest, data["digest"]):
+            db.session.rollback()
+            abort(409, description="Плани або довідники змінилися після перегляду. Повторіть перегляд.")
+        if not changes:
+            raise OperationValidationError("Немає рядків для коригування.")
+        action = data["params"]["action"]
+        for operation, old, new in changes:
+            if action == "delete":
+                db.session.delete(old)
+            elif action == "add":
+                new.position = max((m.position for m in operation.materials), default=0) + 1
+                operation.materials.append(new)
+            else:
+                if action == "replace":
+                    for attr in ("seed_id", "product_id", "fertilizer_id", "biostimulant_id",
+                                 "unit_id", "material_name_snapshot", "unit_name_snapshot"):
+                        setattr(old, attr, getattr(new, attr))
+                old.rate = new.rate
+                old.quantity = new.quantity
+        db.session.commit()
+    except (OperationValidationError, IntegrityError) as error:
+        db.session.rollback()
+        message = str(error) if isinstance(error, OperationValidationError) else "Конфлікт даних."
+        abort(409, description=message)
+    current_app.logger.warning("Bulk correction season=%s action=%s plans=%s changed=%s skipped=%s",
+                               season.id, action, [r["plan_id"] for r in preview if not r["reason"]],
+                               len(changes), len(preview)-len(changes))
+    flash(f"Скориговано {len(changes)} планів. Пропущено: {len(preview)-len(changes)}.", "success")
+    return redirect(url_for("v2_builder.ready_list"))
