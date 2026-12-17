@@ -23,7 +23,7 @@
   {% if change_count %}
   <form method="post" action="{{ url_for('v2_builder.correction_apply') }}" onsubmit="this.querySelector('button[type=submit]').disabled=true">
     {{ form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}"><input type="hidden" name="preview_token" value="{{ token }}">
-    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="confirm-correction" required><label for="confirm-correction" class="form-check-label">Підтверджую наведені зміни для {{ change_count }} планів. Пропущені поля не зміняться.</label></div>
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="confirm-correction" name="confirmed" value="yes" required><label for="confirm-correction" class="form-check-label">Підтверджую наведені зміни для {{ change_count }} планів. Пропущені поля не зміняться.</label></div>
     <button type="submit" class="btn btn-primary">Застосувати коригування</button>
   </form>
   {% else %}<p class="text-muted">Немає однозначних змін. Поверніться до готових планів і уточніть вибір.</p>{% endif %}
@@ -87,7 +87,6 @@
   function filter() {
     const key=el('planned-filter').value;
     rows.forEach(r=>{const visible=!key||JSON.parse(r.dataset.keys).includes(key);r.hidden=!visible;box(r).disabled=!visible;if(!visible)box(r).checked=false;});
-    if(key)old.value=key;
     count();
   }
   el('planned-filter').addEventListener('change',filter);
@@ -104,11 +103,10 @@
     el('rate-hint').textContent=a==='replace'?'Залиште порожньою для збереження поточної норми при однакових одиницях.':'Вкажіть норму в одиницях вибраного ТМЦ на гектар.';
   }
   action.addEventListener('change',refreshAction);
-  let page=1, requestId=0, lastQuery='',lastSource='all';
+  let page=1, requestId=0;
   async function search(p) {
     const id=++requestId;
     const query=el('new-query').value.trim(), source=el('new-source').value;
-    lastQuery=query;lastSource=source;
     target.replaceChildren(new Option('Оберіть результат пошуку',''));
     el('search-status').textContent='Пошук…';el('search-prev').disabled=true;el('search-next').disabled=true;
     try {
