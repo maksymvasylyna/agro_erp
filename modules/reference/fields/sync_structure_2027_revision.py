@@ -234,6 +234,14 @@ def apply_if_requested():
     result = apply_area_patch_20261202()
     if result is not None:
         print("AgroERP 2027 December area revision:", result, flush=True)
+    # A failed reconciliation rolls back; keep the existing application available.
+    try:
+        result = apply_crop_patch_20261208()
+        if result is not None:
+            print("AgroERP 2027 December crop revision:", result, flush=True)
+    except Exception as exc:
+        print("AgroERP 2027 December crop revision rolled back:", repr(exc), flush=True)
+
 
 
 # Second source revision: exact delta is supplied only by the production
@@ -323,3 +331,104 @@ def apply_area_patch_20261202():
             VALUES (:key,2027,544,544,:before,:after,:details)
         """), {"key":key,"before":str(expected_before),"after":str(expected_after),"details":json.dumps([{"action":"area","field":name,"before":str(old),"after":str(new)} for name,(old,new) in sorted(delta.items())],ensure_ascii=False)})
         return {"updated":9,"fields":544,"area_ha":str(expected_after)}
+
+
+def apply_crop_patch_20261208():
+    """One-shot 2027 crop-only reconciliation from verified source delta."""
+    raw = os.getenv("AGROERP_2027_CROP_PATCH_20261208")
+    if not raw or raw == "0":
+        return None
+    if db.engine.dialect.name != "postgresql" or db.engine.url.database != "agro_erp_db":
+        raise RuntimeError("Restricted to main PostgreSQL database")
+    patch = json.loads(raw)
+    key = "structure_2027_revision_2026_12_08"
+    expected_total = Decimal("34120.20")
+    expected_changed = Decimal("2430.72")
+    if not isinstance(patch, list) or len(patch) != 45:
+        raise RuntimeError("Incorrect crop patch cardinality")
+    expected = {int(p["id"]): (p["name"], Decimal(p["area"])) for p in patch}
+    if len(expected) != 45 or sum((v[1] for v in expected.values()), Decimal("0")) != expected_changed:
+        raise RuntimeError("Incorrect crop patch area or duplicate IDs")
+    before_totals = {
+        "Кукурудза на силос": (45, Decimal("2430.72")),
+        "Соняшник": (223, Decimal("16033.32")),
+        "Пшениця озима": (263, Decimal("15381.66")),
+        "Пар": (11, Decimal("228.52")),
+        "Горох зимуючий": (2, Decimal("45.98")),
+    }
+    after_totals = dict(before_totals)
+    del after_totals["Кукурудза на силос"]
+    after_totals["Соняшник"] = (268, Decimal("18464.04"))
+    with db.engine.begin() as conn:
+        conn.execute(text("SELECT pg_advisory_xact_lock(2027, 547)"))
+        if conn.execute(text("SELECT 1 FROM agroerp_structure_revisions WHERE operation_key=:key"), {"key": key}).first():
+            return {"already_applied": True}
+        if not conn.execute(text("SELECT 1 FROM agroerp_structure_revisions WHERE operation_key='structure_2027_revision_2026_12_02'")).first():
+            raise RuntimeError("Prior area revision not recorded")
+        season = conn.execute(text("SELECT id,is_closed FROM seasons WHERE year=2027 FOR UPDATE")).mappings().one()
+        if season["is_closed"]:
+            raise RuntimeError("2027 season closed")
+        sid = season["id"]
+        # Prevent plan creation concurrent with checking for dependent plans.
+        conn.execute(text("LOCK TABLE plans IN SHARE ROW EXCLUSIVE MODE"))
+        old_id = conn.execute(text("SELECT id FROM cultures WHERE name='Кукурудза на силос'")).scalar_one()
+        new_id = conn.execute(text("SELECT id FROM cultures WHERE name='Соняшник'")).scalar_one()
+        def records():
+            return conn.execute(text("""
+                SELECT fp.id AS planting_id, fs.id AS season_record, fs.field_id,
+                       f.name AS field, fs.area AS field_area, fp.area AS planted_area,
+                       cu.name AS culture, fp.culture_id
+                FROM field_seasons fs JOIN fields f ON f.id=fs.field_id
+                JOIN field_plantings fp ON fp.field_season_id=fs.id
+                JOIN cultures cu ON cu.id=fp.culture_id
+                WHERE fs.season_id=:sid ORDER BY fp.id
+                FOR UPDATE OF fs,fp
+            """), {"sid": sid}).mappings().all()
+        def controls(rows, target):
+            count = conn.execute(text("SELECT count(*) FROM field_seasons WHERE season_id=:sid"), {"sid": sid}).scalar_one()
+            if count != 544 or len(rows) != 544 or len({r["season_record"] for r in rows}) != 544:
+                raise RuntimeError("Unexpected 2027 field/planting count")
+            totals = {}
+            for r in rows:
+                a = Decimal(str(r["planted_area"]))
+                if a != Decimal(str(r["field_area"])):
+                    raise RuntimeError("Field/planting area mismatch")
+                n, total = totals.get(r["culture"], (0, Decimal("0")))
+                totals[r["culture"]] = (n+1, total+a)
+            if totals != target or sum((v[1] for v in totals.values()), Decimal("0")) != expected_total:
+                raise RuntimeError("2027 culture control totals do not match")
+        before = records()
+        controls(before, before_totals)
+        affected = {r["planting_id"]: r for r in before if r["culture_id"] == old_id}
+        actual = {k: (r["field"], Decimal(str(r["planted_area"]))) for k,r in affected.items()}
+        if actual != expected:
+            raise RuntimeError("Exact crop patch differs from verified delta")
+        for r in affected.values():
+            if conn.execute(text("SELECT count(*) FROM plans WHERE season_id=:sid AND field_id=:fid"),
+                            {"sid": sid, "fid": r["field_id"]}).scalar_one():
+                raise RuntimeError("Dependent plan exists: "+r["field"])
+            result = conn.execute(text("""
+                UPDATE field_plantings SET culture_id=:new
+                WHERE id=:id AND field_season_id=:fs AND culture_id=:old AND area=:area
+            """), {"new": new_id, "id": r["planting_id"], "fs": r["season_record"],
+                   "old": old_id, "area": str(r["planted_area"])})
+            if result.rowcount != 1:
+                raise RuntimeError("Unexpected update count")
+        after = records()
+        controls(after, after_totals)
+        expected_after = {r["planting_id"]: (r["season_record"], r["field_id"], r["field"],
+                         r["planted_area"], new_id if r["planting_id"] in expected else r["culture_id"])
+                          for r in before}
+        actual_after = {r["planting_id"]: (r["season_record"], r["field_id"], r["field"],
+                       r["planted_area"], r["culture_id"]) for r in after}
+        if actual_after != expected_after:
+            raise RuntimeError("Post-update field identity or area mismatch")
+        conn.execute(text("""
+            INSERT INTO agroerp_structure_revisions
+              (operation_key,season_year,before_count,after_count,before_area,after_area,details)
+            VALUES (:key,2027,544,544,:total,:total,:details)
+        """), {"key": key, "total": str(expected_total),
+               "details": json.dumps([{"action": "culture", "field": name, "area": str(area),
+                           "before": "Кукурудза на силос", "after": "Соняшник"}
+                          for name, area in expected.values()], ensure_ascii=False)})
+        return {"updated": 45, "fields": 544, "area_ha": str(expected_total)}
