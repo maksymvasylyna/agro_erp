@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+{% from "base.html" import erp_navigation %}
+{% block title %}Масове коригування планів{% endblock %}
+{% block header %}Масове коригування планів{% endblock %}
+{% block content %}
+{{ erp_navigation(url_for('v2_builder.ready_list'), url_for('index')) }}
+<div class="erp-reference-page">
+<p class="small text-muted">Сезон {{ active_year }} · Тільки готові незатверджені плани.</p>
+{% if preview is defined %}
+<section class="card erp-form-card p-3 mb-3">
+  <h5>Попередній перегляд</h5>
+  <p>Обрано: <strong>{{ preview|length }}</strong> · Буде скориговано: <strong>{{ change_count }}</strong> · Пропущено: <strong>{{ preview|length - change_count }}</strong> · Площа полів: <strong>{{ changed_area|v2_number }} га</strong></p>
+  <p class="small text-muted">Змінюється тільки один однозначно визначений рядок на поле. Інші операції та ТМЦ не змінюються. Потреба перераховується за площею застосування кожного рядка.</p>
+  <div class="table-responsive">
+    <table class="table erp-reference-table table-bordered align-middle">
+    <thead><tr><th>Підприємство / поле</th><th>Операція</th><th>До</th><th>Після</th><th>Результат</th></tr></thead>
+    <tbody>{% for row in preview %}<tr>
+      <td>{{ row.company }}<br><strong>{{ row.field }}</strong><br><small>{{ row.culture }} · {{ row.area }} га</small></td>
+      <td>{{ row.operation or '—' }}</td><td>{{ row.before or '—' }}</td><td>{{ row.after or '—' }}</td>
+      <td>{% if row.reason %}<span class="text-warning-emphasis">{{ row.reason }}</span>{% else %}<span class="text-success">Готово до зміни</span>{% endif %}</td>
+    </tr>{% endfor %}</tbody></table>
+  </div>
+  {% if change_count %}
+  <form method="post" action="{{ url_for('v2_builder.correction_apply') }}" onsubmit="this.querySelector('button[type=submit]').disabled=true">
+    {{ form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}"><input type="hidden" name="preview_token" value="{{ token }}">
+    <div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="confirm-correction" name="confirmed" value="yes" required><label for="confirm-correction" class="form-check-label">Підтверджую наведені зміни для {{ change_count }} планів. Пропущені поля не зміняться.</label></div>
+    <button type="submit" class="btn btn-primary">Застосувати коригування</button>
+  </form>
+  {% else %}<p class="text-muted">Немає однозначних змін. Поверніться до готових планів і уточніть вибір.</p>{% endif %}
+</section>
+{% else %}
+{% if error %}<div class="alert alert-warning" role="alert">{{ error }}</div>{% endif %}
+<form method="post" action="{{ url_for('v2_builder.correction_preview') }}" id="correction-form">
+  {{ form.hidden_tag() }}<input type="hidden" name="season_id" value="{{ season.id }}">
+  <section class="card erp-form-card p-3 mb-3">
+    <h5>1. Поля для коригування</h5>
+    <div class="row g-2 align-items-end mb-3">
+      <div class="col-md-6"><label class="form-label" for="planned-filter">Фільтр за запланованим ТМЦ</label><select class="form-select" id="planned-filter"><option value="">Усі обрані поля</option>{% for item in choices %}<option value="{{ item.key }}">{{ item.label }}</option>{% endfor %}</select></div>
+      <div class="col-md-6"><button type="button" class="btn btn-outline-secondary" id="select-visible">Обрати всі видимі</button> <button type="button" class="btn btn-outline-secondary" id="clear-visible">Зняти вибір</button></div>
+    </div>
+    <p class="small" id="selection-count" aria-live="polite"></p>
+    <details><summary>Перелік полів ({{ rows|length }})</summary>
+    <div class="table-responsive mt-2"><table class="table erp-reference-table align-middle">
+      <thead><tr><th>Вибір</th><th>Підприємство</th><th>Поле</th><th>Культура</th><th>Площа, га</th></tr></thead>
+      <tbody>{% for row in rows %}<tr data-correction-row data-keys='{{ row["keys"]|tojson }}' data-area="{{ row.area }}">
+      <td><input class="form-check-input" type="checkbox" name="plan_ids" value="{{ row.id }}" checked aria-label="Обрати {{ row.field }}"></td>
+      <td>{{ row.company }}</td><td>{{ row.field }}</td><td>{{ row.culture }}</td><td>{{ row.area|v2_number }}</td></tr>{% endfor %}</tbody>
+    </table></div></details>
+  </section>
+  <section class="card erp-form-card p-3 mb-3">
+    <h5>2. Що коригуємо</h5>
+    <div class="row g-3">
+      <div class="col-md-6"><label for="correction-action" class="form-label">Дія</label><select name="correction_action" id="correction-action" class="form-select">
+        <option value="replace">Замінити ТМЦ</option><option value="rate">Змінити норму</option><option value="add">Додати ТМЦ до операції</option><option value="delete">Видалити ТМЦ з операції</option>
+      </select></div>
+      <div class="col-md-6"><label for="operation-type" class="form-label">Вид обробітку</label><select name="operation_type" id="operation-type" class="form-select"><option value="">Усі операції (один збіг)</option>{% for id,name in types %}<option value="{{ id }}">{{ name }}</option>{% endfor %}</select></div>
+      <div class="col-12" id="old-section"><label for="old-key" class="form-label">Поточний ТМЦ у планах</label><select class="form-select" name="old_key" id="old-key"><option value="">Оберіть ТМЦ</option>{% for item in choices %}<option value="{{ item.key }}">{{ item.label }}</option>{% endfor %}</select></div>
+      <div class="col-12" id="new-section">
+        <label for="new-query" class="form-label">Новий ТМЦ — пошук у довідниках</label>
+        <div class="input-group"><select id="new-source" class="form-select" style="max-width:185px" aria-label="Довідник"><option value="all">Усі довідники</option><option value="seed">Насіння</option><option value="product">ЗЗР</option><option value="fertilizer">Добрива</option><option value="biostimulant">Біостимулятори</option></select><input id="new-query" class="form-control" maxlength="120" placeholder="Введіть назву або код"><button type="button" class="btn btn-outline-secondary" id="search-new">Знайти</button></div>
+        <select class="form-select mt-2" name="new_key" id="new-key" aria-label="Результати пошуку"><option value="">Оберіть результат пошуку</option></select>
+        <div class="d-flex align-items-center gap-2 mt-2"><button type="button" class="btn btn-sm btn-outline-secondary" id="search-prev" disabled>←</button><span id="search-status" class="small text-muted" aria-live="polite"></span><button type="button" class="btn btn-sm btn-outline-secondary" id="search-next" disabled>→</button></div>
+      </div>
+      <div class="col-md-6" id="rate-section"><label for="new-rate" class="form-label">Нова норма в одиницях ТМЦ / га</label><input id="new-rate" name="new_rate" type="text" inputmode="decimal" class="form-control" maxlength="40" placeholder="Наприклад, 0,8"><div class="form-text" id="rate-hint">Залиште порожньою, щоб зберегти норму при однакових одиницях виміру.</div></div>
+    </div>
+    <p class="small text-muted mt-3 mb-0">Якщо збігів декілька або позиція відсутня, поле буде пропущено. Для додавання потрібна одна відповідна операція. Сумісність гібрида і гербіциду необхідно перевірити агроному.</p>
+  </section>
+  <button type="submit" class="btn btn-primary" id="preview-button">Попередній перегляд змін</button>
+</form>
+{% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if preview is not defined %}
+<script>
+(() => {
+  const el = id => document.getElementById(id);
+  const rows = [...document.querySelectorAll('[data-correction-row]')];
+  const box = row => row.querySelector('input[name="plan_ids"]');
+  const action=el('correction-action'), old=el('old-key'), target=el('new-key'), rate=el('new-rate'), op=el('operation-type');
+  function count() {
+    const picked=rows.filter(r=>!box(r).disabled&&box(r).checked);
+    const area=picked.reduce((s,r)=>s+Number(r.dataset.area),0);
+    el('selection-count').textContent='Обрано: '+picked.length+' · '+area.toLocaleString('uk-UA',{maximumFractionDigits:2})+' га';
+    el('preview-button').disabled=!picked.length;
+  }
+  function filter() {
+    const key=el('planned-filter').value;
+    rows.forEach(r=>{const visible=!key||JSON.parse(r.dataset.keys).includes(key);r.hidden=!visible;box(r).disabled=!visible;if(!visible)box(r).checked=false;});
+    count();
+  }
+  el('planned-filter').addEventListener('change',filter);
+  rows.forEach(r=>box(r).addEventListener('change',count));
+  el('select-visible').onclick=()=>{rows.filter(r=>!r.hidden).forEach(r=>box(r).checked=true);count()};
+  el('clear-visible').onclick=()=>{rows.forEach(r=>box(r).checked=false);count()};
+  function refreshAction(){
+    const a=action.value;
+    const needsOld=a!=='add', needsNew=a==='replace'||a==='add', needsRate=a!=='delete';
+    el('old-section').hidden=!needsOld;old.disabled=!needsOld;old.required=needsOld;
+    el('new-section').hidden=!needsNew;target.disabled=!needsNew;target.required=needsNew;
+    el('rate-section').hidden=!needsRate;rate.disabled=!needsRate;rate.required=a==='rate'||a==='add';
+    op.required=a==='add';
+    el('rate-hint').textContent=a==='replace'?'Залиште порожньою для збереження поточної норми при однакових одиницях.':'Вкажіть норму в одиницях вибраного ТМЦ на гектар.';
+  }
+  action.addEventListener('change',refreshAction);
+  let page=1, requestId=0;
+  async function search(p) {
+    const id=++requestId;
+    const query=el('new-query').value.trim(), source=el('new-source').value;
+    target.replaceChildren(new Option('Оберіть результат пошуку',''));
+    el('search-status').textContent='Пошук…';el('search-prev').disabled=true;el('search-next').disabled=true;
+    try {
+      const url=new URL({{ url_for('materials.search')|tojson }},location.origin);
+      url.searchParams.set('q',query);url.searchParams.set('source',source);url.searchParams.set('page',String(p));
+      const response=await fetch(url,{headers:{Accept:'application/json'}});
+      if(!response.ok)throw Error('Помилка пошуку');
+      const result=await response.json();if(id!==requestId)return;
+      result.items.filter(m=>m.unit_id&&m.unit_name).forEach(m=>{
+        target.add(new Option([m.name,m.manufacturer_name,m.category_name,m.container,m.unit_name,m.material_key].filter(Boolean).join(' · '),m.material_key));
+      });
+      page=p;el('search-status').textContent='Сторінка '+page+' · '+(target.options.length-1)+' позицій';
+      el('search-prev').disabled=!result.has_previous;el('search-next').disabled=!result.has_more;
+    } catch(e){if(id===requestId)el('search-status').textContent='Пошук недоступний. Спробуйте повторити.';}
+  }
+  el('search-new').onclick=()=>search(1);
+  el('new-query').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();search(1)}});
+  function invalidate(){requestId++;target.replaceChildren(new Option('Оберіть результат пошуку',''));el('search-prev').disabled=true;el('search-next').disabled=true;el('search-status').textContent='Натисніть «Знайти»';}
+  el('new-source').addEventListener('change',invalidate);el('new-query').addEventListener('input',invalidate);
+  el('search-prev').onclick=()=>search(page-1);el('search-next').onclick=()=>search(page+1);
+  refreshAction();count();
+})();
+</script>
+{% endif %}
+{% endblock %}

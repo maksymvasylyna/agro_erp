@@ -39,6 +39,7 @@
     {% if stage == 'approved' %}
     <button type="submit" name="action" value="unlock" class="btn btn-primary" disabled data-bulk-action>Дозволити редагування обраних</button>
     {% else %}
+        <button type="submit" name="action" value="correct" formaction="{{ url_for('v2_builder.correction_select') }}" class="btn btn-outline-primary" disabled data-bulk-action>Масове коригування</button>
     <button type="submit" name="action" value="approve" class="btn btn-primary" disabled data-bulk-action>Затвердити обрані</button>
     <button type="submit" name="action" value="delete" class="btn btn-outline-danger" disabled data-bulk-action>Видалити обрані</button>
     {% endif %}
