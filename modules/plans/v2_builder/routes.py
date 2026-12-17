@@ -786,7 +786,9 @@ def _correction_calculate(pairs, params):
         preview.append(row)
     # Include the calculated outcomes and current catalog metadata in the signed
     # preview so a changed rate, area, name, unit, or catalog state invalidates it.
-    encoded = json.dumps([params, fingerprint, preview], ensure_ascii=False,
+    catalog_snapshot = {key: [meta.get(k) for k in ("source_id", "name", "unit_id", "unit_name", "is_archived")]
+                        for key, meta in catalog.items()}
+    encoded = json.dumps([params, fingerprint, preview, catalog_snapshot], ensure_ascii=False,
                          sort_keys=True, separators=(",", ":"))
     digest = hashlib.sha256(encoded.encode("utf-8")).hexdigest()
     return changes, preview, digest
@@ -852,6 +854,8 @@ def correction_apply():
     import hmac
     from itsdangerous import BadSignature
     season = _verify_transition(admin=True)
+    if request.form.get("confirmed") != "yes":
+        abort(400, description="Підтвердьте попередній перегляд.")
     token = request.form.get("preview_token", "")
     if len(token) > 50000:
         abort(400)
